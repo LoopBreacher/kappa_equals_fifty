@@ -65,6 +65,10 @@ def main() -> None:
     p7_lin_end = p7b[p7b["regime"] == "linear_static"].iloc[-1]
     p7_pg_end = p7b[p7b["regime"] == "pg_metric_only"].iloc[-1]
     p7_c05_end = p7b[p7b["regime"] == "pg_plus_lam4_005"].iloc[-1]
+    p7_bl = pd.read_csv(OUT_DIR / "pillar7_inner_horizon_blueshift.csv")
+    akn_kpk = float(p7_bl["akn_k_eff"].max())
+    rot_kpk = float(p7_bl["rot_cub_k_eff"].max())
+    cub_kpk = float(p7_bl["cub_k_eff"].max())
 
     checks: list[tuple[str, bool, str]] = [
         ("P1A diag constitutive split 12.72%", abs(p1.loc["diag", "constitutive_split_pct"] - 12.7205) < 1e-3 and "12.72\\%" in tex, f"{p1.loc['diag','constitutive_split_pct']:.4f}%"),
@@ -101,6 +105,8 @@ def main() -> None:
         ("P7-4 sum(T00)-H 1.14e-13", abs(p7.loc["p7_4_t00_sum_err", "value"] - 1.1369e-13) < 1e-15 and "1.14 \\times 10^{-13}" in tex, f"{p7.loc['p7_4_t00_sum_err','value']:.2e}"),
         ("P7-4 lin 1.847e10 & PG t_infl 89.96", abs(p7_lin_end["E_cav"] - 1.8471e10) < 1e7 and abs(p7.loc["p7_4_pg_t_infl", "value"] - 89.96) < 1e-2 and "89.96" in tex and abs(p7_pg_end["v_peak"] - 5.0447) < 1e-3, "1.847e10 / 89.96"),
         ("P7-4 coupled suppress 1.28e7 / 3.38e7", abs(p7.loc["p7_4_c005_suppress_ratio", "value"] - 1.2788e7) < 1e4 and abs(p7.loc["p7_4_c015_suppress_ratio", "value"] - 3.3816e7) < 1e4 and "1.28 \\times 10^7" in tex and "3.38 \\times 10^7" in tex and abs(p7_c05_end["x_H"] - 3.866) < 1e-3, "1.28e7 / 3.38e7"),
+        ("P7-3 peaks 1.599 / 1.639 / 1.903 & bulk 3.865", abs(akn_kpk - 1.5986) < 1e-3 and abs(rot_kpk - 1.6386) < 1e-3 and abs(cub_kpk - 1.9034) < 1e-3 and "1.599" in tex and "1.639" in tex and "1.903" in tex and "3.865" in tex and "5.065" in tex, f"{akn_kpk:.3f} / {rot_kpk:.3f} / {cub_kpk:.3f}"),
+        ("Zenodo Concept DOIs present in tex", "10.5281/zenodo.25449300" in tex and "10.5281/zenodo.25449387" in tex and "v1.0.1" in tex, "25449300 / 25449387"),
     ]
 
     print("=" * 78)

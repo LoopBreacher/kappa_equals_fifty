@@ -2,11 +2,19 @@ cff-version: 1.2.0
 message: "If you use this software or benchmark datasets, please cite them using the metadata below."
 type: software
 title: "kappa_equals_fifty: Hybrid-Whitney Discrete Exterior Calculus on the 3D Ammann-Kramer-Neri Quasicrystal"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-20"
+doi: "10.5281/zenodo.25449300"
 repository-code: "https://github.com/LoopBreacher/kappa_equals_fifty"
 url: "https://github.com/LoopBreacher/kappa_equals_fifty"
 license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25449300"
+    description: "Concept DOI for all versions of the kappa_equals_fifty software archive"
+  - type: doi
+    value: "10.5281/zenodo.25449387"
+    description: "Concept DOI for all versions of the flagship paper"
 authors:
   - family-names: "Lindenbeck"
     given-names: "Marco"

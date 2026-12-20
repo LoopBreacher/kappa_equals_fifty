@@ -1,8 +1,8 @@
 # `kappa_equals_fifty`
 
 
-[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449388.svg)](https://doi.org/10.5281/zenodo.25449388)
-[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449301.svg)](https://doi.org/10.5281/zenodo.25449301)
+[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449387.svg)](https://doi.org/10.5281/zenodo.25449387)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449300.svg)](https://doi.org/10.5281/zenodo.25449300)
 
 
 **Zero-FFT, structure-preserving Hybrid-Whitney Discrete Exterior Calculus (DEC) computational physics laboratory on the 3D Ammann–Kramer–Neri (AKN) golden-rhombohedral quasicrystal and 120-cell / Poincaré dodecahedral geometry.**
@@ -36,7 +36,7 @@ All numbers below are bound verbatim to the audited CSV datasets in [`outputs/wh
 | **Pillar 4** — Hybrid Quantum Horizon Interface | [`hybrid_horizon_interface.py`](engines/hybrid_horizon_interface.py) | Carved shell `(1677, 4530, 4059, 1204)` + 12-qubit icosahedral scrambler: `60+60` rev **`9.88e-15`**, $S_{\max} = 1.9017$ b, $I_3 = -0.1861$ b, **`4.55×`** pre-diffraction South-Pole excess ($t \le 2.5$), Page RMSE **`0.0708`**, Hayden–Preskill $I = 1.7891$ b (`comp = 4.00e-15`), $\beta_{\mathrm{eff}} = 0.1778$ ($R^2 = 0.9947$) | [`pillar4_hybrid_horizon_summary.csv`](outputs/whitney/pillar4_hybrid_horizon_summary.csv) |
 | **Pillar 5** — Preferred-Frame 1-Loop QED & Yukawa Audit | [`preferred_frame_loop_akn.py`](engines/preferred_frame_loop_akn.py) | Continuum Collins et al. limit (`+0.004220 / +0.003377`), Bloch periodicity `4.04e-13`, Ward $m_\gamma^2$ decay **`781.5×`** (`AKN 2/1`) / `17,589.9×` (`Cubic 5^3`), non-decoupling isotropic QED shift $\tilde{\kappa}_{\mathrm{tr}} = \mathbf{+9.44\times 10^{-5}}$ (`AKN`) / `+6.62e-05` (`Cubic`) | [`pillar5_loop_summary.csv`](outputs/whitney/pillar5_loop_summary.csv) |
 | **Pillar 6** — Elastic-Metric Strain Waves & Live BI Collapse | [`elastic_metric_strain_akn.py`](engines/elastic_metric_strain_akn.py) | Riemannian Whitney patch `<= 7.90e-16` ($|\det g - 1| \le 1.11\times 10^{-16}$), Born–Huang affine isotropy **`A = 1.000000`** (`0.0000%` `(110)` split; braced $A_{\mathrm{rel}} = 0.9815$), live LIGO `+`/`×` **`RMSE = 0.00377`**, `w_GW / Omega = 1.9946`, **`106.5×`** $N_{\mathrm{out}}$ / **`181.4×`** $E_{\mathrm{out}}$ live BI collapse Hawking turn-on ($R^2 = 0.8737$) | [`pillar6_strain_collapse_summary.csv`](outputs/whitney/pillar6_strain_collapse_summary.csv) |
-| **Pillar 7** — Regular BH Lasing vs. Pauli Quenching & Local `PG + λφ⁴` | [`regular_bh_laser_akn.py`](engines/regular_bh_laser_akn.py) | Covariant 3+1D PG bosonic runaway (`Lumped 1.761e8×`, `Consistent 10^113.14×`) vs. Hermitian Kähler–Dirac Pauli quenching (`max_Gamma = 0.0`, `max_occ = 0.1843 <= 1.0`), 3-way Exp P7-3 transverse deflection: **`57.73%`** AKN vs. **`54.72%`** obliquely rotated Cubic vs. **`0.00%`** axis-aligned Cubic (`2.23×` higher $k_{\max}$ headroom on AKN), local `PG + λφ⁴` PDE (`\|sum(T00)-H\| = 1.14e-13`): PG-only mass inflation (`t_infl = 89.96`) vs. coupled **`1.28e7×`** / **`3.38e7×`** quenching & smooth core erosion (`1.750 -> 1.661`) | [`pillar7_regular_bh_summary.csv`](outputs/whitney/pillar7_regular_bh_summary.csv) |
+| **Pillar 7** — Regular BH Lasing vs. Pauli Quenching & Local `PG + λφ⁴` | [`regular_bh_laser_akn.py`](engines/regular_bh_laser_akn.py) | Covariant 3+1D PG bosonic runaway (`Lumped 1.761e8×`, `Consistent 10^113.14×`) vs. unitary Hermitian Kähler–Dirac beats (`max_Gamma = 0.0`, `max_occ = 0.1843 <= 1.0`), 3-way Exp P7-3 transverse deflection: **`57.73%`** AKN vs. **`54.72%`** obliquely rotated Cubic vs. **`0.00%`** axis-aligned Cubic (propagating peaks `1.599 / 1.639 / 1.903`; bulk $k_{\max,\mathrm{bulk}} = 3.865$, `1.70×` Cubic `2.273`; waveguide bdy max `5.065`), local `PG + λφ⁴` PDE (`\|sum(T00)-H\| = 1.14e-13`): PG-only mass inflation (`t_infl = 89.96`) vs. coupled **`1.28e7×`** / **`3.38e7×`** quenching & smooth core erosion (`1.750 -> 1.661`) | [`pillar7_regular_bh_summary.csv`](outputs/whitney/pillar7_regular_bh_summary.csv) |
 
 ---
 
@@ -95,7 +95,7 @@ kappa_equals_fifty/
 - **Manuscript source:** [`papers/flagship_paper/main.tex`](papers/flagship_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout) and [`papers/flagship_paper/references.bib`](papers/flagship_paper/references.bib) (`37` cited entries).
 - **Publication figures pipeline:** [`papers/flagship_paper/build_paper_figures.py`](papers/flagship_paper/build_paper_figures.py) generates the five 300-DPI white-background figures in `papers/flagship_paper/figures/` strictly from `outputs/whitney/*.csv` (zero re-simulation, zero FFTs).
 - **Automated CSV-to-manuscript verifier:** `python papers/flagship_paper/verify_manuscript_numbers.py` (`34/34` numerical checks, figure-path existence, and bibliography cross-check).
-- **Compiled preprint PDF:** Hosted on Zenodo (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
+- **Compiled preprint PDF:** Hosted on Zenodo under Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
 
 ---
 
@@ -119,4 +119,4 @@ python benchmarks/baseline_dec/verify_phase1_120cell.py
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.0.0`, released `2026-12-20`).
+See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.0.1`, released `2026-12-20`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), paper Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387)).

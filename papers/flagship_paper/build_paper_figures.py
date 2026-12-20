@@ -199,10 +199,10 @@ def build_fig1() -> Path:
     ax.text(
         0.975,
         0.04,
-        f"c_AKN: Diag={s1b.loc['diag','c_AKN']:.3f} | Hybrid={s1b.loc['whitney_lumped_m0','c_AKN']:.3f}\n"
+        f"c_AKN: Diag={s1b.loc['diag','c_AKN']:.4f} | Hybrid={s1b.loc['whitney_lumped_m0','c_AKN']:.4f}\n"
         f"Chiral slope / (1/2π) on [0.25, 0.65]:\n"
-        f"  Diag:   {s1b.loc['diag','pb_slope_chiral_ratio']:.3f} (R²={s1b.loc['diag','pb_R2_chiral']:.4f})\n"
-        f"  Hybrid: {s1b.loc['whitney_lumped_m0','pb_slope_chiral_ratio']:.3f} (R²={s1b.loc['whitney_lumped_m0','pb_R2_chiral']:.4f})",
+        f"  Diag:   {s1b.loc['diag','pb_slope_chiral_ratio']:.4f} ({s1b.loc['diag','pb_slope_chiral_ratio']/s1b.loc['diag','c_AKN']:.4f}c, R²={s1b.loc['diag','pb_R2_chiral']:.4f})\n"
+        f"  Hybrid: {s1b.loc['whitney_lumped_m0','pb_slope_chiral_ratio']:.4f} ({s1b.loc['whitney_lumped_m0','pb_slope_chiral_ratio']/s1b.loc['whitney_lumped_m0','c_AKN']:.4f}c, R²={s1b.loc['whitney_lumped_m0','pb_R2_chiral']:.4f})",
         transform=ax.transAxes,
         ha="right",
         va="bottom",
@@ -477,8 +477,8 @@ def build_fig2() -> Path:
         ax.scatter(sub_k["x_or_t"], sub_k["val_a"], color=col, edgecolors="#ffffff", linewidths=0.7, s=56, zorder=5, label=f"Live 3D ADM ($r = {r_k:.1f}M$)")
         ax.axvline(vf_k, color=col, ls="--", lw=0.9, alpha=0.45)
         if abs(r_k - 3.0) < 1e-9:
-            add_sc = np.sqrt(np.maximum(1.0 - 2.0 / r_k - vf_k ** 2 - vg ** 2, 0.0))
-            ax.plot(vg, add_sc, ":", color=C_VERM, lw=1.8, label="Additive Scalar Model ($r = 3.0M$)")
+            noshift_sc = np.sqrt(np.maximum(1.0 - 2.0 / r_k - vg ** 2, 0.0))
+            ax.plot(vg, noshift_sc, ":", color=C_VERM, lw=1.8, label="No-Shift Scalar Foil ($r = 3.0M$)")
 
     ax.set_xlim(-0.24, 0.72)
     ax.set_ylim(-0.02, 0.75)
@@ -820,16 +820,18 @@ def build_fig4() -> Path:
     k0 = 0.45
     t3 = blue["t"].to_numpy()
     kb_a = float(sm.loc["p7_3_akn_k_bragg", "value"]) / k0
+    kb_bulk_a = 3.8652 / k0
     kb_c = float(sm.loc["p7_3_cub_k_bragg", "value"]) / k0
     n0_rot = int(sm.loc["p7_3_rot_cub_N0", "value"])
     ax.plot(t3, blue["akn_k_eff"] / k0, "-", color=C_BLUE, lw=2.2, label="3D AKN bar ($N_0 = 952$)")
     ax.plot(t3, blue["rot_cub_k_eff"] / k0, "-.", color=C_GREEN, lw=2.0, label=rf"Rotated 3D Cubic ($N_0 = {n0_rot}$)")
     ax.plot(t3, blue["cub_k_eff"] / k0, "-", color=C_AMBER, lw=2.0, label="Aligned 3D Cubic ($N_0 = 1025$)")
-    ax.axhline(kb_a, color=C_BLUE, ls=":", lw=1.35, label=rf"AKN upper ceiling $k_{{\max}}$ (${kb_a:.2f}\,k_0$)")
-    ax.axhline(kb_c, color=C_AMBER, ls=":", lw=1.35, label=rf"Cubic upper ceiling $k_{{\max}}$ (${kb_c:.2f}\,k_0$)")
+    ax.axhline(kb_a, color=C_BLUE, ls=":", lw=1.35, label=rf"AKN bdy max ($5.065 = {kb_a:.2f}\,k_0$)")
+    ax.axhline(kb_bulk_a, color=C_SKY, ls="--", lw=1.35, label=rf"AKN 2/1 bulk $k_{{\max,\mathrm{{bulk}}}}$ ($3.865 = {kb_bulk_a:.2f}\,k_0$)")
+    ax.axhline(kb_c, color=C_AMBER, ls=":", lw=1.35, label=rf"Cubic $k_{{\max}}$ ($2.273 = {kb_c:.2f}\,k_0$)")
     ax.set_xlim(0.0, 44.5)
-    ax.set_ylim(0.5, 13.0)
-    _leg(ax, loc="upper left", fontsize=6.6)
+    ax.set_ylim(0.5, 14.8)
+    _leg(ax, loc="upper left", fontsize=6.2, ncol=2)
 
     akn_pk = float(sm.loc["p7_3_akn_k_peak_over_k0", "value"])
     rot_pk = float(sm.loc["p7_3_rot_cub_k_peak_over_k0", "value"])
@@ -839,19 +841,20 @@ def build_fig4() -> Path:
     f_cub = float(sm.loc["p7_3_cub_f_perp_max", "value"]) * 100.0
     ax.text(
         0.025,
-        0.55,
-        f"AKN:      {akn_pk:.2f}k₀ ({akn_pk/kb_a:.3f}k_max) | f⊥={f_akn:.1f}%\n"
-        f"Rot.Cub.: {rot_pk:.2f}k₀ ({rot_pk/kb_c:.3f}k_max) | f⊥={f_rot:.1f}%\n"
-        f"Aln.Cub.: {cub_pk:.2f}k₀ ({cub_pk/kb_c:.3f}k_max) | f⊥={f_cub:.1f}%",
+        0.47,
+        f"Propagating peaks (k_peak | f⊥):\n"
+        f"  AKN:      {akn_pk*k0:.3f} ({akn_pk:.2f}k₀) | {f_akn:.1f}%\n"
+        f"  Rot.Cub.: {rot_pk*k0:.3f} ({rot_pk:.2f}k₀) | {f_rot:.1f}%\n"
+        f"  Aln.Cub.: {cub_pk*k0:.3f} ({cub_pk:.2f}k₀) | {f_cub:.1f}%",
         transform=ax.transAxes,
         ha="left",
         va="center",
-        fontsize=6.3,
+        fontsize=6.2,
         family="monospace",
         bbox=BOX_KW,
     )
 
-    ins3 = ax.inset_axes([0.56, 0.49, 0.40, 0.29], facecolor="#ffffff")
+    ins3 = ax.inset_axes([0.56, 0.34, 0.40, 0.27], facecolor="#ffffff")
     ins3.plot(t3, blue["akn_f_perp"] * 100.0, "-", color=C_BLUE, lw=1.5, label="AKN")
     ins3.plot(t3, blue["rot_cub_f_perp"] * 100.0, "-.", color=C_GREEN, lw=1.4, label="Rot.")
     ins3.plot(t3, blue["cub_f_perp"] * 100.0, "--", color=C_AMBER, lw=1.3, label="Aln.")
