@@ -1,9 +1,9 @@
 # `kappa_equals_fifty`
 
-<!-- Uncomment once minted on Zenodo:
-[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
-[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.YYYYYYY.svg)](https://doi.org/10.5281/zenodo.YYYYYYY)
--->
+
+[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449388.svg)](https://doi.org/10.5281/zenodo.25449388)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449301.svg)](https://doi.org/10.5281/zenodo.25449301)
+
 
 **Zero-FFT, structure-preserving Hybrid-Whitney Discrete Exterior Calculus (DEC) computational physics laboratory on the 3D Ammann–Kramer–Neri (AKN) golden-rhombohedral quasicrystal and 120-cell / Poincaré dodecahedral geometry.**
 
