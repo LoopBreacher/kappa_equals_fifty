@@ -1,0 +1,16 @@
+experiment,metric,value,reference,notes
+P2-1_Whitney_BI,max_newton_rel_res_all_M,8.236715278334182e-14,1e-12,Newton-PCG residual bound (M=0.5..50)
+P2-1_Whitney_BI,max_cell_grad_M50_v2,0.9901398297447057,1.274433973773204,v2 cell BI strictly < 1.0 vs v1 edge-wise overshoot
+P2-1_Whitney_BI,shell_cv_core_v2_pct,0.03598510027557355,0.3445973575216753,"Core shell [0.95,1.45] rotational isotropy vs v1"
+P2-2A_Reversibility,max_dNorm_40_40,5.1958437552457326e-14,1e-12,Exact M-norm drift over 40 forward steps
+P2-2A_Reversibility,max_gauss_and_divB_drift,3.599551212651875e-17,1e-13,Max of |d2 B| and Gauss drift
+P2-2A_Reversibility,rev_err_40_40,1.2313496758764402e-13,1e-10,Exact 40+40 forward-reverse round-trip error
+P2-2B_SelfWell,u_min_kG14,0.4728808473127558,1.0,Self-dug central lapse exp(Phi_min) from flat vacuum
+P2-2B_SelfWell,zitter_redshift_ratio_kG14,0.790051655171151,0.8152946209908026,om_Z(1.4)/om_Z(0) vs <u(Phi)>_Psi
+P2-2B_SelfWell,shapiro_delay_x025,1.1616883661025126,0.4296429946741771,EM crossing time delay across self-dug fermion well
+P2-3_Attraction,delta_d_t6_lin,-0.203011446622547,0.0,Retarded linear two-packet attraction at t=6.0
+P2-3_Attraction,delta_d_t6_bi,-0.21417741036076343,0.32110529363395124,Retarded BI two-packet attraction at t=6.0 (ref=max_g_bi)
+P2-4_Kerr_Clocks,flat_c0_speed,0.9992987253740696,1.0,Calibrated flat Hybrid-ADM speed (Ax skew err=5.55e-17)
+P2-4_Kerr_Clocks,r3_zamo_vs_static_ratio,1.097928811460772,1.0596672239321596,ZAMO > Static at r=3M (fixes Phase 13A sign inversion)
+P2-4_Kerr_Clocks,r3_zamo_rel_err_pct,0.2992501637791255,0.35135852782987964,ADM ZAMO & Prograde percent error vs exact Kerr GR
+P2-4_Kerr_Clocks,r22_zamo_vs_static_ratio,1.6104397719303203,1.5256641847800376,Strong-ergosphere r=2.2M ZAMO speedup vs Static

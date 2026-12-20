@@ -1,0 +1,185 @@
+"""One-command repository integrity, zero-FFT, import, and CSV audit suite."""
+
+from __future__ import annotations
+
+import ast
+import importlib
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+_FFT_MOD_TOKENS = ("fft", "pyfftw", "fftw")
+_FFT_NAMES = frozenset(
+    {
+        "fft",
+        "rfft",
+        "ifft",
+        "fftn",
+        "rfftn",
+        "fft2",
+        "ifft2",
+        "irfft",
+        "irfftn",
+        "irfft2",
+        "fftfreq",
+        "rfftfreq",
+        "fftshift",
+        "ifftshift",
+        "hfft",
+        "ihfft",
+        "fftpack",
+    }
+)
+_WHITNEY_ENGINES: tuple[str, ...] = (
+    "engines.whitney_hodge_akn",
+    "engines.whitney_hawking_dirac_sea",
+    "engines.coupled_semiclassical_akn",
+    "engines.periodic_akn_approximant",
+    "engines.hybrid_horizon_interface",
+    "engines.preferred_frame_loop_akn",
+    "engines.elastic_metric_strain_akn",
+    "engines.regular_bh_laser_akn",
+)
+
+
+def _collect_py_files() -> list[Path]:
+    files: list[Path] = []
+    for folder in ("core", "engines", "benchmarks", "tests"):
+        base = REPO_ROOT / folder
+        if base.exists():
+            files.extend(
+                p for p in sorted(base.rglob("*.py")) if "__pycache__" not in p.parts
+            )
+    return files
+
+
+def _check_py_compile(py_files: list[Path]) -> tuple[bool, str]:
+    cmd = [sys.executable, "-W", "error::SyntaxWarning", "-m", "py_compile", *[str(p) for p in py_files]]
+    proc = subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True)
+    ok = proc.returncode == 0
+    detail = f"{len(py_files)} files compiled cleanly" if ok else proc.stderr.strip()[:200]
+    return ok, detail
+
+
+def _check_zero_fft(py_files: list[Path]) -> tuple[bool, str]:
+    hits: list[str] = []
+    for path in py_files:
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        rel = path.relative_to(REPO_ROOT)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    parts = alias.name.lower().split(".")
+                    if any(tok in parts for tok in _FFT_MOD_TOKENS) or alias.name.lower() in _FFT_NAMES:
+                        hits.append(f"{rel}:{node.lineno} import {alias.name}")
+            elif isinstance(node, ast.ImportFrom):
+                mod = (node.module or "").lower()
+                parts = mod.split(".") if mod else []
+                if any(tok in parts for tok in _FFT_MOD_TOKENS):
+                    hits.append(f"{rel}:{node.lineno} from {mod}")
+                else:
+                    for alias in node.names:
+                        if alias.name.lower() in _FFT_NAMES:
+                            hits.append(f"{rel}:{node.lineno} from {mod} import {alias.name}")
+            elif isinstance(node, ast.Attribute) and node.attr.lower() in _FFT_NAMES:
+                hits.append(f"{rel}:{node.lineno} .{node.attr}")
+    ok = len(hits) == 0
+    detail = f"{len(hits)} hits across {len(py_files)} .py files" if ok else f"{len(hits)} hits: {hits[:3]}"
+    return ok, detail
+
+
+def _check_no_stale_sandbox_refs(py_files: list[Path]) -> tuple[bool, str]:
+    needle = "v2" + "_lab"
+    targets = list(py_files)
+    for extra in ("README.md", "CITATION.cff", ".gitignore"):
+        p = REPO_ROOT / extra
+        if p.exists():
+            targets.append(p)
+    hits: list[str] = []
+    for path in targets:
+        txt = path.read_text(encoding="utf-8")
+        if needle in txt:
+            hits.append(str(path.relative_to(REPO_ROOT)))
+    ok = len(hits) == 0
+    detail = f"0 stale refs across {len(targets)} files" if ok else f"Found in: {hits}"
+    return ok, detail
+
+
+def _check_engine_imports() -> tuple[bool, str]:
+    failed: list[str] = []
+    for mod in _WHITNEY_ENGINES:
+        try:
+            importlib.import_module(mod)
+        except Exception as exc:  # pragma: no cover - diagnostic reporting
+            failed.append(f"{mod} ({exc})")
+    ok = len(failed) == 0
+    detail = f"{len(_WHITNEY_ENGINES)}/{len(_WHITNEY_ENGINES)} Hybrid-Whitney engines imported" if ok else f"Failed: {failed}"
+    return ok, detail
+
+
+def _check_whitney_outputs() -> tuple[bool, str]:
+    out_dir = REPO_ROOT / "outputs" / "whitney"
+    csvs = sorted(out_dir.glob("*.csv"))
+    pngs = sorted(out_dir.glob("*.png"))
+    total_rows = 0
+    bad_nan = 0
+    bad_inf = 0
+    issues: list[str] = []
+
+    for cp in csvs:
+        df = pd.read_csv(cp)
+        total_rows += int(len(df))
+        na_cnt = int(df.isna().sum().sum())
+        num_df = df.select_dtypes(include=[np.number])
+        inf_cnt = int((~np.isfinite(num_df.to_numpy(dtype=np.float64))).sum()) if not num_df.empty else 0
+        bad_nan += na_cnt
+        bad_inf += inf_cnt
+        if na_cnt > 0 or inf_cnt > 0:
+            issues.append(f"{cp.name}(na={na_cnt},inf={inf_cnt})")
+
+    ok = len(csvs) > 0 and bad_nan == 0 and bad_inf == 0
+    if ok:
+        detail = f"{len(csvs)} CSVs ({total_rows} rows, 0 NaN, 0 Inf), {len(pngs)} PNG figures"
+    else:
+        detail = f"Issues: {issues}"
+    return ok, detail
+
+
+def main() -> None:
+    t0 = time.perf_counter()
+    py_files = _collect_py_files()
+    checks = [
+        ("Syntax & Warnings (py_compile)", _check_py_compile(py_files)),
+        ("Zero-FFT AST Audit", _check_zero_fft(py_files)),
+        ("Zero Stale Sandbox Refs", _check_no_stale_sandbox_refs(py_files)),
+        ("Hybrid-Whitney Engine Imports", _check_engine_imports()),
+        ("Whitney CSV & Figure Integrity", _check_whitney_outputs()),
+    ]
+
+    print("=" * 78)
+    print("kappa_equals_fifty — Repository Verification Audit")
+    print("=" * 78)
+    all_ok = True
+    for name, (ok, detail) in checks:
+        badge = "PASS" if ok else "FAIL"
+        all_ok = all_ok and ok
+        print(f"  [{badge}] {name:<32s} | {detail}")
+    print("-" * 78)
+    elapsed = time.perf_counter() - t0
+    overall = "ALL CHECKS PASSED" if all_ok else "AUDIT FAILED"
+    print(f"  {overall} in {elapsed:.2f}s")
+    print("=" * 78)
+    if not all_ok:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

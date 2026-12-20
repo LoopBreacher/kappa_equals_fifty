@@ -1,0 +1,15 @@
+metric,value,notes
+N_sites_R8.5,3939.0,sites
+N_edges_R8.5,10788.0,undirected_edges
+proj_orthogonality_err,1.9619301913414744e-16,max|B_par@B_perp.T|
+dodeca12_rank4_err,4.440892098500626e-16,max_Rank4_dev
+theta_dodeca_deg,116.56505117707799,deg
+frustration_wedge_deg,10.304846468766016,deg
+dual_face_deflection_deg,6.86989764584401,deg
+gamma_geom,0.9976056268742038,sinc_factor
+bounce_back_bijection_ok,1.0,1=exact
+interior_mean_degree,5.997396963123644,out_of_12_faces
+worm_length_max,4.0,sites_axis0
+worm_length_mean,1.9480269489894129,sites_axis0
+phason_flipped_frac,0.08149276466108146,delta_shift=0.15
+phason_shifted_mean_deg,6.005260850504165,out_of_12_faces

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark datasets, please cite them using the metadata below."
+type: software
+title: "kappa_equals_fifty: Hybrid-Whitney Discrete Exterior Calculus on the 3D Ammann-Kramer-Neri Quasicrystal"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/LoopBreacher/kappa_equals_fifty"
+url: "https://github.com/LoopBreacher/kappa_equals_fifty"
+license: MIT
+authors:
+  - family-names: "Lindenbeck"
+    given-names: "Marco"
+    email: "marcolindenbeck@arrowoftime.de"
+    orcid: "https://orcid.org/0009-0003-8413-6027"
+keywords:
+  - "Ammann-Kramer-Neri quasicrystal"
+  - "discrete exterior calculus"
+  - "Whitney forms"
+  - "Poincaré dodecahedral space"
+  - "Kähler-Dirac fermions"
+  - "Born-Infeld gravity"
+  - "binary icosahedral group"
+  - "lattice gauge theory"
+  - "analog Hawking radiation"
+  - "black hole lasing"
+abstract: >-
+  A modular, zero-FFT, structure-preserving Hybrid-Whitney Discrete Exterior Calculus
+  (DEC) computational physics suite on the 6D-to-3D Ammann-Kramer-Neri (AKN) golden
+  rhombohedral quasicrystal and 120-cell / Poincaré dodecahedral geometry. Covers
+  metric-consistent Whitney Hodge duals, curved-lapse Dirac-sea Hawking radiation,
+  coupled semiclassical Born-Infeld gravity and ADM Kerr clocks, periodic Fibonacci
+  approximant I* subset SU(2) Yang-Mills audits, a hybrid 3D-bulk and 12-qubit
+  icosahedral horizon scrambler, Bloch-twisted 1-loop QED/Yukawa preferred-frame
+  renormalization, pure-3D elastic-metric strain waves with live collapse Hawking
+  turn-on, and 3D regular black-hole lasing versus fermionic Pauli quenching.

@@ -1,0 +1,63 @@
+metric,value,unit,notes
+ast_fft_hits,0,count,Zero-FFT AST audit
+akn_bar18_N0,952,vertices,"|x|<=18, r_perp=2.40"
+akn_bar18_N_tot,5733,cochains,orphan-free pruned
+akn_bar18_face_components,1,count,single-component
+akn_bar16_ferm_N_tot,5077,cochains,"|x|<=16, r_perp=2.40"
+akn_bar16_face_components,1,count,single-component
+cubic_bar18_N0,1025,vertices,a=0.88 matched cubic
+bos_ax_skew_err,0.0,max_abs,trilinear skew Ax
+bos_ax_int_dx_err,3.1086244689504383e-15,max_abs,true interior vertices
+bos_bv_const_err,1.1102230246251565e-16,max_abs,B_unit_raw @ 1
+bos_k_whitney_err,3.1086244689504383e-15,max_abs,Kx+Kp vs d0^T M1 d0
+ferm_max_dtilde_skew_err,0.0,max_abs,all 4 sectors
+ferm_max_herm_err,0.0,max_abs,all sech + Hayward
+ferm_max_Gamma,0.0,1/t,exact Hermitian Im(w)=0
+p7_1_lump_Gamma_vmax100,1.3489209749195652e-14,1/t,sub-critical stability
+p7_1_cons_Gamma_vmax100,0.0,1/t,sub-critical stability
+p7_1_lump_Gamma_vmax205,0.09496652625720722,1/t,super-critical lasing
+p7_1_cons_Gamma_vmax205,2.811352677930823,1/t,super-critical lasing
+p7_1_lump_cav_frac_vmax185,0.9988804579247934,ratio,|x|<xH+3
+p7_1_cons_cav_frac_vmax185,0.9999994268214994,ratio,|x|<xH+3
+p7_1_hay_lump_085,5.440092820663267e-15,1/t,M/M_crit=0.85
+p7_1_hay_lump_140,0.012541770767959332,1/t,M/M_crit=1.40
+p7_1_hay_cons_085,1.9080398767645668e-17,1/t,M/M_crit=0.85
+p7_1_hay_cons_140,0.011236601669031983,1/t,M/M_crit=1.40
+p7_2_bos_lump_E160_ratio,176062564.7378955,ratio,v_max=1.75 RK4
+p7_2_bos_lump_spec_rel_err,6.065674635599922e-08,rel_err,RK4 vs eig(G)
+p7_2_bos_cons_log10_E160,113.13583171827521,log10,v_max=1.75 exact eig
+p7_2_ferm_N20,1.3086588100242886,pairs,"65 probes E in [0.05,1.60]"
+p7_2_ferm_N160,1.31624661999246,pairs,bounded cavity beats
+p7_2_ferm_N160_over_N20,1.005798157556461,ratio,no runaway
+p7_2_ferm_max_occ,0.18427092577521437,occ,hard Pauli cap <= 1.0
+p7_2_ferm_max_unit_err,9.614531393253856e-14,max_abs,unitary Dirac sea
+p7_3_akn_k_bragg,5.0653202690516865,1/len,sqrt(lam_max(K_eff))
+p7_3_akn_k_peak_over_k0,3.552500465665758,ratio,k0=0.45
+p7_3_akn_f_perp_max,0.5773128940543605,fraction,transverse scattering
+p7_3_rot_cub_N0,933,vertices,"oblique (3,2,1)/sqrt(14) cubic"
+p7_3_rot_cub_k_max,2.2727272727272765,1/len,sqrt(lam_max(K_eff))
+p7_3_rot_cub_k_peak_over_k0,3.6413578834417457,ratio,k0=0.45
+p7_3_rot_cub_f_perp_max,0.5472217537499383,fraction,misaligned cubic leakage
+p7_3_cub_k_bragg,2.272727272727276,1/len,a=0.88 aligned cubic
+p7_3_cub_k_peak_over_k0,4.229749857370993,ratio,k0=0.45
+p7_3_cub_f_perp_max,0.0,fraction,axis-locked 1D subspace
+p7_4_b_unit_cell_const_err,4.163336342344337e-17,max_abs,cell B_unit @ 1
+p7_4_t00_sum_err,1.1368683772161603e-13,max_abs,|sum(T00_int)-H_bos|
+p7_4_t00_zero_v_min,0.033406927581612525,energy,non-negative at v=0
+p7_4_rk4_H_rel_err_50st,2.1973569946901014e-08,rel_err,uncoupled dt=0.02
+p7_4_lin_Ecav_200,18471263121.1388,energy,"(0, 0) static runaway"
+p7_4_lin_T00_cav_200,-144443454.47276133,energy,negative Killing sea
+p7_4_pg_t_infl,89.96000000000001,t,"(0.01, 0) mass infl."
+p7_4_pg_v_min_peak,1.7466423096306685,speed,early core erosion
+p7_4_pg_v_max_peak,5.044712919967062,speed,stopped at v_stop=5
+p7_4_lam4_Ecav_200,3886.947906270225,energy,"(0, 0.05) local rep."
+p7_4_lam4_suppress_ratio,4752125.206345552,ratio,Ecav_lin/Ecav_lam4
+p7_4_c005_Ecav_200,1444.4654080702917,energy,"(0.01, 0.05) coupled"
+p7_4_c005_T00_cav_200,-31.7219537007095,energy,negative Killing core
+p7_4_c005_v_peak_200,1.6608424315918364,speed,eroded from 1.750
+p7_4_c005_v_center_200,1.54848195551919,speed,|x|<1.5 mean |v|
+p7_4_c005_suppress_ratio,12787611.955218203,ratio,Ecav_lin/Ecav_c005
+p7_4_c015_Ecav_200,546.225451918505,energy,"(0.01, 0.15) coupled"
+p7_4_c015_v_peak_200,1.6821160397819699,speed,eroded from 1.750
+p7_4_c015_suppress_ratio,33816189.0044894,ratio,Ecav_lin/Ecav_c015
+total_runtime_s,171.38,s,headless full run

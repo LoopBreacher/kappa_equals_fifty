@@ -1,0 +1,15 @@
+experiment,metric,value,reference,notes
+P4-1_Cavity,carved_N0_N3_components,1677.0,1204.0,"N=(1677,4530,4059,1204), orphans=(0, 0, 0), face_comp=1"
+P4-1_Cavity,scrambler_gs_gap,1.8021355885704473,0.1,"E_GS=-26.443075, std(<sx>_GS)=2.89e-16"
+P4-1_Reversibility,vac_fixed_point_drift,2.898425447737815e-14,1e-13,"40 Strang steps from phi=pi=0, |Psi_GS>"
+P4-1_Reversibility,rev_err_60_60,9.877865668969123e-15,1e-11,"max_dNorm=8.22e-15, dH/H0=6.28e-05"
+P4-2_Antipodal,peak_absorbed_horizon_E,13.725646949353012,170.92515469585103,8.03% peak absorption into 12-qubit horizon
+P4-2_Antipodal,S_vN_A6_max_bits,1.9016882612527986,6.727195658011311e-15,Half-horizon entanglement vs Uncoupled (6.73e-15)
+P4-2_Antipodal,I3_min_bits,-0.18609765183970306,0.0,Negative tripartite mutual information under N-pole impact
+P4-2_Antipodal,south_causal_Erad_int_ratio,4.547550675114711,1.0,t<=2.5 integrated South-cone E_rad Scrambling/Uncoupled (0.1872/0.0412)
+P4-2_Antipodal,south_causal_dZ6_ratio,20.62143286561715,1.0,t<=2.5 max |dZ6| Scrambling/Uncoupled (0.8155/0.0395)
+P4-3_Page_HP,port_weight_cv_akn_vs_cubic,0.008808261658558273,0.006230338308869503,Cubic z-aligned CV=0.00825
+P4-3_Page_HP,page_12q_rmse_akn,0.070783300687764,0.07411377368727362,Uncoupled Page RMSE=3.2041
+P4-3_Page_HP,antipodal_hp_I_klate3_akn,1.789142495925637,1.7878150632064567,"Uncoupled=-8.88e-16, comp_err=4.00e-15"
+P4-4_Thermo,beta_eff_inelastic,0.1777980855468868,0.9946728414992941,Linear dS/dE over A_in=1.0..4.0 (strict monotone dS=True)
+P4-4_Thermo,dS_hor_max_A40,3.076616262036417,5.278857933613295,"A_in=4.0 settled dS vs 6q Page ceiling, max dNorm=3.35e-14"

@@ -1,0 +1,43 @@
+section,metric,value,unit_or_ref,notes
+Audit,zero_fft_files_clean,2.0,files,AST audit passed
+P6-1A,max_det_g_err,1.1102230246251565e-16,<1e-14,3 traceless strains
+P6-1A,max_e1_rel_err,7.897770258110118e-16,<1e-13,1-form patch
+P6-1A,max_e2_rel_err,5.740273995679396e-16,<1e-13,2-form patch
+P6-1A,max_phi_inf_err,8.881784197001252e-15,<1e-12,harmonic linear
+P6-1A,max_eps_eff_err,8.881784197001252e-16,<1e-13,k^T g^-1 k
+P6-1B,akn21_zener_A_aff,0.9999999999999989,1.000,z=6.0000
+P6-1B,akn32_zener_A_aff,0.9999999999999959,1.000,z=6.0000
+P6-1B,akn32_shear_split_110_pct,2.0012453851388074e-13,%,0.0000%
+P6-1B,cub_nn_zener_A,0.0,0.000,100% split
+P6-1B,cub_nnn_zener_A,0.6666666666666663,0.667,18.35% split
+P6-1B,cub_nnn_shear_split_110_pct,18.35034190722742,%,anisotropic
+P6-1B,akn21_floppy_kb0,12.0,modes,unbraced
+P6-1B,akn21_A_rel_kb050,0.9815359043514098,Zener A,braced kb=0.50
+P6-2,c_gw_plus_z,0.9328311184529243,speed,equal to cross
+P6-2,c_gw_ico,0.9308168251073754,speed,iso=0.216%
+P6-2,dir_iso_pct,0.21616672317420976,%,<1.0%
+P6-2,ligo_static_rmse,0.004438291330159017,dt/T0,4-arm + & x
+P6-2,ligo_live_rmse,0.0037740160999403766,dt/T0,live propagating + & x
+P6-2,em_hplus_cx_Ey,0.9005738583845804,e^-0.1=0.9048,err=0.47%
+P6-2,em_hplus_cx_Ez,0.8904861216350782,e^-0.1=0.9048,err=1.59%
+P6-2,em_strained_split_pct,1.1264543747319304,%,zero EM biref
+P6-2,live_maxwell_gauss_err,3.3306690738754696e-16,<1e-13,80 steps D=M1(g(t))E
+P6-2,live_maxwell_divB_err,7.771561172376096e-16,<1e-14,exact d2 B = 0
+P6-3,omega_gw_over_omega_orb,1.994613582873733,GR=2.000,zero-crossing
+P6-3,polar_quadrature_phase_deg,90.08992235322162,GR=90.0,circular pol
+P6-3,radial_1_over_r_slope,-1.1751749431123475,GR=-1.00,"r in [3.0,6.2]"
+P6-3,tt_polar_eq_ratio,2.8206684150392305,GR=2.828,exact TT projector
+P6-3,eq_h_cross_tt_max,0.0,GR=0,linear at equator
+P6-4,flat_N_out,3.2583209584819547e-28,particles,kG=0
+P6-4,subcrit_N_out,0.016088768126422216,particles,u_min=+0.540
+P6-4,supercrit_N_out,1.713169987357505,particles,u_min=-0.753
+P6-4,supercrit_E_out,1.089169026444464,energy,Sub=0.00600
+P6-4,hawking_turnon_ratio_N,106.48235923942524,Super/Sub,horizon nucleation
+P6-4,hawking_turnon_ratio_E,181.41180364111963,Super/Sub,horizon nucleation
+P6-4,supercrit_max_g,0.5531180109915845,<0.85,BI gradient cap
+P6-4,supercrit_x_H,1.8425385483832246,length,apparent horizon
+P6-4,supercrit_kappa_eff,0.5713901008808818,|du/dx|_H,live slope
+P6-4,supercrit_T_free,0.27211678292369357,R2=0.8737,A=0.646
+P6-4,supercrit_T_chiral,0.3145763567517311,R2=0.8391,A=0.5 fixed
+P6-4,supercrit_T_H_eff,0.09093955898896909,keff/(2pi),live surface gravity
+P6-4,supercrit_unit_err,2.9620460750834354e-07,<1e-6,600-step RK4

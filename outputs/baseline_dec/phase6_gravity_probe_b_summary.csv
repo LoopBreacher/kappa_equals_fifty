@@ -1,0 +1,2 @@
+curl_vs_gr_rel_err,J_earth_kg_m2_s,T_orb_s,rate_WE_gr_mas_yr,rate_NS_geod_mas_yr,gpb_measured_WE_mas_yr,gpb_sigma_WE_mas_yr
+2.8446824914117106e-16,5.858485191e+33,5851.012505157183,39.20780360758056,6626.011816488248,37.2,7.2

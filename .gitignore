@@ -1,0 +1,32 @@
+# Python bytecode, environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local private backup (excluded from public repo)
+.local_backup/
+
+# Compiled flagship PDF (hosted on Zenodo) & LaTeX build artifacts
+papers/flagship_paper/main.pdf
+papers/flagship_paper/*.aux
+papers/flagship_paper/*.bbl
+papers/flagship_paper/*.blg
+papers/flagship_paper/*.log
+papers/flagship_paper/*.out
+papers/flagship_paper/*.fls
+papers/flagship_paper/*.fdb_latexmk
+papers/flagship_paper/*.synctex.gz
+papers/flagship_paper/*.toc
+papers/flagship_paper/*.nav
+papers/flagship_paper/*.snm
+papers/flagship_paper/*Notes.bib

@@ -1,0 +1,358 @@
+\documentclass[10pt,aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\AKN}{\mathrm{AKN}}
+\newcommand{\KD}{\mathrm{KD}}
+\newcommand{\BI}{\mathrm{BI}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\infl}{\mathrm{infl}}
+\newcommand{\Bragg}{\mathrm{Bragg}}
+\newcommand{\ZAMO}{\mathrm{ZAMO}}
+\newcommand{\kappatr}{\tilde{\kappa}_{\mathrm{tr}}}
+
+\begin{document}
+
+\title{Relativistic Fields, Quadrupole Strain Optics, and Regular Black-Hole Lasing on a 3D Hybrid-Whitney Icosahedral Quasicrystal}
+
+\author{Marco Lindenbeck}
+\email{marcolindenbeck@arrowoftime.de}
+\affiliation{Independent Researcher (ORCID: 0009-0003-8413-6027)}
+
+\date{December 20, 2026}
+
+\begin{abstract}
+We formulate and benchmark a zero-FFT, structure-preserving Hybrid-Whitney discrete exterior calculus (DEC) laboratory on the three-dimensional Ammann--Kramer--Neri (AKN) golden-rhombohedral quasicrystal, comparing affine-pullback Whitney mass matrices against diagonal barycentric Hodge duals and matched cubic controls. Exact trilinear $1$- and $2$-form mass matrices eliminate per-cell patch errors ($\le 1.55 \times 10^{-15}$ vs.\ $1.31$), collapse the static constitutive speed mismatch from $12.72\%$ to $3.33 \times 10^{-14}\%$, and tighten the waveguide photon--fermion speed split by $3.39\times$ ($2.508\%$ vs.\ $8.503\%$). Lumping only the $0$-form mass $M_0$ removes superluminal ultraviolet (UV) dispersion and yields a single-component curved-lapse K\"ahler--Dirac waveguide whose chiral Hawking slope equals $0.9993\,c_{\AKN}/(2\pi)$ ($R^2 = 0.9964$), saturating at a finite UV ceiling ($T_{\max} = 0.3238$). Coupling Hybrid-Whitney matter bidirectionally to convex cell-wise Born--Infeld gravity achieves $1.23 \times 10^{-13}$ forward--reverse Strang--Midpoint reversibility, self-dug Zitterbewegung redshift ($0.7901$ vs.\ $\langle u\rangle_\Psi = 0.8153$), photon Shapiro delay ($+1.162$), and $3+1$D ADM Kerr ZAMO clocks within $0.30\%$ of general relativity at $r = 3M$ ($1.61\times$ static at $r = 2.2M$). Volume-preserving Riemannian cell metrics $g_c = \exp(h_c)$ yield exact affine Rank-4 Born--Huang shear isotropy ($A = 1.000000$, with $12$ isostatic floppy modes cured by bracing to $A_{\mathrm{rel}} = 0.9815$), $4$-arm LIGO timing RMSE $0.00377$, orbiting quadrupole waves at $\omega_{\mathrm{GW}}/\Omega_{\mathrm{orb}} = 1.9946$, and a $106.5\times$ particle ($181.4\times$ energy) Dirac-sea Hawking turn-on during collapse. On $3$D regular Painlev\'e--Gullstrand rivers, weak covariant advection drives bosonic black-hole lasing ($1.761 \times 10^8\times$ lumped; $10^{113.14}\times$ consistent $M_0$), whereas Hermitian K\"ahler--Dirac fermions exhibit bounded Pauli-quenched beats ($\max\mathrm{occ} = 0.1843$); inner-horizon pileup converts $57.73\%$ of energy into transverse modes on 3D AKN and $54.72\%$ on an obliquely rotated 3D cubic control ($0.00\%$ axis-aligned), distinguishing generic 3D misalignment from AKN's $2.23\times$ higher spectral ceiling $k_{\max}$, and a local $3+1$D coupled $\PG + \lambda\phi^4$ PDE separates PG-only mass inflation ($t_{\infl} = 89.96$) from $1.28 \times 10^7\times$--$3.38 \times 10^7\times$ self-quenched core erosion. A Bloch-twisted 1-loop QED/Yukawa audit isolates the positive non-decoupling shift $\kappatr = +9.44 \times 10^{-5}$ on $\AKN$~$2/1$.
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Discretizing relativistic field theories on fixed three-dimensional (3D) spatial complexes exposes a persistent geometric tension. Regular Cartesian cubic lattices simplify finite-difference operators and spectral transforms, but their hypercubic point group $O_h$ breaks continuous rotational isotropy at Rank-4 tensor order (producing large directional shear splittings and axis-locked scattering) and staircases curved or spherical black-hole horizons. Unstructured simplicial meshes relieve grid alignment but abandon congruent local cells and frequently require ad hoc regularization or stabilization when coupling bosonic gauge fields, geometric fermions, and curved effective metrics on the same complex.
+
+The 3D Ammann--Kramer--Neri (AKN) icosahedral quasicrystal~\cite{kramer_neri_1984,levine_steinhardt_1984,duneau_katz_1985,senechal_1995}, obtained by cut-and-project from $\mathbb{Z}^6$ into $\mathbb{R}^3_\parallel$ through the rhombic triacontahedron acceptance window, occupies a compelling middle ground. Every edge has unit Euclidean length along one of six icosahedrally symmetric axes, every 2-face is a congruent golden rhombus, and every 3-cell is one of only two golden rhombohedra (prolate and oblate, with volume ratio $\phi = (1+\sqrt{5})/2$). Yet the non-orthogonality of adjacent rhombohedral edges exposes a fundamental limitation of standard diagonal barycentric or circumcentric discrete exterior calculus (DEC)~\cite{hirani_2003,desbrun_2005}: diagonal Hodge stars fail local patch tests on skewed 3-cells and split the constitutive wave speeds of $0/1$-form electric and $2/3$-form magnetic/flux sectors.
+
+Here we build and rigorously audit a \emph{Hybrid-Whitney} formulation of DEC~\cite{whitney_1957,bossavit_1988,arnold_falk_winther_2006} on orphan-free pruned 3D AKN complexes—pairing exact non-diagonal trilinear Whitney/N\'ed\'elec/Raviart--Thomas $1$- and $2$-form mass matrices $(M_1, M_2)$ with lumped diagonal $0$-form mass $M_0$ and cell-volume $3$-form mass $M_3$—strictly without fast Fourier transforms (FFTs). Every experiment runs directly on real-space sparse cochain operators, with zero FFT imports verified by automated AST inspection across all $64$ Python modules in the accompanying open repository.\footnote{\url{https://github.com/LoopBreacher/kappa_equals_fifty} (MIT license).}
+
+This paper makes four main contributions:
+\begin{enumerate}
+  \item \emph{Metric-consistent Hybrid-Whitney DEC and Hawking unification (Sec.~\ref{sec:whitney_hawking}).} We demonstrate that non-diagonal $(M_1, M_2)$ eliminate per-cell patch errors and static constitutive mismatch to machine precision, while lumping $M_0$ cures superluminal ultraviolet (UV) dispersion and restores continuum chiral Hawking scaling on a single-component K\"ahler--Dirac waveguide.
+  \item \emph{Bidirectional Born--Infeld gravity--matter coupling and 3D ADM Kerr clocks (Sec.~\ref{sec:coupled}).} We formulate a rotationally invariant convex cell-wise Born--Infeld (BI) gravitational energy coupled variationally to sparse K\"ahler--Dirac fermions and Maxwell fields, yielding exact time reversibility, self-dug gravitational redshift, photon Shapiro delay, retarded attraction, and accurate $3+1$D ADM Kerr ZAMO frame-dragging clocks.
+  \item \emph{Pure-3D Riemannian quadrupole strain optics and collapse Hawking turn-on (Sec.~\ref{sec:strain}).} We construct volume-preserving Riemannian Whitney mass matrices $M_k(g)$ for traceless symmetric metric strains, establish exact affine Rank-4 Born--Huang shear isotropy (while transparently documenting the $z=6$ Maxwell isostatic floppy modes), reproduce $4$-arm LIGO timing and orbiting quadrupole radiation, and feed a live BI-capped collapse trajectory directly into unitary Dirac-sea Hawking evolution.
+  \item \emph{Regular black-hole lasing vs.\ fermionic Pauli quenching and local back-reaction (Sec.~\ref{sec:laser}).} Using an exact weak covariant $3+1$D Painlev\'e--Gullstrand (PG) advection operator and an exactly Hermitian K\"ahler--Dirac river Hamiltonian on the same pruned 3D AKN waveguide, we contrast sharp bosonic lasing against bounded Pauli-quenched fermionic beats, compare inner-horizon transverse deflection across 3D AKN, obliquely rotated cubic, and axis-aligned cubic waveguides, and evolve a strictly local $3+1$D coupled $\PG + \lambda\phi^4$ PDE separating PG-only mass inflation from self-quenched core erosion.
+\end{enumerate}
+
+Equally important is scientific scope discipline. We present this suite strictly as a structure-preserving, zero-FFT numerical laboratory—not a claim of a unified theory of everything. In Sec.~\ref{sec:loops}, we therefore perform a bare-metal Bloch-twisted 1-loop QED and Yukawa audit on periodic Fibonacci approximants versus cubic controls, explicitly quantifying non-decoupling preferred-frame Lorentz-violating coefficients~\cite{collins_2004,kostelecky_russell_2011} alongside multi-sector finite-tick matching obstructions. We close with a brief outlook highlighting the companion $\mathcal{I}^* \subset SU(2)$ Yang--Mills~\cite{petcher_weingarten_1980} and hybrid 12-qubit horizon-scrambling~\cite{page_1993,hayden_preskill_2007} modules archived in the same repository. The computational laboratory itself was developed through human-directed AI collaboration (detailed in the AI Collaboration and Transparency Statement) and is released with automated machine-precision audit scripts for independent reproducibility.
+
+% ==============================================================================
+\section{Hybrid-Whitney DEC on the 3D AKN Complex and Unitary Hawking Unification}
+\label{sec:whitney_hawking}
+% ==============================================================================
+
+\subsection{Cut-and-Project Geometry and Orphan-Free Pruning}
+
+Let $B_\parallel \in \mathbb{R}^{3\times 6}$ and $B_\perp \in \mathbb{R}^{3\times 6}$ denote the canonical orthonormal icosahedral projection matrices from $\mathbb{Z}^6$ onto physical space $\mathbb{R}^3_\parallel$ and internal space $\mathbb{R}^3_\perp$, with normalized columns $(0,\pm 1,\phi)$, $(\pm 1,\phi,0)$, $(\phi,0,\pm 1)$ in $B_\parallel$ (divided by $\sqrt{1+\phi^2}$) and the Galois-conjugate complement in $B_\perp$. A lattice vertex $\mathbf{s}\in\mathbb{Z}^6$ enters the tiling if $B_\perp \mathbf{s} + \boldsymbol{\delta} \in W_{\mathrm{RT}}$, where $W_{\mathrm{RT}}$ is the rhombic triacontahedron zonotope generated by the six columns of $B_\perp$ and $\boldsymbol{\delta} = (0.013, 0.017, 0.019)$ breaks exact hyperplane degeneracies.
+
+Oriented $1$-edges, golden-rhombus $2$-faces (area $A_f = 2/\sqrt{5}$), and golden-rhombohedral $3$-cells (prolate volume $V_{\mathrm{pro}} = 0.760845$ and oblate volume $V_{\mathrm{obl}} = 0.470228$, ratio $\phi$) define sparse coboundary operators $d_0 : C^0 \to C^1$, $d_1 : C^1 \to C^2$, and $d_2 : C^2 \to C^3$. Truncating vertices to a finite ball or waveguide leaves dangling boundary $0$-, $1$-, and $2$-cells attached to zero $3$-cells; pruning all such orphan cells preserves exact nilpotency,
+\begin{equation}
+  d_1 d_0 = 0, \qquad d_2 d_1 = 0,
+\end{equation}
+and ensures that bosonic Maxwell fields and fermionic K\"ahler--Dirac fields occupy the \emph{exact same} discrete complex. On the open ball $R_{\mathrm{phys}} = 6.5$, pruning removes $(44,88,44)$ orphan $(0,1,2)$-cells, leaving $(N_0,N_1,N_2,N_3) = (1697,4616,4180,1260)$. On the standard thick cylindrical waveguide ($|x| \le 18.0$, $r_\perp \le 2.40$), pruning leaves $(952,2356,1915,510)$ ($N_{\mathrm{tot}} = 5733$ cochains) with strictly one face-adjacent connected component ($\mathtt{face\_components} = 1$).
+
+\subsection{Affine-Pullback Whitney Mass Matrices}
+
+Each golden rhombohedron $c$ anchored at vertex $\mathbf{x}_0$ with unit edge vectors $E_c = [\mathbf{e}_a, \mathbf{e}_b, \mathbf{e}_c] \in \mathbb{R}^{3\times 3}$, cell volume $V_c = |\det E_c|$, and Gram metric $G_c = E_c^T E_c$ is the affine image $\mathbf{x}(\boldsymbol{\xi}) = \mathbf{x}_0 + E_c\boldsymbol{\xi}$ of the reference cube $[0,1]^3$. Pulling back the lowest-order trilinear Whitney (Lagrange $0$-form, N\'ed\'elec edge $1$-form, Raviart--Thomas face $2$-form, and piecewise-constant $3$-form) bases $W_k(\boldsymbol{\xi})$ yields the exact non-diagonal element mass matrices integrated with $8$-point ($2\times 2\times 2$) Gauss--Legendre quadrature:
+\begin{align}
+  M_0^{(c)} &= \frac{V_c}{8} \sum_{q=1}^{8} W_0(\boldsymbol{\xi}_q) W_0(\boldsymbol{\xi}_q)^T, \label{eq:m0}\\
+  M_1^{(c)} &= \frac{V_c}{8} \sum_{q=1}^{8} W_1(\boldsymbol{\xi}_q) G_c^{-1} W_1(\boldsymbol{\xi}_q)^T, \label{eq:m1}\\
+  M_2^{(c)} &= \frac{1}{8 V_c} \sum_{q=1}^{8} W_2(\boldsymbol{\xi}_q) G_c W_2(\boldsymbol{\xi}_q)^T, \label{eq:m2}\\
+  M_3^{(c)} &= \frac{1}{V_c}. \label{eq:m3}
+\end{align}
+Global symmetric positive-definite (SPD) mass matrices $M_k = \sum_{c=1}^{N_3} R_{k,c}^T M_k^{(c)} R_{k,c}$ encode the exact Euclidean inner product on piecewise-polynomial differential forms. In contrast, standard diagonal barycentric Hodge duals assign $D_0[v] = \frac{1}{8}\sum_{c\ni v} V_c$, $D_1[e] = \frac{1}{4}\sum_{c\ni e} V_c$, and $D_2[f] = \frac{1}{2A_f^2}\sum_{c\ni f} V_c$, discarding all off-diagonal couplings between non-orthogonal edges and faces meeting at a vertex.
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig1_hawking_unification.png}
+  \caption{Hybrid-Whitney static unification and curved-lapse K\"ahler--Dirac Hawking benchmark on the 3D AKN complex. (a) Static per-cell patch errors, constitutive speed mismatch ($12.72\% \to 3.33 \times 10^{-14}\%$), and waveguide EM--KD CW speed split ($8.503\% \to 2.508\%$, $3.39\times$ tighter) comparing diagonal barycentric DEC against Hybrid-Whitney DEC. (b) Dynamical Hawking temperature on the single-component pruned waveguide ($|x| \le 18.0$, $r_\perp = 2.40$, $N_{\mathrm{tot}} = 5733$, $\mathtt{face\_components} = 1$), confirming $c_{\AKN} = 0.98308$ and passband chiral slope $0.9993\,c_{\AKN}/(2\pi)$ ($R^2 = 0.9964$). (c) Ratio $T_{\mathrm{fit}}/(\kappa_H/2\pi)$ contrasting pinched ($r_\perp = 1.65$) and single-component ($r_\perp = 2.40$) waveguides through the UV Brillouin ceiling ($T_{\max} = 0.3238$, $3.07\%$ spread at $\kappa_H = 8.0$). (d) Adiabatic horizon ramp convergence at $\kappa_H = 0.40$ ($T_{\mathrm{chiral}}/T_c = 0.988 \to 0.946$ as $\tau_c = 0 \to 12$).}
+  \label{fig:pillar1b2}
+\end{figure*}
+
+\subsection{Static Patch Tests, Constitutive Speed Unification, and Dynamic Dispersion}
+
+Evaluating constant $1$- and $2$-form patch tests on the pruned $R_{\mathrm{phys}} = 6.5$ ball exposes a striking cancellation illusion in diagonal DEC: global volume-integrated inner products appear exact ($\sim 10^{-15}$) because opposite face errors cancel across interior pairs, yet per-cell energy errors reach $0.7236$ ($1$-form) and $1.3090$ ($2$-form). On the anisotropic waveguide bar, even global patch errors degrade to $5.80 \times 10^{-2}$ ($1$-form) and $4.72 \times 10^{-2}$ ($2$-form). Exact Whitney mass matrices reduce \emph{per-cell} errors on the ball to $1.36 \times 10^{-15}$ ($1$-form) and $1.55 \times 10^{-15}$ ($2$-form)---an improvement exceeding $5.3 \times 10^{14}\times$---and global bar errors to $\le 6.78 \times 10^{-16}$.
+
+Harmonic static homogenization directly quantifies the resulting constitutive speeds. On the ball, diagonal DEC yields effective permittivity $\varepsilon_{\eff} = 0.969040$ (linear potential error $0.5277$) and inverse permeability $\mu_{\eff}^{-1} = 1.231255$ (Raviart--Thomas flux error $2.4522$), splitting the constitutive wave speed $\sqrt{\mu_{\eff}^{-1}/\varepsilon_{\eff}} = 1.127205$ by $12.72\%$. Exact Whitney DEC recovers $\varepsilon_{\eff} = 1.00000000$ ($7.99 \times 10^{-15}$) and $\mu_{\eff}^{-1} = 1.00000000$ ($1.23 \times 10^{-13}$), locking the constitutive ratio to $1.00000000$ with a residual split of $3.33 \times 10^{-14}\%$.
+
+For live wave propagation on the shared waveguide bar, we evolve both DEC Maxwell $(E,B)$ and K\"ahler--Dirac fermions~\cite{kahler_1962,becher_joos_1982,banks_dothan_horn_1982,catterall_2018} $\Psi \in C^0 \oplus C^1 \oplus C^2 \oplus C^3$ with orthonormalized coboundaries $\tilde{d}_k = L_{k+1}^T d_k L_k^{-T}$ ($M_k = L_k L_k^T$),
+\begin{equation}
+  \tilde{H}_0 = i(\tilde{d} - \tilde{d}^\dagger) + m_0 \Gamma,
+  \label{eq:kd_flat}
+\end{equation}
+where $\Gamma = \mathrm{diag}(+1_{N_0}, -1_{N_1}, +1_{N_2}, -1_{N_3})$ is the exact parity grading. Exact Whitney reduces the finite-cylinder continuous-wave photon--fermion speed split $|c_{\mathrm{EM}} - c_{\KD}|/c_{\mathrm{EM}}$ by $3.39\times$, from $8.503\%$ ($c_{\mathrm{EM}} = 1.00017$, $c_{\KD} = 0.91512$) to $2.508\%$ ($c_{\mathrm{EM}} = 0.99021$, $c_{\KD} = 0.96537$), while $40+40$ forward--reverse symplectic integration preserves $\nabla\cdot B = 3.89 \times 10^{-16}$, Gauss drift $5.55 \times 10^{-16}$, K\"ahler--Dirac norm $6.66 \times 10^{-16}$, and round-trip reversibility $1.44 \times 10^{-14}$ (Maxwell $\le 9.09 \times 10^{-16}$).
+
+\subsection{Why Hybrid Whitney: Consistent-$M_0$ UV Dispersion and Dirac-Sea Hawking Radiation}
+
+A subtle spectral pathology emerges when full consistent $M_0$ is placed inside a curved-lapse Hawking Dirac-sea quench~\cite{hawking_1975,unruh_1981}. Because every element consistent $0$-form mass $M_0^{(c)} = V_c(M_{1\mathrm{d}} \otimes M_{1\mathrm{d}} \otimes M_{1\mathrm{d}})$ shares condition number $\kappa = 27.00$ identically across cubes and golden rhombohedra, global ill-conditioning ($\kappa(M_0) \approx 80$ on thin bars) arises from vertex coordination heterogeneity and prolate/oblate volume ratios, stretching the high-$k$ spectrum to superluminal bandwidths ($E_{\max} \approx 11.1$ vs.\ $6.4$ diagonal) and amplifying cross-horizon UV mixing under sudden quenches. Replacing $M_0$ by its row-sum lumped diagonal mass $D_0$ while keeping the exact non-diagonal $(M_1, M_2)$ and cell-volume $M_3$ defines the \emph{Hybrid-Whitney} discretization. Note that lumping only $M_0$ while retaining consistent $(M_1, M_2)$ breaks finite-$k$ Hodge dispersion symmetry: the $0$-form sector becomes subluminal whereas $1$/$2$-form Maxwell and $3$-form K\"ahler--Dirac branches remain superluminal, naturally explaining the residual $2.508\%$ finite-waveguide CW speed split despite the $3.33 \times 10^{-14}\%$ static match.
+
+Exploiting the real chiral block structure of the massless K\"ahler--Dirac generator in $(\mathrm{Even}=C^0\oplus C^2,\,\mathrm{Odd}=C^1\oplus C^3)$ ordering permits exact full-spectrum evolution via real chiral singular value decomposition (orthogonality error $8.26 \times 10^{-15}$, eigenpair residual $1.50 \times 10^{-14}$, nilpotency $\le 1.24 \times 10^{-14}$) and matrix-free backward detector probes on the single-component thick waveguide ($N_{\mathrm{tot}} = 5733$, $\mathtt{face\_components} = 1$). Note that the $8$-component $3$D K\"ahler--Dirac cochain represents $N_{\mathrm{flav}} = 2$ degenerate $4$-component Dirac flavors in flat space, and on genuinely curved manifolds obeys Weitzenb\"ock differential-form curvature coupling rather than the spinor Lichnerowicz term. As shown in Fig.~\ref{fig:pillar1b2}, eliminating pinch clusters restores the Hybrid-Whitney longitudinal speed to $c_{\AKN} = 0.98308$ (diagonal $0.95906$). We fit the emergent spectrum against both free-amplitude and fixed chiral-amplitude Fermi--Dirac laws,
+\begin{equation}
+  n_{\mathrm{free}}(E) = \frac{A}{e^{E/T_{\mathrm{free}}} + 1}, \qquad n_{\mathrm{chiral}}(E) = \frac{1/2}{e^{E/T_{\mathrm{chiral}}} + 1}.
+  \label{eq:fd_fits}
+\end{equation}
+Across the passband $\kappa_H \in [0.25, 0.65]$, fixed-amplitude chiral fits recover a linear Hawking slope of $0.9823/(2\pi) = 0.9993\,c_{\AKN}/(2\pi)$ with $R^2 = 0.9964$ (diagonal $0.9301/(2\pi)$, $R^2 = 0.9920$). At $\kappa_H = 0.40$, adiabatic ramping ($\tau_c = 0 \to 12$, unitarity drift $\le 2.53 \times 10^{-8}$ [Hybrid-Whitney; diagonal $6.14 \times 10^{-8}$]) relaxes $T_{\mathrm{free}}/T_c$ from $1.236 \to 1.160$ while nudging $T_{\mathrm{chiral}}/T_c$ slightly below unity from $0.988 \to 0.946$, indicating partial cancellation in the sudden quench between non-adiabatic heating and finite-waveguide graybody or dispersive suppression. Strong surface gravities saturate cleanly at the discrete lattice ceiling $T_{\max}(\kappa_H = 8.0) = 0.3238$ ($3.07\%$ spread vs.\ $6.40\%$ diagonal).
+
+% ==============================================================================
+\section{Unified Semiclassical Born--Infeld Gravity, Matter Back-Reaction, and 3D ADM Kerr Clocks}
+\label{sec:coupled}
+% ==============================================================================
+
+\subsection{Rotationally Invariant Cell-Wise Born--Infeld Gravity}
+
+On a pruned 3D AKN ball ($R_{\mathrm{phys}} = 6.5$, $N_3 = 1260$), edge-wise flux clamping limits $|\Delta\Phi_e|$ along the six icosahedral axes individually, allowing the true 3D Euclidean cell gradient norm $\|\nabla\Phi\|_c$ to overshoot $g_{\max}$ by $27.4\%$ ($1.2744\,g_{\max}$ at $M=50$). We instead define the cell-averaged squared gradient via the exact Whitney $1$-form mass matrix $M_1^{(c)}$,
+\begin{equation}
+  u_c(\Phi) = \frac{1}{V_c} (d_0 \Phi)_c^T M_1^{(c)} (d_0 \Phi)_c \equiv \|\nabla\Phi\|_c^2 \ge 0,
+\end{equation}
+and introduce the strictly convex, rotationally invariant cell-wise Born--Infeld potential~\cite{born_infeld_1934}
+\begin{equation}
+  \mathcal{U}_{\BI}(\Phi) = \frac{1}{\kappa_G} \sum_{c=1}^{N_3} V_c g_{\max}^2 \left(1 - \sqrt{1 - \frac{u_c(\Phi)}{g_{\max}^2}}\right),
+  \label{eq:bi_cell}
+\end{equation}
+with exact positive-definite tangent stiffness weights $w_c(\Phi) = (1 - u_c/g_{\max}^2)^{-1/2} \ge 1$. Damped Newton--PCG solves $\nabla_\Phi \mathcal{U}_{\BI} = -\rho_{\mathrm{dual}}$ across point masses $M \in [0.5, 50]$ with maximum relative residual $8.24 \times 10^{-14}$. At $M = 50$ (where linear Poisson reaches $6.66\,g_{\max}$ and edge-wise clamping hits $1.2744\,g_{\max}$), Eq.~\eqref{eq:bi_cell} enforces $\max_c \|\nabla\Phi\|_c/g_{\max} = 0.99014 < 1.0$ and reduces the core-shell ($r\in[0.95,1.45]$) rotational coefficient of variation by $9.58\times$, from $0.3446\%$ to $0.0360\%$ (Fig.~\ref{fig:pillar2}(a)).
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig2_coupled_gravity_kerr.png}
+  \caption{Unified semiclassical Born--Infeld gravity, Hybrid-Whitney matter back-reaction, and 3D ADM Kerr equatorial clocks. (a) Cell-wise Whitney BI enforces $\|\nabla\Phi\|_c < g_{\max}$ at all masses ($0.99014$ at $M = 50$) versus edge-wise BI ($1.2744$), with $9.58\times$ tighter core-shell isotropy. (b) Evolving from flat vacuum ($\Phi = \Pi = 0$), a massive K\"ahler--Dirac packet digs its own lapse well ($u_{\min} = 0.4729$), redshifts its internal Zitterbewegung clock ($\omega_Z/\omega_0 = 0.7901$ vs.\ $\langle u\rangle_\Psi = 0.8153$), and delays a traversing Maxwell probe by $+1.162$. (c) Retarded causal two-packet attraction ($\Delta d = -0.2030$ linear, $-0.2142$ BI capped below $0.35$); inset shows midpoint potential $\Phi(0,t)$. (d) Skew-symmetric 3D ADM shift-vector Kerr clocks reproduce exact GR ZAMO and prograde rates to $0.30\%$ and $0.35\%$ at $r = 3.0M, a = 0.99M$ (contrasted against the additive scalar model), and run $1.61\times$ faster than static observers in the near-ergosphere regime at $r = 2.2M$.}
+  \label{fig:pillar2}
+\end{figure*}
+
+\subsection{Variational Curved-Lapse Coupling and Emergent Relativistic Effects}
+
+To couple dynamical gravity $(\Phi, \Pi)$ bidirectionally to K\"ahler--Dirac matter $\Psi$ and Maxwell fields $(E, B)$ on a single sparse complex ($R_{\mathrm{phys}} = 5.5$, $N_{\mathrm{tot}} = 6649$), we weight every element mass matrix by the cell lapse $u_c = \exp(\bar{\Phi}_c)$:
+\begin{equation}
+  M_{k,u}(\Phi) = \sum_{c=1}^{N_3} e^{\bar{\Phi}_c} R_{k,c}^T M_k^{(c)} R_{k,c},
+  \label{eq:mu_phi}
+\end{equation}
+yielding the exact variational total Hamiltonian
+\begin{equation}
+  H_{\mathrm{tot}} = \frac{\kappa_G}{2}\,\Pi^T M_0^{-1}\Pi + \mathcal{U}_{\BI}(\Phi) + \Psi^\dagger H_M(\Phi)\Psi + H_{\mathrm{EM}}(\Phi),
+  \label{eq:htot_coupled}
+\end{equation}
+where $\Pi$ is the canonical gravitational momentum ($\dot{\Phi} = \kappa_G M_0^{-1}\Pi$), $H_M(\Phi) = i(M_u d - d^T M_u) + m M_u \Gamma$ is the sparse curved-lapse K\"ahler--Dirac operator acting under the constant flat $M$-norm $\Psi^\dagger M\Psi = 1$ ($iM\dot{\Psi} = H_M\Psi$), and $H_{\mathrm{EM}}(\Phi) = \frac{1}{2}E^T M_{1,u}(\Phi)E + \frac{1}{2}B^T M_{2,u}(\Phi)B$ is the curved-lapse Whitney Maxwell energy. Because this scalar lapse-only coupling leaves the spatial $3$-metric flat ($\gamma_{\mathrm{PPN}} = 0$, coordinate light speed $c(\Phi) = e^\Phi \approx 1 + \Phi$), it produces half the full general-relativistic Shapiro delay ($\gamma_{\mathrm{PPN}} = 1$, constrained by Cassini solar-conjunction data) and serves strictly as a scalar-lapse optical benchmark rather than a full solar-system metric theory.
+Symplectic Strang--Midpoint stepping ($\Delta t = 0.04$) achieves exact sparse $M$-Hermiticity, preserves the K\"ahler--Dirac norm to $5.20 \times 10^{-14}$, holds both $\max|d_2 B|$ and Gauss drift to $\le 3.60 \times 10^{-17}$, and recovers the initial state after $40+40$ forward--reverse ticks to $1.23 \times 10^{-13}$.
+
+Initializing from completely flat vacuum ($\Phi = \Pi = 0$, no prescribed background metric) produces three emergent gravitational phenomena directly from Eq.~\eqref{eq:mu_phi}:
+\begin{itemize}
+  \item \emph{Self-dug redshift and Zitterbewegung clock:} Sweeping $\kappa_G = 0.0 \to 0.4 \to 0.8 \to 1.4$ around a localized massive fermion ($m=1.8$, $N_{\mathrm{occ}}=6.0$) deepens the central potential $\Phi_{\min} = 0 \to -0.2479 \to -0.4662 \to -0.7489$ ($u_{\min} = 1.0000 \to 0.4729$). Its internal Zitterbewegung beating~\cite{lock_1979} redshifts monotonically as $\omega_Z/\omega_Z(0) = 1.0000 \to 0.9480 \to 0.8957 \to 0.7901$, tracking the packet-averaged lapse $\langle u(\Phi)\rangle_\Psi = 1.0000 \to 0.9441 \to 0.8903 \to 0.8153$ (linear correlation $R^2 = 0.9878$; $1{:}1$ identity $R^2 = 0.9717$).
+  \item \emph{Live photon Shapiro delay:} A weak Maxwell dipole pulse crossing the fermion's own self-dug well at $\kappa_G = 1.4$ experiences a positive Shapiro arrival delay~\cite{shapiro_1964} of $\Delta t = +1.162$ at $x = +0.25$ (spatial lag $\Delta x = 0.4296$ at $t=4.0$).
+  \item \emph{Retarded two-packet attraction:} Two identical packets released at $x = \pm 2.2$ from flat vacuum attract causally once the retarded gravitational pulse arrives at the midpoint, closing their separation by $\Delta d(6.0) = -0.2030$ (linear, $\max g = 0.4037$) and $\Delta d(6.0) = -0.2142$ (BI-capped at $0.3211 < g_{\max} = 0.35$).
+\end{itemize}
+
+\subsection{3D Convective ADM Shift-Vector Kerr Clocks}
+
+In the Arnowitt--Deser--Misner (ADM) decomposition~\cite{adm_1962} of the Kerr spacetime~\cite{kerr_1963}, frame dragging enters as a spatial shift vector $\boldsymbol{\beta}(\mathbf{x})$. Discretizing the convective derivative $\boldsymbol{\beta}\cdot\nabla$ with exact trilinear Gauss--Legendre skew-symmetrization yields an antisymmetric operator $A_x^T = -A_x$ to $5.55 \times 10^{-17}$ with calibrated flat wave speed $c_0 = 0.99930$ on the $R_{\mathrm{phys}} = 10.5$ ball. Measuring live 3D equatorial optical light clocks for $a = 0.99M$ yields the exact general-relativistic ordering against locally nonrotating zero-angular-momentum observers (ZAMOs)~\cite{bardeen_1972}: at $r = 3.0M$, $\tau_{\ZAMO} = 0.6136$ ($0.30\%$ vs.\ GR $0.6118$) $>$ prograde $0.5794$ ($0.35\%$ vs.\ $0.5774$) $>$ static $0.5589$ ($3.20\%$ vs.\ $0.5774$) $>$ retrograde $0.4308$ ($6.09\%$ vs.\ $0.4587$). In the deep near-ergosphere regime at $r = 2.2M$ (just outside the equatorial ergosphere boundary $r_{\mathrm{ergo}} = 2.0M$, where static observers remain timelike), $\tau_{\ZAMO} = 0.4468$ ($2.86\%$ vs.\ GR $0.4600$) $>$ static $0.2775$ ($7.98\%$ vs.\ $0.3015$) $>$ prograde $0.2745$ ($8.96\%$ vs.\ $0.3015$) $>$ retrograde $0.1706$ ($12.28\%$ vs.\ $0.1944$); the $\sim 3\%$ lapse deficit on the steep near-ergosphere flank amplifies static and retrograde errors and lifts the measured ZAMO/static ratio ($1.61\times$) modestly above exact GR ($1.53\times$). For contrast, the dotted additive scalar foil in Fig.~\ref{fig:pillar2}(d) omits shift cross-terms via $(d\tau/dt)_{\mathrm{add}} = \sqrt{\max(1 - 2M/r - v_{\mathrm{flow}}^2 - v_{\mathrm{obs}}^2, 0)}$, which incorrectly peaks at $v_{\mathrm{obs}} = 0$ and collapses to zero at $r = 2.2M$.
+
+% ==============================================================================
+\section{Pure-3D Riemannian Quadrupole Strain Optics and Self-Gravitating Horizon Collapse}
+\label{sec:strain}
+% ==============================================================================
+
+\subsection{Riemannian Whitney Mass Matrices and Born--Huang Rank-4 Isotropy}
+
+To represent pure-3D transverse-traceless (TT) metric strain waves without introducing a fourth coordinate axis or graviton particles, we assign each golden rhombohedron $c$ a volume-preserving SPD spatial metric $g_c = \exp(h_c)$ for symmetric traceless strain $h_c$. The reference-cube pullback metric becomes $G_c(g_c) = E_c^T g_c E_c$ with $V_{g,c} = V_c\sqrt{\det g_c}$, promoting Eqs.~\eqref{eq:m1}--\eqref{eq:m2} directly to Riemannian Whitney mass matrices $M_1(g)$ and $M_2(g)$. Across three distinct traceless strains ($h_+$, $h_\times$, and tilted $h_{\mathrm{gen}}$) on $R_{\mathrm{phys}} = 6.5$, volume preservation holds to $|\det g - 1| \le 1.11 \times 10^{-16}$, constant $1$- and $2$-form patch errors stay $\le 7.90 \times 10^{-16}$ and $\le 5.74 \times 10^{-16}$, and harmonic linear homogenization recovers $\Phi = \mathbf{k}\cdot\mathbf{x}$ to $8.88 \times 10^{-15}$ and $\varepsilon_{\eff} = \mathbf{k}^T g^{-1}\mathbf{k}$ to $8.88 \times 10^{-16}$.
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig3_strain_optics_collapse.png}
+  \caption{Pure-3D elastic-metric strain waves, LIGO quadrupole optics, and live BI-collapse Hawking turn-on. (a) Periodic $\AKN$~$2/1$ and $3/2$ achieve exact affine Rank-4 Born--Huang Zener ratio $A = 1.000000$ ($0.0000\%$ $(1,1,0)$ shear split vs.\ $18.35\%$ on $\mathrm{Cubic}$~NN+NNN), while local bracing lifts the $12$ isostatic $z=6$ floppy modes to $A_{\mathrm{rel}} = 0.9815$. (b) Static and live propagating $+$ and $\times$ strain waves reproduce $4$-arm LIGO timing delays with RMSE $0.00444$ and $0.00377$, preserving Gauss and $\nabla\cdot B$ to $\le 7.77 \times 10^{-16}$. (c) Orbiting quadrupole stress radiates $\omega_{\mathrm{GW}}/\Omega_{\mathrm{orb}} = 1.9946$, $90.09^\circ$ polar quadrature, and TT ratio $2.8207$ (GR $2.8284$); inset confirms $1/r$ radial falloff over $r \in [3.0, 6.2]$. (d) Retarded cell-wise BI collapse nucleates an apparent horizon ($x_H = 1.843$, $u_{\min} = -0.753$, $\max g = 0.553 < 0.85$) and drives a $106.5\times$ particle ($181.4\times$ energy) live Dirac-sea Hawking turn-on; inset shows the excited spectrum and Fermi--Dirac fit.}
+  \label{fig:pillar6}
+\end{figure*}
+
+On periodic rational Fibonacci approximants $\AKN$~$2/1$ and $3/2$ (zero boundary faces, exact icosahedral bond count equality across the six axes), Born--Huang affine elasticity theory~\cite{born_huang_1954} predicts exact Rank-4 isotropy. Direct evaluation confirms Zener ratio $A_{\mathrm{aff}} = 1.000000$ on both $\AKN$~$2/1$ and $\AKN$~$3/2$ with $2.00 \times 10^{-13}\%$ ($0.0000\%$) $(1,1,0)$ shear splitting—in sharp contrast to nearest-neighbor cubic ($A = 0$, $100\%$ split) and next-nearest-neighbor cubic ($A = 0.6667$, $18.35\%$ split). However, transparency demands noting the Maxwell counting constraint~\cite{maxwell_1864,lubensky_2015}: the pure 3D AKN graph sits precisely at the isostatic threshold $z = 2N_1/N_0 = 6.0000$. Consequently, under \emph{non-affine} internal relaxation, unbraced $\AKN$~$2/1$ ($k_b = 0$) harbors $12$ floppy modes; adding weak local face-diagonal bracing ($k_b = 0.50$) removes all floppy modes and lifts the fully relaxed Zener ratio to $A_{\mathrm{rel}} = 0.9815$ (Fig.~\ref{fig:pillar6}(a)).
+
+\subsection{Live Strain Waves, LIGO Optics, and Quadrupole Radiation}
+
+On the $R_{\mathrm{phys}} = 8.5$ ball, centroid-corrected strain waves exhibit $0.216\%$ directional speed isotropy ($c_{+z} = c_\times = 0.93283$, $c_{\mathrm{ico}} = 0.93082$). Coupling both static and live propagating $+$/$\times$ strain waves into a $4$-arm optical timing interferometer reproduces exact GR path-length delays $\sqrt{\hat{\mathbf{n}}^T \exp(h)\hat{\mathbf{n}}} - 1$ with $\mathrm{RMSE} = 0.00444$ (static) and $0.00377$ (live). Planar Riemannian Maxwell pulses under $h_+ = 0.20$ propagate at $c_x(E_y) = 0.90057$ ($0.47\%$ from exact $e^{-0.1} = 0.90484$) and $c_x(E_z) = 0.89049$ ($1.59\%$ error, residual polarization split $1.13\%$), while an $80$-step live oscillating-metric evolution $D = M_1(g(t))E$ preserves Gauss's law to $3.33 \times 10^{-16}$ and $\nabla\cdot B$ to $7.77 \times 10^{-16}$.
+
+Driving the strain wave equation with a central orbiting quadrupole stress source ($\Omega_{\mathrm{orb}} = 0.45$) behind a radial-projected Robin--Sommerfeld outer boundary yields radiated polar waves at $\omega_{\mathrm{GW}}/\Omega_{\mathrm{orb}} = 1.9946$ (GR: $2.0000$), circular phase quadrature of $90.09^\circ$ (GR: $90.00^\circ$), radial amplitude decay slope $-1.175$ over $r \in [3.0, 6.2]$ ($0.46\text{--}0.95\,\lambda$ at $c_{\eff} = 0.933$, within $\sim 3\%$ of the exact continuum $\ell = 2$ near-field spherical Hankel envelope $|h_2^{(1)}(kr)|$, log-log slope $-1.21$), exact TT polar-to-equatorial RMS ratio $2.8207$ (GR: $2.8284$), and vanishing equatorial cross polarization ($\max |h_{\times,\mathrm{TT}}^{\mathrm{eq}}| = 0.0$).
+
+\subsection{Self-Gravitating BI Collapse and Live Hawking Turn-On}
+
+Starting from flat vacuum ($\Phi = 0, u = 1$) on a single unified pruned AKN waveguide ($|x| \le 16.0$, $r_\perp \le 2.40$, $\mathtt{face\_components} = 1$), we evolve retarded cell-wise BI gravity ($g_{\max} = 0.85$) with transverse flux screening,
+\begin{equation}
+  \dot{\Pi}_i = -\frac{\partial\mathcal{U}_{\BI}}{\partial\Phi_i} - \mu_{\mathrm{scr}}^2 M_{0,ii}\Phi_i - \kappa_G\rho_i(t) - \gamma_g\Pi_i,
+  \label{eq:bi_collapse_screen}
+\end{equation}
+at screening mass $\mu_{\mathrm{scr}} = 0.72$ and radiative damping $\gamma_g = 0.70$, coupled into the Hybrid-Whitney Dirac-sea Hamiltonian through the sign-changing, horizon-capable lapse map
+\begin{equation}
+  u_c(\bar{\Phi}_c) = \frac{\tanh\!\left[\alpha_0(\bar{\Phi}_c + 1)\right]}{\tanh(\alpha_0)}, \qquad \alpha_0 = 1.0.
+  \label{eq:u_collapse}
+\end{equation}
+In contrast to the strictly positive exponential lapse $e^{\bar{\Phi}_c}$ of Sec.~\ref{sec:coupled}, Eq.~\eqref{eq:u_collapse} flips sign smoothly across $u_c = 0$, forming a Rindler-type coordinate horizon inside $H_M(u)$. Super-critical collapse ($\kappa_G = 42$) spontaneously nucleates an apparent horizon at $t_H = 3.90$ ($u_{\min} = -0.048$ at $t=3.90$, deepening to $-0.753$, $x_H = 1.843$, $\max_c \|\nabla\Phi\|_c = 0.5531 < 0.85$, live slope $\kappa_{\eff} = 0.5714$). Feeding the saved trajectory $u(x,t)$ directly into a $600$-step backward RK4 Hybrid-Whitney Dirac-sea probe (unitarity drift $\le 2.96 \times 10^{-7}$) yields $N_{\mathrm{out}} = 1.7132$ ($E_{\mathrm{out}} = 1.0892$) versus sub-critical collapse ($\kappa_G = 14$, $u_{\min} = +0.540$: $N_{\mathrm{out}} = 0.01609$, $E_{\mathrm{out}} = 0.00600$) and flat vacuum ($3.26 \times 10^{-28}$)---a $106.5\times$ particle ($181.4\times$ energy) turn-on. The emergent spectrum fits Eq.~\eqref{eq:fd_fits} at $T_{\mathrm{free}} = 0.2721$ ($R^2 = 0.8737$; fixed-amplitude $T_{\mathrm{chiral}} = 0.3146$, $R^2 = 0.8391$), elevated $\sim 3\times$ above the late static Hawking temperature $T_{H,\eff} = \kappa_{\eff}/(2\pi) = 0.0909$; we explicitly attribute this excess to the transient dynamical collapse-and-bounce burst rather than equilibrium thermality.
+
+% ==============================================================================
+\section{Regular Black-Hole Lasing vs.\ Fermionic Pauli Quenching and Local \texorpdfstring{$3+1$D}{3+1D} Back-Reaction}
+\label{sec:laser}
+% ==============================================================================
+
+\subsection{Covariant Painlev\'e--Gullstrand Bosonic vs.\ Hermitian Fermionic Rivers}
+
+Nonsingular black holes replace the central curvature singularity with a trapped region bounded by an outer event horizon and an inner Cauchy (or white-hole) horizon~\cite{hayward_2006}. In horizon-penetrating metrics, inner horizons trigger both classical mass inflation~\cite{poisson_israel_1990,carballo_rubio_2018,carballo_rubio_2022} and self-amplifying Hawking radiation known as \emph{black-hole lasing}~\cite{corley_jacobson_1999,coutant_parentani_2010,finazzi_parentani_2010,steinhauer_2014}. To test both effects directly in $3$D without dimensional reduction, we place two exact regular Painlev\'e--Gullstrand river profiles $v(x) \le 0$ on the single-component pruned AKN waveguide ($|x|\le 18.0$, $r_\perp \le 2.40$, $N_0 = 952$, $N_3 = 510$, $\mathtt{face\_components}=1$): the smooth two-horizon cavity $v(x) = -v_{\max}\operatorname{sech}(x/w_c)$ ($w_c = 3.8$, horizons at $x_\pm = \pm w_c\operatorname{arccosh} v_{\max}$ iff $v_{\max}>1$) and the exact Hayward regular black-hole river $v_{\mathrm{Hay}}(x) = -\sqrt{2M r^2/(r^3 + 2M\ell^2)}$ ($\ell = 2.2$, $r(x) = \max(x + r_{\mathrm{pk}}, 0)$, critical nucleation mass $M_{\crit} = \frac{3\sqrt{3}}{4}\ell$).
+
+On a Neumann waveguide with jagged lateral boundaries, naively symmetrizing advection as $\frac{1}{2}(v\partial_x + \partial_x v)$ injects a spurious $-\frac{1}{4}(v')^2$ tachyonic potential that destabilizes even sub-critical flows. We instead discretize the exact weak covariant $3+1$D Painlev\'e--Gullstrand wave equation $(\partial_t + \partial_x v)(\partial_t + v\partial_x)\phi = \Delta\phi$ via the cell-wise advection block
+\begin{equation}
+  B_{v,\mathrm{raw},ij} = -\int_\Omega N_i(\mathbf{x})\,v(x)\,\frac{\partial N_j}{\partial x}\,\dd V,
+  \label{eq:bv_cov}
+\end{equation}
+which annihilates constants identically ($\|B_{v,\mathrm{raw}}\mathbf{1}\|_\infty = 1.11 \times 10^{-16}$; per-cell template $4.16 \times 10^{-17}$). In $M_0$-orthonormalized coordinates (either lumped diagonal $M_0$ or consistent trilinear $M_0$), the first-order generator with outer absorbing sponge $S_{\mathrm{sp}}$ strictly outside $|x| > 13.0$ reads
+\begin{equation}
+  G_{\mathrm{bos}} = \begin{pmatrix} \tilde{B}_v & I \\ -K_{\eff} & -\tilde{B}_v^T - S_{\mathrm{sp}} \end{pmatrix}.
+  \label{eq:g_bos}
+\end{equation}
+For $S_{\mathrm{sp}} = 0$, the Schur complement $K_{\eff} - \tilde{B}_v^T \tilde{B}_v$ stays positive semidefinite for all $|v_{\max}| \le 1$, guaranteeing exact sub-critical stability. In parallel, on the $|x|\le 16.0$, $r_\perp \le 2.40$ AKN bar ($N_{\mathrm{tot}} = 5077$, $\mathtt{face\_components}=1$), we assemble the exact Hybrid-Whitney K\"ahler--Dirac river Hamiltonian
+\begin{equation}
+  \tilde{H}_{\mathrm{ferm}}(v) = i(\tilde{d} - \tilde{d}^\dagger - \tilde{A}_v) + m_0\Gamma,
+  \label{eq:h_ferm}
+\end{equation}
+using sector-wise skew-symmetric mass-orthonormalized derivatives $\tilde{D}_{x,k}$ (skew error $0.00$ across all $k=0\dots 3$) and $\tilde{A}_{v,k} = -\frac{1}{2}(V_k\tilde{D}_{x,k} + \tilde{D}_{x,k}V_k)$. Exact Hermiticity ($\|\tilde{H}_{\mathrm{ferm}} - \tilde{H}_{\mathrm{ferm}}^\dagger\|_\infty = 0.00$ across every $\operatorname{sech}$ and Hayward profile) mathematically enforces $\mathrm{Im}\,\omega \equiv 0$, forbidding exponential single-particle lasing.
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig4_regular_bh_lasing.png}
+  \caption{Regular black-hole lasing, Pauli quenching, inner-horizon blueshift saturation, and local $3+1$D $\PG + \lambda\phi^4$ back-reaction on the single-component 3D AKN waveguide. (a) Complex-spectrum stability phase diagram showing zero growth below horizon nucleation ($v_{\max} \le 1$, Hayward $M/M_{\crit}=0.85$), sharp lasing onset above threshold (inset: unstable cavity mode count $N_{\mathrm{unst}}(v_{\max})$), and exact $\mathrm{Im}\,\omega = 0$ for K\"ahler--Dirac fermions. (b) At $v_{\max} = 1.75$, lumped bosonic energy explodes to $1.761 \times 10^8 E_0$ (consistent $M_0$: $10^{113.14} E_0$) while the unitary Dirac sea yields bounded beats ($\max\mathrm{occ} = 0.1843 \le 1.0$). (c) Three-way inner-horizon blueshift pileup saturating below the discrete upper spectral ceilings $k_{\max} = \sqrt{\lambda_{\max}(K_{\eff})}$; inset compares the transverse energy fraction $f_\perp(t)$ across 3D AKN ($57.73\%$), obliquely rotated 3D Cubic ($54.72\%$), and axis-aligned 3D Cubic ($0.00\%$). (d) Strictly local $3+1$D $\PG + \lambda\phi^4$ PDE contrasting linear runaway, PG-only dynamical mass inflation ($t_{\infl} = 89.96$, $v_{\mathrm{peak}} > 5$), and coupled self-quenching ($1.28 \times 10^7\times$ and $3.38 \times 10^7\times$) with smooth core erosion.}
+  \label{fig:pillar7}
+\end{figure*}
+
+\subsection{Stability Phase Diagram and Bosonic Runaway vs.\ Pauli Quenching}
+
+Diagonalizing $G_{\mathrm{bos}}$ directly confirms sharp horizon-nucleation lasing (Fig.~\ref{fig:pillar7}(a)). For all sub-critical flows ($v_{\max} \in \{0.60, 0.85, 1.00\}$ and Hayward $M/M_{\crit} = 0.85$), both lumped and consistent $M_0$ exhibit zero unstable modes ($\Gamma_{\max} \le 1.35 \times 10^{-14}$ lumped, $\le 1.83 \times 10^{-14}$ consistent). Immediately above threshold, cavity-trapped lasing modes appear: at $v_{\max} = 1.25$, $\Gamma_{\max} = 0.01515$ (lumped, $2$ modes) and $0.02789$ (consistent, $3$ modes); at $v_{\max} = 1.85$, $\Gamma_{\max} = 0.08582$ ($8$ modes, $\mathtt{cav\_frac} = 0.9989$) and $1.04156$ ($28$ modes, $\mathtt{cav\_frac} = 1.0000$); at $v_{\max} = 2.05$, $\Gamma_{\max} = 0.09497$ ($13$ modes) and $2.81135$ ($36$ modes, $29.6\times$ faster; peaking at $35.3\times$ at $v_{\max} = 1.65$). The exact Hayward profile confirms identical nucleation physics: $M/M_{\crit} = 1.40$ gives $\Gamma_{\max} = 0.01254$ (lumped) and $0.01124$ (consistent).
+
+Time-domain evolution at $v_{\max} = 1.75$ over $T = 160$ from a unit-energy localized cavity seed demonstrates the dramatic boson--fermion bifurcation (Fig.~\ref{fig:pillar7}(b)). Sparse RK4 evolution of the lumped boson explodes to $E(160)/E_0 = 1.761 \times 10^8$ (matching exact spectral propagation of $G_{\mathrm{bos}}$ to $6.07 \times 10^{-8}$ relative error, $\Gamma_{\max} = 0.06122$), while superluminal consistent-$M_0$ dispersion amplifies the seed to $10^{113.14}\,E_0$ ($\Gamma_{\max} = 0.83017$). Physically, the lumped-$M_0$ instability is a \emph{discrete Brillouin-zone advection-reversal laser}: whereas continuum supersonic cavities laser via superluminal UV dispersion, the finite-element advection block $B_{v,\mathrm{raw}}$ carries lattice dispersion $v\sin(ka)/a$, yielding lab-frame branches $\omega_{\mathrm{lab}}(k) = |v|\sin(ka)/a - 2\sin(ka/2)/a$ whose group velocity reverses past $ka \approx 1.05\,\mathrm{rad}$ (with a zero-frequency partner root near $ka \approx 1.92\,\mathrm{rad}$ at $v = -1.75$). Consistent $M_0$ combines true superluminal wave speed with enhanced zone-edge advection, amplifying growth rates up to $35.3\times$. In direct contrast, exact unitary evolution of the $3$D Hybrid-Whitney K\"ahler--Dirac Dirac sea ($65$ flat positive probes across $E \in [0.05, 1.60]$, unitarity error $\le 9.61 \times 10^{-14}$) settles into bounded cavity oscillations: $N_{\mathrm{ferm}}(20) = 1.3087 \to N_{\mathrm{ferm}}(160) = 1.3162$ (ratio $1.006$), strictly respecting the hard Pauli exclusion ceiling with $\max\mathrm{occ} = 0.1843 \le 1.0$.
+
+\subsection{Inner-Horizon Blueshift Pileup and 3-Way Transverse Deflection Control}
+
+Launching an inward-moving low-frequency Gaussian wavepacket ($k_0 = 0.45$, $\sigma = 1.8$, $x_0 = +9.5$) into the $v_{\max} = 1.75$ core drives rapid blueshift pileup bounded strictly below each waveguide's discrete upper spectral ceiling $k_{\max} \equiv \sqrt{\lambda_{\max}(K_{\eff})}$ (not to be confused with the cubic Brillouin edge $\pi/a = 3.570$): $k_{\max} = 5.065$ on 3D AKN versus $2/a = 2.273$ on both $a = 0.88$ cubic bars (Fig.~\ref{fig:pillar7}(c)). To separate genuine aperiodic quasicrystal scattering from geometric lattice misalignment and jagged lateral boundaries, we add an obliquely rotated 3D cubic control ($R \in SO(3)$ aligning $\hat{x}$ with $(3,2,1)/\sqrt{14}$, vertex-pruned, $N_0 = 933$, $N_3 = 460$, $\mathtt{face\_components} = 1$, exact nilpotency $d_1 d_0 = d_2 d_1 = 0$, $K = d_0^T M_1 d_0$ to $1.33 \times 10^{-15}$). Under the exact same stiffness decomposition $K = K_x + K_\perp$: (i) 3D AKN ($N_0 = 952$) peaks at $3.55\,k_0$ ($31.6\%$ of $k_{\max}$) with $f_{\perp,\max} = 57.73\%$; (ii) the obliquely rotated 3D cubic control ($N_0 = 933$) peaks at $3.64\,k_0$ ($72.1\%$ of $k_{\max}$) with $f_{\perp,\max} = 54.72\%$; and (iii) the axis-aligned 3D cubic bar ($N_0 = 1025$) peaks at $4.23\,k_0$ ($83.7\%$ of $k_{\max}$) with $f_{\perp,\max} = 0.00\%$. Thus the $0.00\%$ cubic value reflects a trivial separation-of-variables invariant subspace along axis-aligned coordinates; the obliquely rotated control reveals that strong transverse conversion ($\sim 55\%\text{--}58\%$) arises generically whenever 3D lattice bonds misalign with the flow axis inside jagged Neumann walls, with AKN distinguished by orientation-independent generic 3D scattering and a $2.23\times$ higher isotropic spectral ceiling $k_{\max}$.
+
+\subsection{First-Principles Local \texorpdfstring{$3+1$D}{3+1D} Coupled \texorpdfstring{$\PG + \lambda\phi^4$}{PG + lambda phi\textasciicircum 4} PDE}
+
+To remove any phenomenological global-energy rate law from back-reaction, we close the system with a strictly local $3+1$D variational PDE coupling $(\phi,\pi)$ to live metric perturbations $(\delta\Phi, \Pi_g)$ over the static background $\Phi_0 = -\frac{1}{2}v_0^2$ via $v(\mathbf{x},t) = -\sqrt{\max(0,-2(\Phi_0 + \delta\Phi)) + 10^{-12}}$:
+\begin{align}
+  \dot{\phi} &= \pi + M_0^{-1} B_{v,\mathrm{raw}}(v)\phi, \\
+  \dot{\pi}  &= -M_0^{-1} K\phi - \lambda_4\phi^3 - M_0^{-1} B_{v,\mathrm{raw}}(v)^T\pi - S_{\mathrm{sp}}\pi, \\
+  \dot{\delta\Phi} &= \Pi_g, \\
+  \dot{\Pi}_g &= -M_0^{-1} K\,\delta\Phi - \kappa_G M_0^{-1} T_{00}^{\mathrm{int}} - (S_{\mathrm{sp}} + \eta_g)\Pi_g,
+\end{align}
+with Dirichlet end-cap pinning $|x|>16.5$ and bulk radiative damping $\eta_g = 0.15$. The integrated local Killing energy per vertex, $T_{00,i}^{\mathrm{int}} = \frac{1}{2}M_{0,ii}\pi_i^2 + \mathrm{grad2}_{v,i} + \frac{\lambda_4}{4}M_{0,ii}\phi_i^4 + \pi_i(B_{v,\mathrm{raw}}\phi)_i$ with $\mathrm{grad2}_{v,i} = \sum_{c\ni i}\frac{1}{16}\phi_c^T K_c \phi_c$ (distributing each rhombohedron's gradient energy $\frac{1}{2}\phi_c^T K_c\phi_c$ equally among its $8$ vertices), reproduces the exact global Hamiltonian to $|\sum_i T_{00,i}^{\mathrm{int}} - H_{\mathrm{bos}}| = 1.14 \times 10^{-13}$, is strictly non-negative at $v=0$ ($\min = 0.0334$), and conserves $H_{\mathrm{bos}}$ over $50$ uncoupled RK4 steps ($\Delta t = 0.02$, $\lambda_4 = 0.05$) to $2.20 \times 10^{-8}$.
+
+\begin{table*}[tbp]
+  \caption{First-principles local $3+1$D coupled $\PG + \lambda\phi^4$ back-reaction regimes on the single-component 3D AKN regular black-hole waveguide ($v_{\mathrm{init}} = 1.75$, $w_c = 3.8$, $T = 200$, $\Delta t = 0.04$, initial discrete $x_H(0) = 4.129$ and $v_{\mathrm{center}}(0) = 1.6967$; these differ slightly from continuum $x_H = 4.403$ and $v(0) = 1.7500$ due to discrete vertex-crossing interpolation and $|x|<1.5$ spatial averaging). The PG-only run stops cleanly at $v_{\mathrm{stop}} = 5.0$ upon triggering a Killing-sourced scalar analogue of inner-horizon mass inflation.}
+  \label{tab:p74}
+  \begin{ruledtabular}
+  \begin{tabular}{lccccccc}
+    Regime $(\kappa_G, \lambda_4)$ & Status & $E_{\mathrm{cav}}$ (final) & $T_{00,\mathrm{cav}}$ (final) & $v_{\mathrm{peak}}$ (min / final / max) & $v_{\mathrm{center}}$ & $x_H$ & Suppression \\
+    \midrule
+    Linear static $(0.00, 0.00)$       & $T=200.0$         & $1.847\times 10^{10}$ & $-1.444\times 10^{8}$ & $1.7500 / 1.7500 / 1.7500$ & $1.6967$ & $4.129$ & $1.00\times$ \\
+    PG metric only $(0.01, 0.00)$      & Infl.\ at $89.96$ & $1.903\times 10^{4}$  & $+1.166\times 10^{3}$ & $1.7466 / 5.0447 / 5.0447$ & $2.0740$ & $9.009$ & --- \\
+    $\lambda\phi^4$ only $(0.00, 0.05)$& $T=200.0$         & $3.887\times 10^{3}$  & $-1.662\times 10^{2}$ & $1.7500 / 1.7500 / 1.7500$ & $1.6967$ & $4.129$ & $4.75\times 10^{6}\times$ \\
+    $\PG+\lambda\phi^4$ $(0.01, 0.05)$ & $T=200.0$         & $1.444\times 10^{3}$  & $-3.172\times 10^{1}$ & $1.6484 / 1.6608 / 1.8453$ & $1.5485$ & $3.866$ & $1.28\times 10^{7}\times$ \\
+    $\PG+\lambda\phi^4$ $(0.01, 0.15)$ & $T=200.0$         & $5.462\times 10^{2}$  & $-2.593\times 10^{1}$ & $1.6643 / 1.6821 / 1.7622$ & $1.5946$ & $3.928$ & $3.38\times 10^{7}\times$ \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:p74} and Fig.~\ref{fig:pillar7}(d) separate the physical mechanisms cleanly. Local PG metric back-reaction alone ($\kappa_G = 0.01, \lambda_4 = 0$) first exhibits weak negative-$T_{00}$ core erosion ($v_{\min,\mathrm{peak}} = 1.7466 < 1.7500$), but runaway positive-$T_{00}$ pileup then triggers finite-time blowup at $t_{\infl} = 89.96$ ($v_{\mathrm{peak}} = 5.0447$, $x_H = 9.009$, stopped cleanly before float overflow)---a Killing-sourced scalar analogue of inner-horizon mass inflation rather than full Einsteinian Misner--Sharp counter-streaming null-flux inflation. Local $\lambda\phi^4$ contact repulsion alone saturates the laser at $4.75 \times 10^6\times$ suppression. Combining \emph{both} local couplings halts blowup completely, deepens suppression to $1.28 \times 10^7\times$ ($\lambda_4 = 0.05$) and $3.38 \times 10^7\times$ ($\lambda_4 = 0.15$), sustains a negative Killing core ($T_{00,\mathrm{cav}} = -31.72$), and smoothly erodes the trapping region ($v_{\mathrm{peak}}: 1.750 \to 1.661$, $v_{\mathrm{center}}: 1.697 \to 1.548$, $x_H: 4.129 \to 3.866$). Table~\ref{tab:master} collects the key invariants across Sections~\ref{sec:whitney_hawking}--\ref{sec:loops}.
+
+\begin{table*}[tbp]
+  \caption{Master verification summary across the Hybrid-Whitney 3D AKN computational suite. Every figure is bound directly to audited CSV datasets in \texttt{outputs/whitney/} (zero FFTs, zero \texttt{NaN}/non-finite entries).}
+  \label{tab:master}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{ruledtabular}
+  \begin{tabular}{llcc}
+    Section / Module & Primary Invariant or Physical Observable & Measured Value & Reference / Control \\
+    \midrule
+    Sec.~\ref{sec:whitney_hawking}: Hodge Duals & Ball per-cell $1f/2f$ patch max & $1.36\times 10^{-15}$ / $1.55\times 10^{-15}$ & Diag.: $0.7236$ / $1.3090$ \\
+    Sec.~\ref{sec:whitney_hawking}: Homogenization & Constitutive speed split $|\sqrt{\mu^{-1}/\varepsilon}-1|$ & $3.33\times 10^{-14}\%$ & Diag.: $12.72\%$ \\
+    Sec.~\ref{sec:whitney_hawking}: Waveguide & EM--KD CW split & $2.508\%$ & Diag.: $8.503\%$ ($3.39\times$) \\
+    Sec.~\ref{sec:whitney_hawking}: Hawking & Chiral slope / $[c_{\AKN}/(2\pi)]$ ($R^2$) & $0.9993$ ($0.9964$) & $T_{\max}(8)=0.3238$ \\
+    Sec.~\ref{sec:coupled}: Whitney BI & Max cell norm at $M=50$ (Newton res.) & $0.99014 < 1$ ($8.24\times 10^{-14}$) & Edge BI: $1.2744$ \\
+    Sec.~\ref{sec:coupled}: Reversibility & $40+40$ round-trip ($\max|d_2B|$, Gauss) & $1.23\times 10^{-13}$ ($3.60\times 10^{-17}$) & $M$-norm: $5.20\times 10^{-14}$ \\
+    Sec.~\ref{sec:coupled}: Self-Well & Zitter.\ $\omega_Z/\omega_0$ / Shapiro $\Delta t$ & $0.7901$ / $+1.162$ & $\langle u\rangle_\Psi = 0.8153$ \\
+    Sec.~\ref{sec:coupled}: Kerr ADM & ZAMO $r=3M$ err / $r=2.2M$ vs.\ static & $0.30\%$ / $1.61\times$ & GR: $0.6118$ / $1.53\times$ \\
+    Sec.~\ref{sec:strain}: Riemannian Patch & $|\det g-1|$ / $1f$ patch / $\varepsilon_{\eff}$ err & $1.11\times 10^{-16}$ / $7.90\times 10^{-16}$ / $8.88\times 10^{-16}$ & 3 traceless strains \\
+    Sec.~\ref{sec:strain}: Born--Huang & $\AKN$~$3/2$ $A_{\mathrm{aff}}$ ($(110)$ split) & $1.000000$ ($0.0000\%$) & Cubic NN+NNN: $18.35\%$ \\
+    Sec.~\ref{sec:strain}: LIGO \& GW & Live $4$-arm RMSE / $\omega_{\mathrm{GW}}/\Omega_{\mathrm{orb}}$ / TT & $0.00377$ / $1.9946$ / $2.8207$ & GR: $0$ / $2.0$ / $2.8284$ \\
+    Sec.~\ref{sec:strain}: Collapse & Hawking turn-on $N_{\mathrm{out}}$ / $E_{\mathrm{out}}$ & $106.5\times$ / $181.4\times$ & $T_{\mathrm{free}}=0.2721$ ($R^2=0.874$) \\
+    Sec.~\ref{sec:laser}: Regular BH & Sub-crit $\Gamma_{\max}$ / KD $\max|\mathrm{Im}\,\omega|$ & $\le 1.35\times 10^{-14}$ / $0.0$ & $v_{\max}=2.05$: $0.095 / 2.811$ \\
+    Sec.~\ref{sec:laser}: Lasing vs.\ Pauli & Boson $E(160)/E_0$ vs.\ KD $\max\mathrm{occ}$ & $1.761\times 10^8$ vs.\ $0.1843$ & Cons.\ $M_0$: $10^{113.14}$ \\
+    Sec.~\ref{sec:laser}: Blueshift & Transverse $f_{\perp,\max}$ ($3$-way) & $57.73\%$ (AKN, $3.55\,k_0$) & Rot.\ $54.72\%$ / Aln.\ $0.00\%$ \\
+    Sec.~\ref{sec:loops}: 1-Loop QED & Isotropic $\kappatr$ ($m=0.60$, $3^3$ twists) & $+9.44\times 10^{-5}$ ($\AKN$~$2/1$) & Cubic $5^3$: $+6.62\times 10^{-5}$ \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+% ==============================================================================
+\section{Radiative Scope, Preferred-Frame Limits, and Outlook}
+\label{sec:loops}
+% ==============================================================================
+
+\subsection{Bloch-Twisted 1-Loop Yukawa and QED Audit}
+
+A rigorous test of any fixed-frame discrete spacetime is radiative Lorentz violation at one loop~\cite{collins_2004,kostelecky_russell_2011}. We construct exact Bloch-twisted Hybrid-Whitney cochain complexes on periodic Fibonacci approximants ($\AKN$~$2/1$, $L_{\mathrm{box}} = 4.4541$, $N_{\mathrm{tot}} = 1088$) and matched periodic cubic tori ($\mathrm{Cubic}$~$5^3$, $L_{\mathrm{box}} = 5.0$, $N_{\mathrm{tot}} = 1000$) using zero-FFT $3\times 3\times 3$ Monkhorst--Pack twist averaging, Daleckii--Krein momentum derivatives ($\le 8.39 \times 10^{-9}$ vs.\ finite differences), exact inversion symmetry ($0.00$), and Bloch periodicity ($4.04 \times 10^{-13}$ on $\AKN$~$2/1$; $1.10 \times 10^{-13}$ on $\mathrm{Cubic}$~$5^3$).
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig5_preferred_frame_loops.png}
+  \caption{Zero-FFT Bloch-twisted 1-loop Yukawa and QED preferred-frame renormalization audit. (a) Sharp continuum 3D cutoff converges to Collins et al.~\cite{collins_2004} ($+1/(24\pi^2)$ Yukawa, $+1/(30\pi^2)$ QED), while finite-tick regularization splits the zero-crossing roots ($\eta^*_{\mathrm{Yuk}} = 0.8213$ vs.\ $\eta^*_{\mathrm{QED}} = 0.8580$). (b) Six-geometry $(1,1,0)$ birefringence decomposition showing exact $O_h$ cubic isotropy ($8.62 \times 10^{-8}$) versus finite-approximant phason offset ($1.35\%$) on $\AKN$~$2/1$. (c) Non-decoupling mass sweep highlighting Ward photon-mass decay ($781.5\times$ on $\AKN$~$2/1$, $17{,}589.9\times$ on $\mathrm{Cubic}$~$5^3$) and positive isotropic QED plateau $\kappatr = +9.44 \times 10^{-5}$ ($\AKN$~$2/1$) and $+6.62 \times 10^{-5}$ ($\mathrm{Cubic}$~$5^3$). (d) Discrete Bragg band flattening keeps bare-metal QED strictly negative for all finite tick rates $\Omega_t > 0$.}
+  \label{fig:pillar5}
+\end{figure*}
+
+Four sharp radiative findings emerge (Fig.~\ref{fig:pillar5}):
+\begin{enumerate}
+  \item \emph{Continuum benchmark and root splitting:} All $1$-loop shifts divide the $8$-component $3$D K\"ahler--Dirac trace by $N_{\mathrm{flav}} = 2$ to report per-Dirac-flavor coefficients. Under a symmetrically routed ($k \pm p/2$) sharp 3D spatial cutoff $|\mathbf{k}|\le\Lambda$, our Euclidean resolvent integrator reproduces the exact analytic shifts of Collins et al.~\cite{collins_2004} at $\Lambda/m = 80$: $+0.0042201$ (exact $1/(24\pi^2) = +0.0042217$) for Yukawa and $+0.0033767$ (exact $1/(30\pi^2) = +0.0033774$) for QED. Adding a finite tick cutoff $|k_4| \le \eta\Lambda$ at $\Lambda/m = 40$ splits the cancellation roots ($\eta^*_{\mathrm{Yuk}} = 0.8213$ vs.\ $\eta^*_{\mathrm{QED}} = 0.8580$), leaving irreducible cross-sector residuals ($+2.70 \times 10^{-4}$ and $-2.07 \times 10^{-4}$).
+  \item \emph{Ward decay and rank-2 birefringence:} Passing from $1^3$ to $3^3$ Bloch twists suppresses the spurious finite-torus photon mass $m_\gamma^2$ (evaluated with both the paramagnetic bubble and the diamagnetic tadpole $\partial^2\tilde{H}/\partial q_\epsilon^2$) by $781.5\times$ on $\AKN$~$2/1$ and $17{,}589.9\times$ on $\mathrm{Cubic}$~$5^3$. Because the parity- and $T$-even dimension-4 effective action depends only on symmetric rank-2 tensors, $O_h$ cubic symmetry drives $(1,1,0)$ birefringence to $8.62 \times 10^{-8}$ at $m = 1.20$, whereas the asymmetric shift $\boldsymbol{\delta}$ on the small rational $\AKN$~$2/1$ approximant retains a $2.67 \times 10^{-5}$ ($1.35\%$) phason-strain offset.
+  \item \emph{Non-decoupling isotropic preferred-frame shift:} Neither lattice decouples at one loop. Finite-$q$/$\omega$ QED speed shifts differentiate the paramagnetic polarization bubble built from the exact current vertex $\hat{J}_\epsilon = \partial\tilde{H}/\partial q_\epsilon$ at midpoint Bloch momentum $\mathbf{k}_b$ with propagators at $\mathbf{k}_b \pm \tfrac{1}{2}\mathbf{q}$ (omitting $q$-dependent non-local Whitney contact corrections from the speed-shift derivative). At $m = 0.60$ and $e^2 = 4\pi\alpha \approx 0.091701$ ($\alpha^{-1} = 137.036$), the subluminal isotropic QED speed shift plateaus at $\delta c^2/e^2 = -0.002060$ on $\AKN$~$2/1$ and $-0.001445$ on $\mathrm{Cubic}$~$5^3$, mapping to \emph{positive} Standard-Model Extension coefficients $\kappatr = +9.44 \times 10^{-5}$ and $+6.62 \times 10^{-5}$ respectively---which trigger vacuum Cherenkov emission excluded by ultrahigh-energy cosmic-ray and LEP synchrotron limits ($10^{10}\text{--}10^{15}\times$ tighter~\cite{kostelecky_russell_2011}) if interpreted literally as fundamental spacetime discreteness.
+  \item \emph{Bragg band-flattening obstruction:} Sweeping the Euclidean tick cutoff $\Omega_t$ on the bare-metal lattices yields a Yukawa zero-crossing at $\Omega_t^* = 6.004$ on $\AKN$~$2/1$ (residual $+4.11 \times 10^{-12}$), while bare-metal QED on $\AKN$~$2/1$ and both sectors on $\mathrm{Cubic}$~$5^3$ stay strictly negative for all $\Omega_t > 0$.
+\end{enumerate}
+
+\subsection{Conclusion and Outlook}
+
+Hybrid-Whitney DEC on the 3D Ammann--Kramer--Neri quasicrystal provides a remarkably clean, zero-FFT, structure-preserving computational laboratory spanning static constitutive isotropy, unitary Dirac-sea Hawking emission, bidirectional Born--Infeld gravity and Kerr frame dragging, Rank-4 elastic-metric quadrupole optics, and regular black-hole lasing versus Pauli quenching. Crucially, the exact same repository also documents where fixed-frame discrete geometry hits hard mathematical limits: the $z = 6$ Maxwell isostatic threshold requiring bracing for non-affine rigidity, and the non-decoupling $O(10^{-4})$ 1-loop preferred-frame QED shift.
+
+Two companion modules included in the public repository remain open for focused follow-up studies: (i) $0\%$-boundary periodic Fibonacci $\AKN$~$3/2$ and $5/3$ approximants for non-Abelian binary-icosahedral $\mathcal{I}^* \subset SU(2)$ Yang--Mills theory~\cite{petcher_weingarten_1980} (a $3$D Euclidean, i.e.\ $2+1$D, lattice gauge benchmark), exhibiting a $2.33\times$ bulk hysteresis-area reduction ($0.01323$ vs.\ $0.03082$ on $\mathrm{Cubic}$~$13^3$), $33.1\%$ lower latent heat, and $6.87\times$ elevated cold $\beta = 14$ bulk plaquette activity ($0.00161$ vs.\ $0.000234$); and (ii) a carved 3D Hybrid-Whitney shell ($(1677,4530,4059,1204)$, $\mathtt{face\_components}=1$) coupled bidirectionally via Ehrenfest splitting to a $12$-qubit interacting icosahedral horizon scrambler ($60+60$ reversibility $9.88 \times 10^{-15}$, $4.55\times$ pre-diffraction antipodal South-Pole excess, Page-curve~\cite{page_1993} RMSE $0.0708$, and antipodal Hayden--Preskill~\cite{hayden_preskill_2007} recovery $I(R:E,L_{\mathrm{south}}) = 1.7891$ bits).
+
+All source code, exact verification scripts (\texttt{python tests/audit\_repo.py}), zero-\texttt{NaN} CSV tables, and figure pipelines are openly archived under the MIT license at \url{https://github.com/LoopBreacher/kappa_equals_fifty}.
+
+\begin{acknowledgments}
+All simulations were performed with self-contained open-source Python (\textsc{NumPy}, \textsc{SciPy}, \textsc{pandas}, and \textsc{Matplotlib}) modules verified by automated syntax, zero-FFT AST, import, and CSV-finiteness audits. The author thanks the developers of the open scientific software ecosystem that enabled reproducible bare-metal verification.
+\end{acknowledgments}
+
+\section*{AI Collaboration and Transparency Statement}
+
+This study was developed through human-directed AI collaboration. The author initiated the project out of independent scientific curiosity and directed the conceptual questions, physical hypotheses, experiment selection, scope constraints, and critical auditing, while the formal mathematical derivations, numerical software implementation, data-analysis scripts, plotting routines, and LaTeX manuscript drafting were produced and iterated in collaboration with AI tools (large language models and an AI-assisted coding environment). The author assumes sole responsibility for releasing the work. Because computational physics results should stand on verifiable execution rather than trust in either human or AI prose, all equations, discrete operator invariants ($d^2 = 0$, Hermiticity, conservation laws, and time reversibility), zero-FFT checks, and quoted numerical values are backed by open-source code and automated verification scripts (\texttt{tests/audit\_repo.py} and \texttt{papers/flagship\_paper/\allowbreak verify\_manuscript\_numbers.py}).
+
+\FloatBarrier
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

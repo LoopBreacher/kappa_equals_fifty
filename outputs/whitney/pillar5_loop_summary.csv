@@ -1,0 +1,53 @@
+section,metric,value,unit_or_ref,notes
+Audit,zero_fft_files_clean,2.0,files,AST audit passed
+P5-1,exact_collins_yukawa,0.004221715985097407,1/(24*pi^2),"PRL 93, 191301 (2004)"
+P5-1,exact_collins_qed,0.003377372788077926,1/(30*pi^2),"PRL 93, 191301 (2004)"
+P5-1,continuum_yuk_lam80,0.004220067328112954,dc2/g^2,err=-1.65e-06
+P5-1,continuum_qed_lam80,0.0033767132480103804,dc2/e^2,err=-6.60e-07
+P5-1,eta_star_yuk_lam40,0.8213109004377444,Omega_t/Lambda,brentq root
+P5-1,eta_star_qed_lam40,0.8579728656926053,Omega_t/Lambda,brentq root
+P5-1,yuk_residual_at_eta_qed,0.00027038471104404887,dc2/g^2,multi-sector wall
+P5-1,qed_residual_at_eta_yuk,-0.00020720800365894593,dc2/e^2,multi-sector wall
+Invariants,akn21_bloch_periodicity_err,4.04121180963557e-13,<1e-12,E(Gx)-E(0)
+Invariants,cub5_bloch_periodicity_err,1.1013412404281553e-13,<1e-12,E(Gx)-E(0)
+Invariants,akn21_nilp_d1d0,8.750116623278681e-17,<1e-14,raw coboundary
+Invariants,akn21_nilp_d2d1,8.750116623278681e-17,<1e-14,raw coboundary
+Invariants,akn21_ortho_td1td0,9.86881287501336e-14,<1e-12,Whitney orthonormal
+Invariants,akn21_ortho_td2td1,6.415781442513621e-13,<1e-12,Whitney orthonormal
+Invariants,akn21_dk_grad_err,8.38558011100176e-09,<1e-6,Daleckii-Krein vs FD
+Invariants,akn21_inversion_sym_err,0.0,<1e-11,dc2(+kb)-dc2(-kb)
+Invariants,akn21_eucl_vs_cont_qed_diff,6.872280522429719e-08,<1e-5,Omega_t=1e4 vs inf
+Invariants,akn21_eucl_vs_cont_yuk_diff,7.960299086562372e-08,<1e-5,Omega_t=1e4 vs inf
+Invariants,cub5_dk_grad_err,3.2365148585265868e-09,<1e-6,Kronecker-DK vs FD
+Invariants,cub5_inversion_sym_err,0.0,<1e-11,dc2(+kb)-dc2(-kb)
+Invariants,cub5_eucl_vs_cont_qed_diff,1.1529666110732251e-07,<1e-5,Omega_t=1e4 vs inf
+Invariants,cub5_eucl_vs_cont_yuk_diff,1.787459069646502e-07,<1e-5,Omega_t=1e4 vs inf
+P5-2,akn21_ward_1x1x1,-0.010791158340211382,m_gamma^2,m=0.60
+P5-2,akn21_ward_3x3x3,-1.3807909474283168e-05,m_gamma^2,decay=781.5x
+P5-2,akn21_ward_decay_ratio,781.5200671984128,ratio,1x1x1 / 3x3x3
+P5-2,cub5_ward_1x1x1,-0.08643330348793832,m_gamma^2,m=0.60
+P5-2,cub5_ward_3x3x3,-4.913813744652877e-06,m_gamma^2,decay=17589.9x
+P5-2,cub5_ward_decay_ratio,17589.86155753125,ratio,1x1x1 / 3x3x3
+P5-2,akn21_biref_110_m060,8.219880331949894e-05,dc2/e^2,4.00% of |mean|
+P5-2,cub5_biref_110_m060,1.7953942859165548e-05,dc2/e^2,1.25% of |mean|
+P5-2,akn21_biref_110_m120,2.66601802362881e-05,dc2/e^2,1.35% phason offset
+P5-2,cub5_biref_110_m120,8.617181042791695e-08,dc2/e^2,O_h rank-2 isotropy
+P5-2,akn21_spread_6g_m060,8.219880331949894e-05,dc2/e^2,CV=1.33%
+P5-2,cub5_spread_6g_m060,1.7953942859165548e-05,dc2/e^2,CV=0.53%
+P5-2,akn32_kb0_biref_110,0.0007980603955459742,dc2/e^2,"L=7.2068, 93.23%"
+P5-2,cub8_kb0_biref_110,0.0006007206954095068,dc2/e^2,"L=8.0000, 84.09%"
+P5-2,kb0_biref_ratio_cub8_over_akn32,0.7527258572937175,ratio,finite-torus Casimir exp(-mL)
+P5-3,akn21_yuk_m030,7.02936803415249e-05,dc2/g^2,m*L_eff=4.01
+P5-3,akn21_qed_m030,-0.00022518909370961362,dc2/e^2,m*L_eff=4.01
+P5-3,akn21_yuk_m060,0.0016604877267417453,dc2/g^2,plateau
+P5-3,akn21_qed_m060,-0.0020595013431282633,dc2/e^2,non-decoupling plateau
+P5-3,akn21_kappa_tr_m060,9.442941026998357e-05,SME |k_tr|,e^2=0.091701
+P5-3,cub5_yuk_m030,-0.014474682991300265,dc2/g^2,negative across m
+P5-3,cub5_qed_m030,-0.0005477086438708686,dc2/e^2,m*L_eff=4.50
+P5-3,cub5_yuk_m060,-0.009911787234594691,dc2/g^2,negative across m
+P5-3,cub5_qed_m060,-0.001444700482701301,dc2/e^2,non-decoupling plateau
+P5-3,cub5_kappa_tr_m060,6.624041059911474e-05,SME |k_tr|,e^2=0.091701
+P5-4,akn21_yuk_omega_star,6.003888137857656,Omega_t,"found=True, res=+4.11e-12"
+P5-4,akn21_qed_root_found,0.0,bool,strictly <0 all Omega_t
+P5-4,cub5_yuk_root_found,0.0,bool,strictly <0 all Omega_t
+P5-4,cub5_qed_root_found,0.0,bool,strictly <0 all Omega_t
