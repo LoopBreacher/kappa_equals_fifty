@@ -1,0 +1,56 @@
+experiment,metric,value,units,status,notes
+startup,I2B_Ag_E,1.136477033,energy,PASS,Matches I2B R=5.4
+startup,I2B_Hg_spread,0.004804466063,energy,PASS,neg=[7]*20 on AKN
+startup,I2B_Gu_spread,0.00323460456,energy,PASS,4-fold quartet
+startup,qed_transfer_err,0,max_abs,PASS,S-frame -> QED lab frame
+startup,pole_rel_err,9.62654316e-16,rel_err,PASS,18-pole Zolotarev
+startup,gauge_cov_err,5.273092307e-16,rel_err,PASS,Peierls U(1)
+startup,continuity_err,2.593953698e-17,max_abs,PASS,|d_t(q rho)-d0^T J|
+startup,noether_fd_err,6.983023412e-08,rel_err,PASS,Adjoint J vs FD
+startup,strain_det_err,1.110223025e-16,max_abs,PASS,Volume-preserving D_5d
+D1A_0form,AKN_D_T1uAg_over_HgAg,3501.55397,ratio,PASS,0-form selection
+D1A_0form,AKN_Q_HgAg,56.26616331,quad,PASS,E2 quadrupole allowed
+D1A_KD,AKN_D_T1uAg,8.961613557,dip2,PASS,Bright rung 1
+D1A_KD,AKN_D_HgAg,0.002468184339,dip2,PASS,Dark metastable
+D1A_KD,AKN_D_T1uAg_over_HgAg,3630.852613,ratio,PASS,Full-KD dipole suppression
+D1A_KD,AKN_Q_HgAg,60.98971638,quad,PASS,Full-KD E2 allowed
+D1A_KD,AKN_D_GuHg_over_GuT1u,676.9857229,ratio,PASS,Cascade selectivity
+D1A_KD,CUB_D_T1uAg_over_HgAg,1.392187464e+27,ratio,PASS,Exact O_h parity
+D1A_KD,CUB_Q_HgAg,54.14444405,quad,PASS,Cubic E2
+D1A_KD,AKN_parities_Ag_T1u_Hg_Gu,1.005417956,parity,PASS,"Ag+,T1u-,Hg+,Gu-,Gu'-,Gg+"
+D1B_live,B1_dw,0.08039012212,freq,PASS,T1u <-> Ag
+D1B_live,B2_dw,0.1241863778,freq,PASS,Hg <-> T1u
+D1B_live,Dark_dw,0.2045765,freq,PASS,Hg <-> Ag (2.54x higher)
+D1B_live,B1_max_Erad,0.000880885454,energy,PASS,"q=1.0, T=12.0"
+D1B_live,B2_max_Erad,0.003738445577,energy,PASS,"q=1.0, T=12.0"
+D1B_live,Dark_max_Erad,0.005868443434,energy,PASS,E2+near-field dominant
+D1B_live,GS_max_Erad,1.269634649e-28,energy,PASS,Silent ground control
+D1B_live,B1_max_p,1.765749502,len,PASS,Bright dipole beat
+D1B_live,Dark_max_p,0.155984253,len,PASS,Dark dipole suppressed
+D1B_live,dipole_beat_contrast_B1_Dark,11.32004974,ratio,PASS,|p|max B1 / Dark
+D1B_live,larmor_contrast_B1_Dark,6.295188496,ratio,PASS,(E_rad/dw^4) B1 / Dark
+D1B_live,larmor_contrast_B2_Dark,4.691322357,ratio,PASS,(E_rad/dw^4) B2 / Dark
+D1B_live,Dark_max_gauss_err,9.461181838e-15,max_abs,PASS,Lossless interior
+D1B_live,Dark_max_div_B,2.428612866e-17,max_abs,PASS,Exact d2 B
+D1B_live,Dark_max_dE_ledger,2.231096996e-05,max_abs,PASS,Open-system ledger
+D2_1atC20,dE_hyb_res_rg1.16,0.2212054974,energy,PASS,Ag bonding/antibonding gap
+D2_1atC20,abs_dE_Ag,0.4483424373,energy,PASS,rg=0 -> 1.42
+D2_1atC20,abs_dE_Hg,0.0534735928,energy,PASS,Faraday-shielded 5-fold
+D2_1atC20,abs_dE_Gu,0.02937313717,energy,PASS,Faraday-shielded 4-fold
+D2_1atC20,shielding_ratio_Hg,8.384370936,ratio,PASS,|dE_Ag| / |dE_Hg|
+D2_1atC20,shielding_ratio_Gu,15.26368922,ratio,PASS,|dE_Ag| / |dE_Gu|
+D2_1atC20,max_Wcore_Hg,0.01433510761,prob,PASS,Zero core penetration
+D2_1atC20,max_Wcore_Gu,0.007705691904,prob,PASS,Zero core penetration
+D3_escape,E_bar_pent_N1,0.05214879042,energy,PASS,Pentagonal face portal
+D3_escape,E_bar_vert_N1,44.33134331,energy,PASS,Vertex collision wall
+D3_escape,barrier_ratio_vert_pent,850.0934145,ratio,PASS,Portal anisotropy
+D3_switch,D_0_Hg_d0.0,0.002158448649,dip2,PASS,Inversion dark
+D3_switch,D_0_Hg_d1.2,0.1818530404,dip2,PASS,Broken inversion ON
+D3_switch,dipole_switch_gain,84.25173349,ratio,PASS,d=1.2 / d=0.0
+D4_0form,Gu_22_gap_eps0,0.0003853441139,energy,PASS,Degenerate quartet
+D4_0form,Gu_22_gap_eps_m0.015,0.0433264123,energy,PASS,e1u + e2u split
+D4_0form,Gu_22_gap_eps_p0.015,0.08513329537,energy,PASS,e1u + e2u split
+D4_0form,min_dE_JT_N11,-0.3256236174,energy,PASS,Deepest 0-form cusp
+D4_KD,min_dE_JT_N11,-0.1046241876,energy,PASS,Deepest Full-KD cusp
+D4_KD,dE_JT_N11_eps_m0.06,-0.06736274441,energy,PASS,Oblate stabilization
+D4_KD,dE_JT_N11_eps_p0.06,-0.01241139342,energy,PASS,Prolate stabilization

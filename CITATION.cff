@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or benchmark datasets, please cite them using the metadata below."
 type: software
 title: "kappa_equals_fifty: Hybrid-Whitney Discrete Exterior Calculus on the 3D Ammann-Kramer-Neri Quasicrystal"
-version: "1.0.1"
-date-released: "2026-12-20"
+version: "1.1.0"
+date-released: "2026-12-25"
 doi: "10.5281/zenodo.25449300"
 repository-code: "https://github.com/LoopBreacher/kappa_equals_fifty"
 url: "https://github.com/LoopBreacher/kappa_equals_fifty"
@@ -15,6 +15,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25449387"
     description: "Concept DOI for all versions of the flagship paper"
+  - type: doi
+    value: "10.5281/zenodo.25631272"
+    description: "Concept DOI for all versions of Paper 2 (Icosahedral defect shells, C20 electrodynamics, and 6D phason dynamics)"
 authors:
   - family-names: "Lindenbeck"
     given-names: "Marco"
@@ -31,6 +34,10 @@ keywords:
   - "lattice gauge theory"
   - "analog Hawking radiation"
   - "black hole lasing"
+  - "dodecahedral C20"
+  - "phason pumping"
+  - "Jahn-Teller effect"
+  - "Berry holonomy"
 abstract: >-
   A modular, zero-FFT, structure-preserving Hybrid-Whitney Discrete Exterior Calculus
   (DEC) computational physics suite on the 6D-to-3D Ammann-Kramer-Neri (AKN) golden
@@ -40,4 +47,10 @@ abstract: >-
   approximant I* subset SU(2) Yang-Mills audits, a hybrid 3D-bulk and 12-qubit
   icosahedral horizon scrambler, Bloch-twisted 1-loop QED/Yukawa preferred-frame
   renormalization, pure-3D elastic-metric strain waves with live collapse Hawking
-  turn-on, and 3D regular black-hole lasing versus fermionic Pauli quenching.
+  turn-on, and 3D regular black-hole lasing versus fermionic Pauli quenching. Release
+  v1.1.0 adds symmetry-protected five-fold and four-fold icosahedral defect shells,
+  semiclassical electrodynamics of dodecahedral C20 cages, endohedral 1@C20
+  symmetry/centrifugal decoupling, spinless 4D Gu Jahn-Teller splitting, a 6D phason
+  parity dial, and boundary-free AKN 3/2 discrete re-tiling pumping and synthetic
+  phason-modulated Berry holonomy, zero-electric-field fission, and phason-to-photon
+  transduction.

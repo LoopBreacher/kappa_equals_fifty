@@ -1,0 +1,52 @@
+experiment,metric,value,units,status,notes
+startup,L_box,7.206829298588774,len,PASS,Periodic AKN 3/2
+startup,perp_orth_err,1.1102230246251565e-16,max_abs,PASS,max|B_perp_r @ T^T|
+startup,bfs_loop_err,1.5700924586837752e-16,max_abs,PASS,576-vertex BFS closure
+startup,min_window_margin,8.671099695245488e-05,len,PASS,15-facet acceptance window
+startup,pump_thm1_err,1.9860273225978185e-15,max_abs,PASS,Shift -L_box/phi^2
+startup,pump_thm2_err,1.538370149106851e-15,max_abs,PASS,"Shift -b_par[:,0]"
+startup,hf_fd_err,3.3596850855339773e-09,rel_err,PASS,HF force at phi_ph != phi0
+startup,power_id_err,7.806255641895632e-18,abs,PASS,|sum s_c dm/dphi - <dH/dphi>|
+startup,rabi_20_rel_err,0.00014246787265988255,rel_err,PASS,20-step phason Rabi vs 2L
+startup,silent_d_dev,5.035136751985192e-10,len,PASS,Zero-phason dimer drift
+startup,silent_rel_dE,1.2296237951088824e-14,ratio,PASS,Zero-phason |dE/E|
+startup,silent_E_em_max,1.9158265064533676e-21,energy,PASS,Zero-phason EM noise
+Ph1A,tot_flips,176.0,count,PASS,"Discrete tile flips across s in [0,1]"
+Ph1A,d_hop_exact,0.6498393924658126,len,PASS,2/(phi*sqrt(1+phi^2))
+Ph1A,max_hop_err,1.1102230246251565e-15,max_abs,PASS,1-to-1 flip hop deviation
+Ph1A,dx_pump_end,-2.7527638409423436,len,PASS,n=2 Bragg pumping displacement
+Ph1A,dx_pump_err,3.552713678800501e-15,abs,PASS,|dx_pump - (-L_box/phi^2)|
+Ph1B,dQ_flip_pp,0.20903571797884307,charge,PASS,Tile-flip Mulliken swing
+Ph1B,E_1s_pp,0.02894303846413182,energy,PASS,Tile-flip 1s modulation
+Ph2A,akn_dQ0_pp,0.20305662615708148,charge,PASS,1D global phason charge pump
+Ph2A,akn_px_pp,0.31417188195032086,dipole,PASS,Induced dipole swing
+Ph2A,akn_closure_err,1.0217521273503394e-15,abs,PASS,|dQ0(2pi)-dQ0(0)|
+Ph2A,akn_mirror_corr,-0.9098789588020064,corr,PASS,"corr(dQ0, dQ1)"
+Ph2A,cubic_dQ0_max,3.681733737326276e-15,charge,PASS,Matched cubic null
+Ph2B,akn_Rw2_R2,0.999709095936231,R2,PASS,gamma_Berry vs R_w^2 (phi_bias=0.08)
+Ph2B,akn_gamma_Rw050,0.00014394335386639948,rad,PASS,Largest 2D loop holonomy
+Ph2B,akn_TRS_gamma,0.0,rad,PASS,TRS-unbroken Z2 control
+Ph2B,cubic_gamma_max,4.787836793695988e-16,rad,PASS,Matched cubic null
+Ph3A,peak_w_ratio,0.9,ratio,PASS,Bond-softening phason peak
+Ph3A,peak_d_max,7.7101596721442185,len,PASS,FISSION (E_ext === 0)
+Ph3A,w200_d_max,2.400431116134554,len,PASS,Blue cutoff 2.00 w0 (BOUND)
+Ph3B,res_090_d_max,7.7101596721442185,len,PASS,1x resonant AKN FISSION
+Ph3B,blue_200_4x_d_max,2.775396670200574,len,PASS,4x-power blue AKN BOUND
+Ph3B,fvi_recoil_ratio,10.943322570431189,ratio,PASS,Tkin(1x res)/Tkin(4x blue)
+Ph3B,cubic_P1ss_Tp,1.4339791671262732e-32,prob,PASS,Matched cubic dead quiet
+Ph3B,cubic_Tkin_max,2.266969160128133e-28,energy,PASS,Matched cubic recoil null
+Ph4A,d_max,5.809169524519551,len,PASS,Live phason-fission + radiation
+Ph4A,W_phason,0.25641850259523274,energy,PASS,Phason work injected
+Ph4A,E_em_max,0.04775028628064926,energy,PASS,Radiated Maxwell EM energy
+Ph4A,conversion_pct,18.622012763261885,pct,PASS,E_em_max / W_phason
+Ph4A,max_dE_ledger,2.4014104754277454e-05,energy,PASS,Closed work-matter-EM ledger
+Ph4A,max_gauss_err,3.1492169982882956e-14,max_abs,PASS,Exact Gauss law
+Ph4A,max_div_B,3.838075690598686e-17,max_abs,PASS,Exact d2 B = 0
+Ph4A,max_norm_drift,1.1901590823981678e-13,max_abs,PASS,Fermion norm drift
+Ph4B,larmor_q2_R2,0.9936175105653654,R2,PASS,E_em_max vs q^2
+Ph4B,larmor_q2_slope,0.005720273905375017,energy,PASS,Fit slope
+Ph4B,q0_E_em_max,0.0,energy,PASS,Zero charge null
+Ph4C,res_over_blue_raw,1.7367671440576815,ratio,PASS,E_em(1.0w0)/E_em(2.0w0)
+Ph4C,res_over_blue_eff,3.566545927690196,ratio,PASS,(E_em/W)_res/(E_em/W)_blue
+Ph4C,zero_phason_E_em,9.35368906251839e-20,energy,PASS,A_ph=0 EM noise
+Ph4D,cubic_E_em_max,1.7919180639137429e-26,energy,PASS,Matched cubic transduction null

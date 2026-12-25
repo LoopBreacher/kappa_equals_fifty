@@ -1,0 +1,99 @@
+experiment,metric,value,units,status,notes
+startup,ak54_origin_norm,0,len,PASS,Origin vertex norm
+startup,ak54_edge_err,0,max_abs,PASS,Edge Z^6 match
+startup,ak54_loop_err,2.482534153e-16,max_abs,PASS,5.4 perp BFS loop
+startup,ak54_ctr_err,9.992007222e-16,max_abs,PASS,Cell centroid recon
+startup,ak54_n_inv_v,847,count,PASS,Inversion-paired vertices
+startup,ak54_n_inv_c,360,count,PASS,Inversion-paired cells
+startup,ak54_v_odd_err,2.482534153e-16,max_abs,PASS,perp_v oddness
+startup,ak54_c_odd_err,1.570092459e-16,max_abs,PASS,perp_c oddness
+startup,ak60_loop_err,2.482534153e-16,max_abs,PASS,6.0 perp BFS loop
+startup,dph_even_res_0,3.885780586e-16,max_abs,PASS,Even residual phi=0
+startup,dph_odd_res_90,3.330669074e-16,max_abs,PASS,Odd residual phi=90
+startup,dph_mean_0,3.700743415e-17,max_abs,PASS,Zero mean at phi=0
+startup,dph_cubic_max,0,max_abs,PASS,Cubic exact null
+startup,I2B_Ag_E,1.136477033,energy,PASS,Reproduces I2B/D1
+startup,I2B_Hg_spread,0.004804466063,energy,PASS,Reproduces I2B/D1
+startup,I2B_Gu_spread,0.00323460456,energy,PASS,Reproduces I2B/D1
+startup,D1A_ratio_baseline,3630.852613,ratio,PASS,D(T1u->Ag)/D(Hg->Ag)
+startup,gauge_cov_err,5.36736922e-16,rel_err,PASS,Peierls U(1)
+startup,continuity_err,2.623769257e-17,max_abs,PASS,Noether continuity
+startup,pole_rel_err,1.01312215e-15,rel_err,PASS,18-pole Zolotarev
+startup,phason_power_id_err,6.25063902e-15,rel_err,PASS,Exact power id A!=0
+startup,chirality_match_err,5.551115123e-17,max_abs,PASS,Gamma vs tilde
+PD1A_KD,HgAg_ON_over_OFF,12.09765396,ratio,PASS,phi=90/0 lam=0.30
+PD1A_KD,HgAg_sin2_R2,0.9932027265,R2,PASS,a + b sin^2(phi)
+PD1A_KD,GuT1u_ON_over_OFF,12.01467076,ratio,PASS,phi=90/0 lam=0.30
+PD1A_KD,GuT1u_sin2_R2,0.99066465,R2,PASS,a + b sin^2(phi)
+PD1A_KD,P_Ag_0deg,1.001886385,parity,PASS,Even gate OFF
+PD1A_KD,P_Ag_90deg,0.9327309304,parity,PASS,Odd gate ON
+PD1A_KD,min_shell_overlap,0.4991129192,ov2,PASS,4-shell tracked
+PD1A_KD,CUB_HgAg_span,7.101957007e-27,max_abs,PASS,Exact Cubic null (ov=1.000)
+PD1A_0form,HgAg_ON_over_OFF,692.6572891,ratio,PASS,phi=90/0 lam=0.50
+PD1A_0form,HgAg_sin2_R2,0.5059234822,R2,INFO,a + b sin^2(phi)
+PD1A_0form,GuT1u_ON_over_OFF,185.697877,ratio,PASS,phi=90/0 lam=0.50
+PD1A_0form,GuT1u_sin2_R2,0.07491367195,R2,INFO,a + b sin^2(phi)
+PD1A_0form,CUB_HgAg_span,1.487779785e-20,max_abs,PASS,Exact Cubic null
+PD1B_KD,max_Gu_22_gap,0.01013750303,energy,INFO,"Signed even lam in [-0.35,0.35]"
+PD1B_KD,min_dJT_N11,-0.01290611743,energy,INFO,Quartet barycenter gain
+PD1B_0form,max_Gu_22_gap,0.05562720361,energy,INFO,"Signed even lam in [-0.45,0.45]"
+PD1B_0form,min_dJT_N11,-0.06032302949,energy,INFO,Quartet barycenter gain
+PD2,selected_Hg_mode_idx,7,idx,PASS,Brightest Hg mode at 90 deg
+PD2,base_max_p,0.03785527665,len,PASS,lam=0
+PD2,even0_max_p,0.06341301902,len,PASS,phi=0 gate OFF
+PD2,odd90_max_p,0.6838741564,len,PASS,phi=90 gate ON
+PD2,gs90_max_p,0.657976986,len,PASS,Ground Ag control
+PD2,odd90_over_even0_p,10.78444406,ratio,PASS,|p|max switch gain
+PD2,odd90_over_base_p,18.06549091,ratio,PASS,|p|max vs lam=0
+PD2,base_max_dp,0.02543314346,len,PASS,Dynamic beat lam=0
+PD2,even0_max_dp,0.03911457306,len,PASS,Dynamic beat phi=0
+PD2,odd90_max_dp,0.3598545756,len,PASS,Dynamic beat phi=90
+PD2,gs90_max_dp,2.811476656e-14,len,PASS,Silent ground beat
+PD2,odd90_over_even0_dp,9.200012871,ratio,PASS,Dynamic beat switch
+PD2,odd90_over_base_dp,14.14904045,ratio,PASS,Dynamic beat vs lam=0
+PD2,base_max_Erad,0.00595039568,energy,PASS,lam=0
+PD2,even0_max_Erad,0.006134641655,energy,PASS,phi=0 gate OFF
+PD2,odd90_max_Erad,0.006967471799,energy,PASS,phi=90 gate ON
+PD2,gs90_max_Erad,4.71831237e-28,energy,PASS,Silent ground control
+PD2,odd90_over_even0_Erad,1.135758565,ratio,INFO,E_rad switch gain
+PD2,odd90_over_base_Erad,1.170925796,ratio,INFO,E_rad vs lam=0
+PD2,odd90_max_gauss_err,9.84629045e-15,max_abs,PASS,Lossless interior
+PD2,odd90_max_div_B,2.775557562e-17,max_abs,PASS,Exact d2 B
+PD2,odd90_max_dE_ledger,1.714418052e-05,max_abs,PASS,Open ledger
+PD3,trg_late_max_p,0.1858098285,len,PASS,t >= 10
+PD3,hld_late_max_p,0.04012331567,len,PASS,t >= 10
+PD3,trg_over_hld_late_p,4.630968936,ratio,PASS,Late |p| switch
+PD3,trg_late_max_dp,0.1673318223,len,PASS,t >= 10 dynamic beat
+PD3,hld_late_max_dp,0.02804617515,len,PASS,t >= 10 dynamic beat
+PD3,trg_over_hld_late_dp,5.966297415,ratio,PASS,Late dynamic beat switch
+PD3,trg_late_max_Erad,0.007071346176,energy,PASS,t >= 10
+PD3,hld_late_max_Erad,0.007159981578,energy,PASS,t >= 10
+PD3,trg_over_hld_late_Erad,0.987620722,ratio,INFO,Late E_rad switch
+PD3,trg_W_phason_end,0.007252156409,energy,PASS,Injected phason work
+PD3,trg_max_gauss_err,1.01897657e-14,max_abs,PASS,Lossless interior
+PD3,trg_max_div_B,4.163336342e-17,max_abs,PASS,Exact d2 B
+PD3,trg_max_norm_drift,6.372680161e-14,max_abs,PASS,Fermion unitarity
+PD3,trg_max_dE_ledger,1.748741113e-05,max_abs,PASS,Dynamic work ledger
+PD4A_R4.8,P_1d_V24,188.065352,ratio,PASS,AKN N3=460
+PD4A_R4.8,I1B_gap_over_Gu,6.713183651,ratio,PASS,gap=0.1926
+PD4B_R5.0,I2A_Hg_shatter,156.7680597,ratio,PASS,0-form C20
+PD4B_R5.0,I2B_KD_Hg_ratio,1.109053763,ratio,INFO,Cage meets open boundary (N3=460)
+PD4B_R5.0,I2B_KD_Gu_ratio,0.8576731135,ratio,INFO,Cage meets open boundary (N3=460)
+PD4B_R5.0,I2B_KD_D_T1uAg_over_HgAg,0.03118934386,ratio,INFO,Cage meets open boundary (N3=460)
+PD4B_R5.0,I2B_KD_Q_HgAg,11.78640833,quad,INFO,Cage meets open boundary (N3=460)
+PD4A_R5.4,P_1d_V24,186.8366652,ratio,PASS,AKN N3=720
+PD4A_R5.4,I1B_gap_over_Gu,6.733753214,ratio,PASS,gap=0.1857
+PD4B_R5.4,I2A_Hg_shatter,180.2979598,ratio,PASS,0-form C20
+PD4B_R5.4,I2B_KD_Hg_ratio,6.071884212,ratio,PASS,AKN=0.00480
+PD4B_R5.4,I2B_KD_Gu_ratio,13.81718498,ratio,PASS,AKN=0.00323
+PD4B_R5.4,I2B_KD_D_T1uAg_over_HgAg,3630.852613,ratio,PASS,Dipole suppression
+PD4B_R5.4,I2B_KD_Q_HgAg,60.98971638,quad,PASS,E2 quadrupole
+PD4A_R6.0,P_1d_V24,187.1929918,ratio,PASS,AKN N3=780
+PD4A_R6.0,I1B_gap_over_Gu,6.736278308,ratio,PASS,gap=0.1857
+PD4B_R6.0,I2A_Hg_shatter,175.9188478,ratio,PASS,0-form C20
+PD4B_R6.0,I2B_KD_Hg_ratio,5.733558244,ratio,PASS,AKN=0.00512
+PD4B_R6.0,I2B_KD_Gu_ratio,21.82596373,ratio,PASS,AKN=0.00208
+PD4B_R6.0,I2B_KD_D_T1uAg_over_HgAg,3341.07857,ratio,PASS,Dipole suppression
+PD4B_R6.0,I2B_KD_Q_HgAg,60.23857636,quad,PASS,E2 quadrupole
+PD4A_R6.6,P_1d_V24,186.6031877,ratio,PASS,AKN N3=1320
+PD4A_R6.6,I1B_gap_over_Gu,6.740325275,ratio,PASS,gap=0.1857

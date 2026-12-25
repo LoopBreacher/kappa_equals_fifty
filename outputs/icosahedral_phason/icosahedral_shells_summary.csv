@@ -1,0 +1,92 @@
+experiment,metric,value,units,status,notes
+init_R6.0,AKN_chi,1,int,PASS,"N=(1195,3084,2670,780)"
+init_R6.0,AKN_M1_const_err,2.195155274e-15,rel_err,PASS,Constant-field M1
+init_R6.0,AKN_M2_const_err,2.414670801e-15,rel_err,PASS,Constant-field M2
+init_R6.0,AKN_S_err,0,max_abs,PASS,Real-symmetric S-frame
+init_R6.0,CUB_chi,1,int,PASS,"a=0.87240, N=(1863,5058,4572,1376)"
+init_R6.0,CUB_M1_const_err,3.608605545e-15,rel_err,PASS,Constant-field M1
+init_R6.0,CUB_M2_const_err,3.608605545e-15,rel_err,PASS,Constant-field M2
+init_R6.0,CUB_S_err,0,max_abs,PASS,Real-symmetric S-frame
+init_R5.4,AKN_chi,1,int,PASS,"N=(955,2604,2370,720)"
+init_R5.4,AKN_M1_const_err,1.685147728e-15,rel_err,PASS,Constant-field M1
+init_R5.4,AKN_M2_const_err,2.527721592e-15,rel_err,PASS,Constant-field M2
+init_R5.4,AKN_S_err,0,max_abs,PASS,Real-symmetric S-frame
+init_R5.4,CUB_chi,1,int,PASS,"a=0.86885, N=(1365,3660,3264,968)"
+init_R5.4,CUB_M1_const_err,3.939306377e-15,rel_err,PASS,Constant-field M1
+init_R5.4,CUB_M2_const_err,6.267078327e-15,rel_err,PASS,Constant-field M2
+init_R5.4,CUB_S_err,0,max_abs,PASS,Real-symmetric S-frame
+init_R5.2,AKN_chi,1,int,PASS,"N=(795,2084,1810,520)"
+init_R5.2,AKN_M1_const_err,8.27828557e-16,rel_err,PASS,Constant-field M1
+init_R5.2,AKN_M2_const_err,1.490091403e-15,rel_err,PASS,Constant-field M2
+init_R5.2,AKN_S_err,0,max_abs,PASS,Real-symmetric S-frame
+init_R5.2,CUB_chi,1,int,PASS,"a=0.87077, N=(1285,3444,3072,912)"
+init_R5.2,CUB_M1_const_err,1.510424034e-15,rel_err,PASS,Constant-field M1
+init_R5.2,CUB_M2_const_err,4.153666093e-15,rel_err,PASS,Constant-field M2
+init_R5.2,CUB_S_err,0,max_abs,PASS,Real-symmetric S-frame
+init_R5.0,AKN_chi,1,int,PASS,"N=(755,1944,1650,460)"
+init_R5.0,AKN_M1_const_err,1.082337485e-15,rel_err,PASS,Constant-field M1
+init_R5.0,AKN_M2_const_err,1.082337485e-15,rel_err,PASS,Constant-field M2
+init_R5.0,AKN_S_err,0,max_abs,PASS,Real-symmetric S-frame
+init_R5.0,CUB_chi,1,int,PASS,"a=0.88153, N=(1045,2772,2448,720)"
+init_R5.0,CUB_M1_const_err,2.881222471e-15,rel_err,PASS,Constant-field M1
+init_R5.0,CUB_M2_const_err,5.301449347e-15,rel_err,PASS,Constant-field M2
+init_R5.0,CUB_S_err,0,max_abs,PASS,Real-symmetric S-frame
+native_shells,ico12_align_err,0,max_abs,PASS,"r=1.0000, 30 edges"
+native_shells,dod20_edge_len,1.701301617,len,PASS,"r=2.383963, 30 edges"
+native_shells,dod20_align_err,-2.220446049e-16,max_abs,PASS,Exact golden dodecahedron
+I1A,P_1d_V12,71.0779865,ratio,PASS,sigma_1d_CUB / sigma_1d_AKN
+I1A,P_1d_V24,187.1929918,ratio,PASS,"V0=24, sig=2.0"
+I1A,P_1d_V40,452.8407275,ratio,PASS,"V0=40, sig=1.8"
+I1B,AKN_Gu_spread,0.02756603722,energy,PASS,4-fold quartet G_u
+I1B,AKN_T2u_spread,0.04492411264,energy,PASS,3-fold triplet T_2u
+I1B,AKN_Gu_T2u_gap,0.1856924985,energy,PASS,4+3 inter-multiplet gap
+I1B,CUB_133_deg_err,2.553512957e-14,max_abs,PASS,Exact 1+3+3 A2u+T1u+T2u
+I1C,AKN_KD_1d_spread,0.1288899072,energy,PASS,Full KD R=5.0
+I1C,AKN_KD_1d_sigma,0.1613623299,ratio,PASS,Full KD R=5.0
+I1C,CUB_KD_1d_spread,0.07833156624,energy,PASS,Exact 2+3 Eg+T2g
+I1C,CUB_KD_1d_sigma,0.103043758,ratio,PASS,Full KD R=5.0
+I2A_matched,AKN_Hg_spread,0.006410509994,energy,PASS,5-fold H_g at R=3.20
+I2A_matched,AKN_Gu_spread,0.004493464697,energy,PASS,4-fold G_u at R=3.20
+I2A_matched,AKN_gap4,0.1071548582,energy,PASS,T1u -> Hg
+I2A_matched,AKN_gap9,0.09389060068,energy,PASS,Hg -> Gu
+I2A_matched,AKN_gap13,0.2307951534,energy,PASS,Gu -> Gg
+I2A_matched,CUB_Hg_shatter_ratio,175.9188478,ratio,PASS,CUB 8+12 vs AKN H_g
+I2A_matched,AKN_dmin_cube_gold_diff,3.330669074e-16,len,PASS,Site symmetry
+I2A_matched,CUB_dmin_cube_gold_diff,0.2815282176,len,PASS,Cube corner bias
+I2A_native,AKN_Gu_spread,0.009952966804,energy,PASS,Native R=2.383963
+I2A_native,CUB_Gu_shatter_ratio,104.2640785,ratio,PASS,CUB 3+1 vs AKN G_u
+I2B_KD,AKN_Hg_spread,0.004804466063,energy,PASS,"Full KD R=5.4, neg=[7]*20"
+I2B_KD,AKN_Gu_spread,0.00323460456,energy,PASS,Full KD R=5.4
+I2B_KD,AKN_gap4,0.120325754,energy,PASS,Full KD T1u -> Hg
+I2B_KD,AKN_gap9,0.07590108548,energy,PASS,Full KD Hg -> Gu
+I2B_KD,AKN_gap13,0.03804295107,energy,PASS,Full KD Gu -> Gg
+I2B_KD,CUB_over_AKN_Hg_ratio,6.071884212,ratio,PASS,Relativistic Hg protection
+I2B_KD,CUB_over_AKN_Gu_ratio,13.81718498,ratio,PASS,Relativistic Gu protection
+I3A_KD,AKN_Ico_gap4,0.2284171874,energy,PASS,T1u -> Hg
+I3A_KD,AKN_Ico_gap9,0.163002727,energy,PASS,Hg -> T2u
+I3A_KD,AKN_Ico_Hg_spread,0.01931990808,energy,PASS,5-fold Hg
+I3A_KD,AKN_dE_Cubo_minus_Ico_N9,0.578680986,energy,PASS,AKN favors Ico
+I3A_KD,CUB_dE_Cubo_minus_Ico_N9,-0.3220353614,energy,PASS,CUB favors Cubo
+I3A_0form,AKN_13_Mackay_Etot9,-41.36412915,energy,PASS,42 bonds
+I3A_0form,AKN_13_FCC_Etot9,-45.93686655,energy,PASS,36 bonds
+I3B_KD_pent,AKN_dE0_rot,0.02525817187,energy,PASS,13 angles 0..72 deg
+I3B_KD_pent,AKN_close72_err,2.220446049e-16,max_abs,PASS,Exact 5-fold closure
+I3B_KD_pent,AKN_e1_split_mean,0.01917143912,energy,PASS,e1' doublet split
+I3B_KD_pent,CUB_dE0_rot,0.01005719675,energy,PASS,13 angles 0..72 deg
+I3B_KD_pent,CUB_close72_err,2.220446049e-16,max_abs,PASS,Exact closure
+I3B_KD_pent,CUB_e1_split_mean,0.01880264744,energy,PASS,e1' doublet split
+I4_0form,AKN_dE_Ico2Cubo_N1,-1.102264566,energy,PASS,0-form Walsh
+I4_KD,AKN_dE_Ico2Cubo_N1,0.1057950171,energy,PASS,Full KD Walsh
+I4_KD,CUB_dE_Ico2Cubo_N1,0.0009252959317,energy,PASS,Full KD endpoints
+I4_0form,AKN_dE_Ico2Cubo_N4,-3.168398453,energy,PASS,0-form Walsh
+I4_KD,AKN_dE_Ico2Cubo_N4,0.3672794979,energy,PASS,Full KD Walsh
+I4_KD,CUB_dE_Ico2Cubo_N4,-0.05240711506,energy,PASS,Full KD endpoints
+I4_0form,AKN_dE_Ico2Cubo_N6,-4.744321631,energy,PASS,0-form Walsh
+I4_KD,AKN_dE_Ico2Cubo_N6,0.4581605701,energy,PASS,Full KD Walsh
+I4_KD,CUB_dE_Ico2Cubo_N6,-0.1566271444,energy,PASS,Full KD endpoints
+I4_0form,AKN_dE_Ico2Cubo_N9,-6.537698376,energy,PASS,0-form Walsh
+I4_KD,AKN_dE_Ico2Cubo_N9,0.578680986,energy,PASS,Full KD Walsh
+I4_KD,CUB_dE_Ico2Cubo_N9,-0.3220353614,energy,PASS,Full KD endpoints
+I4_0form,AKN_dE_Ico2Cubo_N12,-7.929780441,energy,PASS,0-form Walsh
+I4_KD,AKN_dE_Ico2Cubo_N12,0.7434084831,energy,PASS,Full KD Walsh
+I4_KD,CUB_dE_Ico2Cubo_N12,-0.375942701,energy,PASS,Full KD endpoints
