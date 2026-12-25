@@ -1,7 +1,8 @@
 # `kappa_equals_fifty`
 
 
-[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449387.svg)](https://doi.org/10.5281/zenodo.25449387)
+[![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449387.svg)](https://doi.org/10.5281/zenodo.25449387)
+[![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25631272.svg)](https://doi.org/10.5281/zenodo.25631272)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449300.svg)](https://doi.org/10.5281/zenodo.25449300)
 
 
@@ -11,7 +12,16 @@ This repository provides a self-contained, bare-metal Python suite for studying 
 
 - **Exact discrete topology:** Nilpotent coboundaries ($d_1 d_0 = 0$, $d_2 d_1 = 0$), orphan-free pruned golden rhombohedra, and exact rational Fibonacci $F_{n+1}/F_n$ periodic 3-tori (`0%` boundary faces, $\chi = 0$).
 - **Zero-FFT compliance:** Verified by AST scan across every `.py` module in `core/`, `engines/`, `benchmarks/`, and `tests/`.
-- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
+- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Paper 2 icosahedral/phason diagnostics (`16` CSVs, `7` white-background figures) live in `outputs/icosahedral_phason/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
+
+---
+
+## Publications & Repository Map
+
+| Paper | Status | Code & Audited Outputs | Manuscript Path |
+| :--- | :--- | :--- | :--- |
+| **Paper 1 (Flagship, `v1.0.1`)** — Hybrid-Whitney DEC on the 3D AKN Quasicrystal (Pillars 1–7) | **Published** (Paper DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387)) | [`benchmarks/whitney/`](benchmarks/whitney/) & [`outputs/whitney/`](outputs/whitney/) (`30` CSVs, `9` PNGs) — all `v1.0.1` code, CSVs, and `verify_manuscript_numbers.py` (`36/36`) remain completely unmodified | [`papers/flagship_paper/`](papers/flagship_paper/) |
+| **Paper 2 (Companion, `v1.1.0`)** — *Symmetry-Protected Icosahedral Defect Shells, Semiclassical Electrodynamics of Dodecahedral $C_{20}$ Cages, and Synthetic Six-Dimensional Phason-Modulated Dynamics on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 2 DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272)) | [`benchmarks/icosahedral_phason/`](benchmarks/icosahedral_phason/) (Suites `I`, `D`, `PD`, `Ph`) & [`outputs/icosahedral_phason/`](outputs/icosahedral_phason/) (`16` CSVs, `7` PNGs) | [`papers/icosahedral_phason_paper/`](papers/icosahedral_phason_paper/) |
 
 ---
 
@@ -37,6 +47,19 @@ All numbers below are bound verbatim to the audited CSV datasets in [`outputs/wh
 | **Pillar 5** — Preferred-Frame 1-Loop QED & Yukawa Audit | [`preferred_frame_loop_akn.py`](engines/preferred_frame_loop_akn.py) | Continuum Collins et al. limit (`+0.004220 / +0.003377`), Bloch periodicity `4.04e-13`, Ward $m_\gamma^2$ decay **`781.5×`** (`AKN 2/1`) / `17,589.9×` (`Cubic 5^3`), non-decoupling isotropic QED shift $\tilde{\kappa}_{\mathrm{tr}} = \mathbf{+9.44\times 10^{-5}}$ (`AKN`) / `+6.62e-05` (`Cubic`) | [`pillar5_loop_summary.csv`](outputs/whitney/pillar5_loop_summary.csv) |
 | **Pillar 6** — Elastic-Metric Strain Waves & Live BI Collapse | [`elastic_metric_strain_akn.py`](engines/elastic_metric_strain_akn.py) | Riemannian Whitney patch `<= 7.90e-16` ($|\det g - 1| \le 1.11\times 10^{-16}$), Born–Huang affine isotropy **`A = 1.000000`** (`0.0000%` `(110)` split; braced $A_{\mathrm{rel}} = 0.9815$), live LIGO `+`/`×` **`RMSE = 0.00377`**, `w_GW / Omega = 1.9946`, **`106.5×`** $N_{\mathrm{out}}$ / **`181.4×`** $E_{\mathrm{out}}$ live BI collapse Hawking turn-on ($R^2 = 0.8737$) | [`pillar6_strain_collapse_summary.csv`](outputs/whitney/pillar6_strain_collapse_summary.csv) |
 | **Pillar 7** — Regular BH Lasing vs. Pauli Quenching & Local `PG + λφ⁴` | [`regular_bh_laser_akn.py`](engines/regular_bh_laser_akn.py) | Covariant 3+1D PG bosonic runaway (`Lumped 1.761e8×`, `Consistent 10^113.14×`) vs. unitary Hermitian Kähler–Dirac beats (`max_Gamma = 0.0`, `max_occ = 0.1843 <= 1.0`), 3-way Exp P7-3 transverse deflection: **`57.73%`** AKN vs. **`54.72%`** obliquely rotated Cubic vs. **`0.00%`** axis-aligned Cubic (propagating peaks `1.599 / 1.639 / 1.903`; bulk $k_{\max,\mathrm{bulk}} = 3.865$, `1.70×` Cubic `2.273`; waveguide bdy max `5.065`), local `PG + λφ⁴` PDE (`\|sum(T00)-H\| = 1.14e-13`): PG-only mass inflation (`t_infl = 89.96`) vs. coupled **`1.28e7×`** / **`3.38e7×`** quenching & smooth core erosion (`1.750 -> 1.661`) | [`pillar7_regular_bh_summary.csv`](outputs/whitney/pillar7_regular_bh_summary.csv) |
+
+---
+
+## Verified Results — Paper 2: Icosahedral Matter, $C_{20}$ Optics & 6D Phason Reactions (`outputs/icosahedral_phason/`)
+
+All numbers below are bound verbatim to the audited CSV datasets in [`outputs/icosahedral_phason/`](outputs/icosahedral_phason/) (shared Peierls $U(1)$ & periodic `AKN 3/2` base: [`akn_peierls_ehrenfest_core.py`](engines/akn_peierls_ehrenfest_core.py)).
+
+| Suite | Engine (`engines/`) | Headline Verified Results | Key Audited CSV |
+| :--- | :--- | :--- | :--- |
+| **Suite I** (`I1–I4`) — 5-Fold Shells, $C_{20}$ Cage & Mackay Path | [`icosahedral_shells_engine.py`](engines/icosahedral_shells_engine.py) | 0-form $d$-shell protection **`452.8×`** ($V_0=40$, `187.2×` at $V_0=24$), crystal-forbidden `4+3` $G_u$ quartet (`gap = 0.1857`, `6.74×` vs. Cubic `1+3+3` err `2.55e-14`), $C_{20}$ protection **`175.9×`** (`0`-form $H_g$), **`104.3×`** (native $G_u$), **`6.07× / 13.8×`** (`I2B` Full-KD $H_g/G_u$), Mackay `N=9` AKN favors Ico (`+0.5787`) vs. Cubic favors Cubo (`-0.3220`) | [`icosahedral_shells_summary.csv`](outputs/icosahedral_phason/icosahedral_shells_summary.csv) |
+| **Suite D** (`D1–D4`) — $C_{20}$ Electrodynamics, $1@C_{20}$ Decoupling & Spinless 4D $G_u$ JT | [`dodecahedral_optics_endohedral_engine.py`](engines/dodecahedral_optics_endohedral_engine.py) | Full-KD dark suppression $D^2(T_{1u}\!\to\!A_g)/D^2(H_g\!\to\!A_g)=$ **`3,630.9×`** (`Q = 61.0`, live B1/Dark beat `11.32×`, freq.-scaled near-field `6.30×`, ground `1.27e-28`), `1@C_20` decoupling `8.38× / 15.26×`, vertex/pentagon escape barrier **`850.1×`**, off-center dipole switch **`84.25×`**, spinless 4D $G_u$ JT cusp (`-0.3256` 0-form, `-0.1046` Full-KD) | [`dodecahedral_optics_endohedral_summary.csv`](outputs/icosahedral_phason/dodecahedral_optics_endohedral_summary.csv) |
+| **Suite PD** (`PD1–PD4`) — 6D Phason Parity Dial & Convergence | [`phason_c20_bridge_engine.py`](engines/phason_c20_bridge_engine.py) | Parity-exact $\sin^2\phi$ switch on Full-KD $C_{20}$ (`λ=0.30`): **`12.10×`** (`R² = 0.9932`, Cubic solver null span `7.10e-27`), live dynamic dipole beat $\Delta|p|$ **`9.20×`** (`PD2`, ground `A_g` static `|p_0|=0.6580`, `Δ|p|=0`, `E_rad=4.72e-28`) & **`5.97×`** (`PD3`, `dE_ledger=1.75e-05`), convergence $R_{\mathrm{phys}}=4.8\text{–}6.6$ (`P_1d(24): 188.1× → 186.6×`, aligned `I2B` $R=5.4\text{–}6.0$: **`6.07× → 5.73×`** $H_g$, **`13.82× → 21.83×`** $G_u$, `D²: 3,630.9× → 3,341.1×`) | [`phason_c20_bridge_summary.csv`](outputs/icosahedral_phason/phason_c20_bridge_summary.csv) |
+| **Suite Ph** (`Ph1–Ph4`) — 6D Re-Tiling Pumping & Synthetic Phason Dynamics (`AKN 3/2`) | [`phason_reactions_engine.py`](engines/phason_reactions_engine.py) | **`176`** exact tile flips (`hop err 1.11e-15`) & lowest-harmonic Bragg pumping $\Delta x = -L/\varphi^2 =$ **`-2.7528`** (`err 3.55e-15`), local non-quantized charge pump `ΔQ_0 = 0.2031` (Cubic `3.68e-15`), 2D Berry holonomy **`R² = 0.9997`** (`Φ_0 = 0` gives `0.0`, Cubic `4.79e-16`), zero-$E$ phason-fission `d_max = 7.71` vs. `4×` blue `2.78` (`10.94×` recoil, Cubic `1s*=1.43e-32`), **`18.62%`** phason-to-photon transduction (`E_EM = 0.04775` vs. exact Cubic $\mathbf{x}_\perp \equiv 0$ solver null `1.79e-26`, `dE_ledger = 2.40e-05`) | [`phason_reactions_summary.csv`](outputs/icosahedral_phason/phason_reactions_summary.csv) |
 
 ---
 
@@ -72,17 +95,20 @@ This repository reports bare-metal numerical experiments and deliberately surfac
 ```text
 kappa_equals_fifty/
 ├── core/                        # 120-cell topology, 6D->3D AKN cut-and-project & cochain builders
-├── engines/                     # 8 Hybrid-Whitney flagship engines + baseline DEC/automaton engines
+├── engines/                     # 8 flagship Hybrid-Whitney + 5 Paper 2 engines + baseline engines
 ├── benchmarks/
-│   ├── whitney/                 # 9 Hybrid-Whitney pillar verification benchmarks (test_pillar*.py)
+│   ├── whitney/                 # Paper 1 (flagship): 9 Hybrid-Whitney pillar benchmarks (test_pillar*.py)
+│   ├── icosahedral_phason/      # Paper 2 (v1.1.0): 4 Suites I, D, PD, Ph runners
 │   └── baseline_dec/            # 18 archived diagonal-DEC & automaton verification scripts
 ├── outputs/
-│   ├── whitney/                 # 30 strictly rectangular zero-NaN CSVs & 9 diagnostic PNG figures
+│   ├── whitney/                 # Paper 1: 30 strictly rectangular zero-NaN CSVs & 9 PNG figures
+│   ├── icosahedral_phason/      # Paper 2: 16 strictly rectangular zero-NaN CSVs & 7 PNG figures
 │   └── baseline_dec/            # 114 archived baseline CSVs & diagnostic PNG figures
 ├── papers/
-│   └── flagship_paper/          # PRD manuscript source, figures, bibliography & number verifier
+│   ├── flagship_paper/          # Paper 1 PRD manuscript source, figures, bib & number verifier
+│   └── icosahedral_phason_paper/# Paper 2 PRB manuscript source, figures, bib & number verifier
 ├── tests/
-│   └── audit_repo.py            # One-command syntax, zero-FFT AST, import & CSV integrity audit
+│   └── audit_repo.py            # One-command syntax, zero-FFT AST, import & CSV/PNG audit
 ├── CITATION.cff
 ├── requirements.txt
 └── README.md
@@ -92,10 +118,10 @@ kappa_equals_fifty/
 
 ## Paper & Reproducibility
 
-- **Manuscript source:** [`papers/flagship_paper/main.tex`](papers/flagship_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout) and [`papers/flagship_paper/references.bib`](papers/flagship_paper/references.bib) (`37` cited entries).
-- **Publication figures pipeline:** [`papers/flagship_paper/build_paper_figures.py`](papers/flagship_paper/build_paper_figures.py) generates the five 300-DPI white-background figures in `papers/flagship_paper/figures/` strictly from `outputs/whitney/*.csv` (zero re-simulation, zero FFTs).
-- **Automated CSV-to-manuscript verifier:** `python papers/flagship_paper/verify_manuscript_numbers.py` (`34/34` numerical checks, figure-path existence, and bibliography cross-check).
-- **Compiled preprint PDF:** Hosted on Zenodo under Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
+- **Paper 1 (Flagship, `v1.0.1`) manuscript source:** [`papers/flagship_paper/main.tex`](papers/flagship_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout) and [`papers/flagship_paper/references.bib`](papers/flagship_paper/references.bib) (`37` cited entries).
+- **Paper 1 publication figures & verifier:** [`papers/flagship_paper/build_paper_figures.py`](papers/flagship_paper/build_paper_figures.py) generates five 300-DPI white-background figures in `papers/flagship_paper/figures/` strictly from `outputs/whitney/*.csv` (zero re-simulation, zero FFTs); `python papers/flagship_paper/verify_manuscript_numbers.py` (`36/36` numerical checks, figure-path existence, and bibliography cross-check).
+- **Paper 1 compiled preprint PDF:** Hosted on Zenodo under Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
+- **Paper 2 (Companion, `v1.1.0`) manuscript source & verifier:** [`papers/icosahedral_phason_paper/main.tex`](papers/icosahedral_phason_paper/main.tex) (`revtex4-2`, two-column Physical Review B layout), [`papers/icosahedral_phason_paper/references.bib`](papers/icosahedral_phason_paper/references.bib) (`49` cited entries), [`papers/icosahedral_phason_paper/build_paper_figures.py`](papers/icosahedral_phason_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/icosahedral_phason/*.csv`), and `python papers/icosahedral_phason_paper/verify_manuscript_numbers.py` (`42/42` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
 
 ---
 
@@ -104,12 +130,18 @@ kappa_equals_fifty/
 ```bash
 pip install -r requirements.txt
 
-# One-command syntax, zero-FFT AST, import, and CSV finiteness audit (< 10 s)
+# One-command syntax, zero-FFT AST, stale-ref, import, and CSV/PNG audit (< 15 s)
 python tests/audit_repo.py
 
-# Reproduce any Hybrid-Whitney pillar benchmark from repo root
+# Paper 1 (Flagship, v1.0.1): reproduce any Hybrid-Whitney pillar benchmark
 python benchmarks/whitney/test_pillar1_whitney_hodge.py
 python benchmarks/whitney/test_pillar7_regular_bh_lasing.py
+
+# Paper 2 (v1.1.0): reproduce icosahedral matter, C_20 optics & 6D phason suites
+python benchmarks/icosahedral_phason/test_icosahedral_shells.py
+python benchmarks/icosahedral_phason/test_dodecahedral_optics_endohedral.py
+python benchmarks/icosahedral_phason/test_phason_c20_bridge.py
+python benchmarks/icosahedral_phason/test_phason_reactions.py
 
 # Earlier diagonal-DEC / automaton baseline benchmarks remain runnable
 python benchmarks/baseline_dec/verify_phase1_120cell.py
@@ -119,4 +151,4 @@ python benchmarks/baseline_dec/verify_phase1_120cell.py
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.0.1`, released `2026-12-20`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), paper Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387)).
+See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.1.0`, released `2026-12-25`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), Paper 1 Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387), Paper 2 Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272)). Release `v1.0.1` remains archived under the same Concept DOI for the flagship paper.

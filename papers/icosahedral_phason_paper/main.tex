@@ -1,0 +1,263 @@
+\documentclass[10pt,aps,prb,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\AKN}{\mathrm{AKN}}
+\newcommand{\CUB}{\mathrm{CUB}}
+\newcommand{\KD}{\mathrm{KD}}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\JT}{\mathrm{JT}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\ph}{\mathrm{ph}}
+
+\begin{document}
+
+\title{Symmetry-Protected Icosahedral Defect Shells, Semiclassical Electrodynamics of Dodecahedral $\mathrm{C}_{20}$ Cages, and Synthetic Six-Dimensional Phason-Modulated Dynamics on a 3D Hybrid-Whitney Quasicrystal}
+
+\author{Marco Lindenbeck}
+\email{marcolindenbeck@arrowoftime.de}
+\affiliation{Independent Researcher (ORCID: 0009-0003-8413-6027)}
+
+\date{December 25, 2026}
+
+\begin{abstract}
+Periodic three-dimensional crystals cannot host five-fold rotational symmetry or phason degrees of freedom because of two distinct mathematical obstructions: the crystallographic restriction theorem ($\Tr R = 1 + 2\cos 72^\circ = \varphi \notin \mathbb{Z}$, capping periodic point-group irreducible representations at dimension $3$) and dimensional exclusivity ($\dim\mathbb{R}^3_\perp = 0$ versus $3$ in cut-and-project icosahedral tilings). Using a zero-FFT, structure-preserving Hybrid-Whitney discrete exterior calculus (DEC) platform on the 3D Ammann--Kramer--Neri (AKN) golden-rhombohedral quasicrystal, we benchmark both obstructions head-to-head against volume-matched 3D cubic controls ($O_h$, $\mathbb{R}^3_\perp \equiv 0$). On finite open balls ($R_{\mathrm{phys}} = 4.8\text{--}6.6$), AKN protects the five-fold $d$-shell $H_g$ up to $452.8\times$ tighter than cubic ($E_g \oplus T_{2g}$), preserves the crystal-forbidden $4+3$ $f$-shell split ($G_u \oplus T_{2u}$, gap $0.1857$, $6.74\times$ spread vs.\ exact cubic $1+3+3$ to $2.55 \times 10^{-14}$), and shields $20$-core regular dodecahedral ($\mathrm{C}_{20}$) cages ($175.9\times$ $0$-form $H_g$, $104.3\times$ native $G_u$, and aligned Full-K\"ahler--Dirac ratios $6.07\times$--$5.73\times$ for $H_g$ and $13.82\times$--$21.83\times$ for $G_u$ across $R_{\mathrm{phys}} = 5.4\text{--}6.0$). Along the $12$-core Mackay transformation, occupied positive-energy single-particle K\"ahler--Dirac sums reverse preference between AKN (favoring icosahedron, $+0.579$ at $N_f=9$, $+0.743$ at $N_f=12$) and cubic (favoring cuboctahedron, $-0.322$, $-0.376$). On $\mathrm{C}_{20}$, exact selection rules suppress the dark $H_g \to A_g$ dipole by $3{,}630.9\times$ relative to $T_{1u} \to A_g$ (quadrupole $Q = 61.0$, live dipole-beat contrast $11.32\times$, frequency-scaled near-field contrast $6.30\times$, silent ground control $1.27 \times 10^{-28}$); endohedral $1@\mathrm{C}_{20}$ hosts symmetry- and centrifugal-barrier-decoupled $H_g/G_u$ shells ($8.38\times / 15.26\times$), an $850.1\times$ vertex-versus-pentagon escape barrier, an $84.25\times$ off-center dipole switch, and a spinless $4$D $G_u \to e_{1u}\oplus e_{2u}$ Jahn--Teller cusp ($\Delta E_{\JT} = -0.3256$ $0$-form, $-0.1046$ Full-KD). Reconstructing exact $\mathbb{Z}^6 \to \mathbb{R}^3_\perp$ coordinates (loop error $2.48 \times 10^{-16}$ open ball, $1.57 \times 10^{-16}$ periodic $\AKN$~$3/2$), a parity-exact $6$D phason $\sin^2\phi$ dial switches forbidden $\mathrm{C}_{20}$ dipole strength by $12.10\times$ ($R^2 = 0.9932$; cubic solver null $7.10 \times 10^{-27}$), driving live dynamic dipole beats of $9.20\times$ (static gate) and $5.97\times$ (mid-flight trigger) above a silent ground state ($\Delta|\mathbf{p}| = 0$, $E_{\mathrm{rad}} = 4.72 \times 10^{-28}$). Finally, on the boundary-free periodic $\AKN$~$3/2$ 3-torus, dynamical $6$D phason shifts generate $176$ exact tile flips and lowest-harmonic Bragg pumping $\Delta x = -L/\varphi^2 = -2.7528$ ($3.55 \times 10^{-15}$), a local non-quantized charge pump ($\Delta Q_0 = 0.2031$ vs.\ cubic $3.68 \times 10^{-15}$), 2D Berry holonomy ($R^2 = 0.99971$, $\gamma_{\mathrm{Berry}} = 0$ at $\Phi_0 = 0$, cubic $4.79 \times 10^{-16}$), zero-electric-field resonant phason-fission ($d_{\max} = 7.71$ vs.\ $4\times$-power blue $2.78$, cubic $P_{1s^*} = 1.43 \times 10^{-32}$), and $18.62\%$ phason-to-photon transduction ($E_{\EM} = 0.04775$ vs.\ exact cubic $\mathbf{x}_\perp \equiv 0$ solver null $1.79 \times 10^{-26}$).
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Since the discovery of icosahedral diffraction patterns~\cite{shechtman_1984} and their geometric description via dual-grid icosahedral tilings~\cite{kramer_neri_1984}, quasiperiodic Ammann order~\cite{levine_steinhardt_1984}, and $6$D cut-and-project lattices~\cite{duneau_katz_1985,senechal_1995}, three-dimensional (3D) quasicrystals have posed a sharp structural contrast with periodic crystals. Every periodic 3D Bravais lattice obeys the crystallographic restriction theorem, allowing only rotational orders $n \in \{1, 2, 3, 4, 6\}$ and capping the irreducible representations (irreps) of all $32$ crystallographic point groups at dimension $3$. By contrast, a five-fold rotation $R_{5}$ satisfies $\Tr(R_5) = 1 + 2\cos(72^\circ) = \varphi = (1+\sqrt{5})/2 \notin \mathbb{Z}$, and the full icosahedral point group $I_h$ hosts genuinely four-dimensional ($G_g, G_u$) and five-dimensional ($H_g, H_u$) orbital multiplets forbidden in periodic solids~\cite{judd_1957,mchenry_1986,walter_1987}.
+
+A second, strictly stronger mathematical distinction arises from hyperspace dimension. Whereas periodic crystals satisfy $\dim \mathbb{R}^3_\perp = 0$—meaning their atomic positions possess no internal phason subspace at any lattice refinement—a 3D Ammann--Kramer--Neri (AKN) quasicrystal projected from $\mathbb{Z}^6$ carries a full three-dimensional internal phason space $\mathbb{R}^3_\perp$~\cite{socolar_1986,varjas_2019}. Thus, icosahedral multiplet protection is a \emph{lattice-scale crystallographic} advantage over cubic lattices (which vanishes in the continuum $\mathrm{SO}(3)$ limit), whereas discrete re-tiling pumping, perpendicular-space Berry curvature, and $\mathbf{x}_\perp$-parameterized phason-driven dynamics represent \emph{dimensionally exclusive} channels absent on rigid periodic crystals at every resolution.
+
+In a companion flagship study~\cite{lindenbeck_2026_flagship,lindenbeck_2026_software}, we established a zero-FFT Hybrid-Whitney discrete exterior calculus (DEC)~\cite{whitney_1957,bossavit_1988,hirani_2003,desbrun_2005,arnold_falk_winther_2006,leopardi_stern_2016} framework on orphan-free pruned 3D AKN golden-rhombohedral complexes and periodic rational Fibonacci approximants, pairing exact trilinear $1$- and $2$-form Whitney mass matrices with lumped $0$-form and cell-volume $3$-form masses for K\"ahler--Dirac fermions~\cite{kahler_1962,becher_joos_1982,banks_dothan_horn_1982,rabin_1982,catterall_2018} and Maxwell fields (complementing spherical radial-lattice discretizations such as Ref.~\cite{brower_2021}). Here we build directly on that foundation to investigate four coupled pillars across Suites \texttt{I}, \texttt{D}, \texttt{PD}, and \texttt{Ph} of the open archive~\cite{lindenbeck_2026_software}:
+\begin{enumerate}
+  \item \emph{Icosahedral defect shells, $\mathrm{C}_{20}$ cages, and the Mackay path (Sec.~\ref{sec:shells}).} Direct benchmarks of $5$-fold $d$-shells, crystal-forbidden $4+3$ $f$-shells, $20$-core regular dodecahedral $\mathrm{C}_{20}$ cages~\cite{prinzbach_2000,fowler_manolopoulos_1995}, $12$-core Mackay transformations~\cite{mackay_1962,baletto_ferrando_2005}, $5$-fold pentagonal tomography, and $R_{\mathrm{phys}} = 4.8\text{--}6.6$ finite-size convergence against volume-matched cubic balls.
+  \item \emph{Semiclassical electrodynamics of $\mathrm{C}_{20}$, endohedral $1@\mathrm{C}_{20}$, and spinless $4$D $G_u$ Jahn--Teller (Sec.~\ref{sec:optics}).} Exact electric-dipole and quadrupole selection rules, live coupled Peierls $U(1)$ Maxwell--K\"ahler--Dirac near-field dynamics~\cite{peierls_1933}, endohedral symmetry/centrifugal decoupling and pentagonal-window escape anisotropy, off-center dipole switching, and spinless $4$D $G_u \to e_{1u} \oplus e_{2u}$ Jahn--Teller cusps~\cite{jahn_teller_1937,ceulemans_fowler_1989,chancey_obrien_1997,bersuker_2006}.
+  \item \emph{6D phason parity dial on $\mathrm{C}_{20}$ (Sec.~\ref{sec:dial}).} Coupling static $I_h$ cages directly to reconstructed $\mathbb{R}^3_\perp$ coordinates via a parity-exact $\sin^2\phi$ phason dial~\cite{rice_1976} that turns forbidden $H_g \to A_g$ transitions on and off in live Maxwell--K\"ahler--Dirac dynamics.
+  \item \emph{Discrete re-tiling pumping and synthetic phason dynamics on periodic $\AKN$~$3/2$ (Sec.~\ref{sec:phason}).} Exact discrete re-tiling cascades~\cite{kalugin_katz_1993}, lowest-harmonic Bragg pumping, local non-quantized charge pumps, higher-dimensional quasicrystal pumping and 2D Berry holonomy~\cite{berry_1984,thouless_1983,kraus_2012,verbin_2015,lohse_2018,zilberberg_2018,petrides_2018,marra_nitta_2020,zilberberg_2021}, zero-electric-field resonant phason-fission, and live phason-to-photon transduction—contrasted against overdamped metallic phasons~\cite{francoual_2003} and evaluated with exact matched-cubic ($\mathbf{x}_\perp \equiv 0$) solver nulls.
+\end{enumerate}
+
+Every Python module, CSV table, and figure pipeline in this study operates strictly without FFTs (verified via AST inspection across all $74$ modules in the repository). All reported numbers are audited automatically against the $16$ rectangular, zero-\texttt{NaN} CSV tables archived under \texttt{outputs/icosahedral\_phason/}~\cite{lindenbeck_2026_software}.
+
+% ==============================================================================
+\section{Hybrid-Whitney Complexes, Matched Cubic Controls, and 6D Perpendicular Reconstruction}
+\label{sec:methods}
+% ==============================================================================
+
+\subsection{Pruned AKN Balls, Periodic $\AKN$~$3/2$, and Matched Cubic Controls}
+
+Projection matrices $B_\parallel, B_\perp \in \mathbb{R}^{3\times 6}$ with unit-length columns satisfy $B_\parallel B_\parallel^T = B_\perp B_\perp^T = 2 I_3$ and $B_\parallel B_\perp^T = 0$ (so $B_\parallel/\sqrt{2}$ and $B_\perp/\sqrt{2}$ are orthonormal projectors mapping $\mathbb{Z}^6$ onto physical space $\mathbb{R}^3_\parallel$ and internal phason space $\mathbb{R}^3_\perp$~\cite{kramer_neri_1984,duneau_katz_1985}). Vertices $\mathbf{s}\in\mathbb{Z}^6$ satisfying $B_\perp \mathbf{s} + \boldsymbol{\delta} \in W_{\mathrm{RT}}$ with $\boldsymbol{\delta} = (0.013, 0.017, 0.019)$ generate unit-edge golden rhombohedra (prolate/oblate volume ratio $\varphi$). Finite open balls of radius $R_{\mathrm{phys}} \in [4.8, 6.6]$ are pruned of all orphan $0$-, $1$-, and $2$-cells, preserving exact nilpotency ($d_1 d_0 = 0$, $d_2 d_1 = 0$), Euler characteristic $\chi = 1$, a central origin vertex $(0,0,0)$, and single face-connected components (e.g., $R_{\mathrm{phys}} = 5.4$: $N = (955, 2604, 2370, 720)$, equivalent spacing $a_{\mathrm{eq}} = 0.86885$; $R_{\mathrm{phys}} = 6.0$: $N = (1195, 3084, 2670, 780)$, $a_{\mathrm{eq}} = 0.87240$). Every AKN open ball is paired with a volume-matched, origin-centered 3D cubic Hybrid-Whitney ball (\texttt{MatchedCubicWhitneyBall}, $\chi = 1$, exact $O_h$ symmetry, spacing $a_{\CUB} = \bar{V}_c^{1/3}$; e.g., $R_{\mathrm{phys}} = 5.4$: $N = (1365, 3660, 3264, 968)$). Constant-field Whitney patch errors remain $\le 6.27 \times 10^{-15}$ on both families.
+
+For boundary-free dynamical reactions (Sec.~\ref{sec:phason}), we use the exact rational Fibonacci $3/2$ periodic approximant $\AKN$~$3/2$ ($L_{\mathrm{box}} = 7.206829$, $N = (576, 1728, 1728, 576)$, $\chi = 0$, zero boundary faces)~\cite{lindenbeck_2026_flagship} alongside a volume-matched $8^3$ periodic cubic 3-torus control.
+
+\subsection{Real-Symmetric K\"ahler--Dirac Defect Operator and Peierls $U(1)$ Coupling}
+
+Multi-core atomic clusters are encoded as smooth signed-mass domain-wall defects inside a gapped bulk mortar of mass $M_{\mathrm{bulk}}$:
+\begin{align}
+  m_c(\{\mathbf{R}_k\}) &= M_{\mathrm{bulk}}\!\left(2 \prod_{k}\big[1 - f_k(\mathbf{x}_c)\big] - 1\right), \nonumber\\
+  f_k(\mathbf{x}_c) &= \frac{1}{2}\!\left(1 - \tanh\!\frac{|\mathbf{x}_c - \mathbf{R}_k| - r_{\mathrm{core}}}{w}\right),
+  \label{eq:multicore}
+\end{align}
+where $m_c < 0$ inside each core binds gapped ($|E| > 0$) surface-localized defect states along the finite 3D spherical sign-change boundary (generalizing 1D Jackiw--Rebbi zero modes~\cite{jackiw_rebbi_1976}). With Hybrid-Whitney mass $M = \mathrm{diag}(D_0, M_1, M_2, M_3)$, parity grading $\Gamma = \mathrm{diag}(+I_0, -I_1, +I_2, -I_3)$, and mass-weighted block $M_{m_c}$, the Hermitian Hodge--Dirac / K\"ahler--Dirac operator~\cite{leopardi_stern_2016} $H_M[m_c] = i(M D - D^T M) + \Gamma M_{m_c}$ transforms under the exact diagonal unitary $S = \mathrm{diag}(I_0, i I_1, -I_2, -i I_3)$ into the real-symmetric generalized eigenproblem
+\begin{equation}
+  H_{\mathrm{real}}[m_c]\,v = \big(M D + D^T M + \Gamma M_{m_c}\big)\,v = E\,M\,v,
+  \label{eq:kd_real}
+\end{equation}
+with complex-to-real transform residual $0.0$ across all tested balls ($R_{\mathrm{phys}} = 5.0\text{--}6.0$). Non-relativistic $0$-form benchmarks solve $(\frac{1}{2} d_0^T M_1 d_0 + \mathrm{diag}(s_0 V))\psi = E\,\mathrm{diag}(s_0)\psi$ using the exact same complex.
+
+Live electromagnetic dynamics promote $H_M$ to exact cell-anchored Peierls $U(1)$ link coupling~\cite{peierls_1933} with $U_e = e^{-iq A_e}$. Within each golden-rhombohedral cell $c$, every local edge and face is parallel-transported to the cell's canonical base corner via shortest cell-edge products of $U_e$, dressing both the coboundary $D(A)$ and off-diagonal Whitney mass entries $(M_1(A), M_2(A))$ covariantly under $\psi \mapsto e^{iq\chi}\psi$, $A_e \mapsto A_e + (d_0\chi)_e$ (error $\le 5.37 \times 10^{-16}$), while non-pure gauge fields carry non-zero discrete curvature $D(A)^2 \propto q B$. In the weak-flux regime where $M_k(A)$ stays strictly SPD, we evaluate $M_k(A)^{-1/2}$ via $18$-pole Hale--Higham--Trefethen Zolotarev rational expansion~\cite{hale_higham_trefethen_2008} (relative error $\le 1.01 \times 10^{-15}$) with shifted-seed multishift CG; note that symmetric orthogonalization $\tilde{H}(A) = M(A)^{-1/2} H_M(A) M(A)^{-1/2}$ renders the exact matrix representation weakly nonlocal. Adjoint Noether currents drive Maxwell fields with an exterior SPD absorbing sponge ($r_{\mathrm{sp}} > 4.3$) on open balls or exact divergence-free transverse sinks on $\AKN$~$3/2$, maintaining continuity $\le 2.62 \times 10^{-17}$, lossless-interior Gauss error $\le 1.02 \times 10^{-14}$, and exact $\nabla\cdot B \le 4.16 \times 10^{-17}$.
+
+\subsection{Exact BFS $\mathbb{Z}^6 \to \mathbb{R}^3_\perp$ Coordinate Reconstruction}
+
+Every edge vector in both open AKN balls and periodic $\AKN$~$3/2$ maps uniquely to a signed basis column $\pm B_{\parallel,a}$ (edge-match error $0.0$ on $R_{\mathrm{phys}} = 5.4$). Breadth-first traversal (BFS) from the origin assigns exact internal coordinates $\mathbf{x}_\perp(v) \in \mathbb{R}^3_\perp$ by summing $\pm B_{\perp,a}$ (or the rational approximant basis $B_{\perp,r}$ with $\max|B_{\perp,r} T^T| = 1.11 \times 10^{-16}$ on $\AKN$~$3/2$). Loop-closure residuals reach $2.48 \times 10^{-16}$ on open balls ($955/955$ vertices at $R_{\mathrm{phys}} = 5.4$, centroid reconstruction $9.99 \times 10^{-16}$, inversion oddness $2.48 \times 10^{-16}$ on $847$ paired vertices and $1.57 \times 10^{-16}$ on $360$ paired cells) and $1.57 \times 10^{-16}$ across all $576$ periodic vertices of $\AKN$~$3/2$ (minimum $15$-facet window margin $8.67 \times 10^{-5}$). Because $\mathbf{x}_\perp \equiv 0$ identically on cubic lattices, all $\mathbf{x}_\perp$-parameterized phason perturbations vanish by construction in cubic controls.
+
+% ==============================================================================
+\section{Icosahedral Defect Shells, $\mathrm{C}_{20}$ Cages, and the Mackay Path}
+\label{sec:shells}
+% ==============================================================================
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig1_icosahedral_shells_c20.png}
+  \caption{Lattice-scale crystallographic protection and bulk finite-size convergence (Suites \texttt{I1}, \texttt{I2}, \texttt{PD4}). (a) $0$-form $1p$ and $1d$ levels ($V_0 = 24$, $\sigma = 2.0$; $1s$ lies below axis) on AKN ($I_h$, intact $5$-fold $H_g$) vs.\ matched cubic ($O_h$, split $E_g \oplus T_{2g}$), with inset protection ratio $P_{1d}(V_0) = 27.2\times \to 452.8\times$. (b) Radial $l=3$ $f$-shell comparing AKN crystal-forbidden $4+3$ ($G_u \oplus T_{2u}$, $\Delta E = 0.1857$, $6.74\times$ spread) against cubic exact $1+3+3$ ($2.55 \times 10^{-14}$), noting the \texttt{I1C} single-core Full-KD negative control ($\sigma_{\AKN} = 0.161$ vs.\ $\sigma_{\CUB} = 0.103$). (c) $20$-core regular dodecahedron ($\mathrm{C}_{20}$) shifted spectra in $0$-form and Full-KD ($R_{\mathrm{phys}} = 5.4$), shading $N_f = 4, 9, 13$ magic gaps. (d) Finite-size convergence across $R_{\mathrm{phys}} = 4.8\text{--}6.6$ using the aligned cubic shift window $[1.08, 1.35, 1.60]$ for \texttt{PD4B} (reproducing \texttt{I2B} exactly at $R_{\mathrm{phys}} = 5.4$: $6.07\times$ $H_g$, $13.82\times$ $G_u$; $R_{\mathrm{phys}} = 6.0$: $5.73\times$, $21.83\times$; $R_{\mathrm{phys}} = 5.0$ open-boundary contact annotated).}
+  \label{fig:shells_c20}
+\end{figure*}
+
+\subsection{Five-Fold $d$-Shell, Forbidden $4+3$ $f$-Shell, and Negative Control (\texttt{I1})}
+
+AKN contains exact native shells matching the $12$-vertex regular icosahedron at $r = 1.0000$ ($30$ edges, alignment error $0.0$) and the $20$-vertex regular dodecahedron at $r = 2.383963$ ($30$ edges of length $1.70130$, alignment error $2.22 \times 10^{-16}$). Placing a spherical Gaussian well $V(r) = -V_0 e^{-r^2/2\sigma^2}$ on $R_{\mathrm{phys}} = 6.0$ (Fig.~\ref{fig:shells_c20}(a)) keeps all five $d$-orbitals nearly degenerate on AKN ($H_g$), matching icosahedral crystal-field symmetry~\cite{judd_1957,mchenry_1986,walter_1987} (and complementing radial-lattice constructions~\cite{brower_2021}), whereas the cubic $O_h$ lattice splits them into $E_g(2) \oplus T_{2g}(3)$ to machine precision. Defining the protection ratio $P_{1d} = \sigma_{\CUB}/\sigma_{\AKN}$ of fractional $1d$ spreads relative to $E_{1s}$, protection climbs monotonically from $27.18\times$ ($V_0 = 8$) through $71.08\times$ ($V_0 = 12$) and $187.19\times$ ($V_0 = 24$) to $452.84\times$ ($V_0 = 40$).
+
+For a radial ring potential $V(r) = 2.5(r - 2.6)^2$ isolating the $l = 3$ $f$-shell (Fig.~\ref{fig:shells_c20}(b)), AKN realizes the crystal-forbidden $I_h$ branching $4 + 3$ ($G_u \oplus T_{2u}$): quartet spread $0.02757$, triplet spread $0.04492$, and inter-multiplet gap $0.18569$ ($6.74\times$ the quartet spread). Matched cubic enforces exact $1 + 3 + 3$ ($A_{2u} \oplus T_{1u} \oplus T_{2u}$) degeneracy with residual $2.55 \times 10^{-14}$.
+
+As an essential negative control (\texttt{I1C}), a \emph{single} relativistic Full-KD core ($R_{\mathrm{phys}} = 5.0$, $M_{\mathrm{bulk}} = 2.4$, $r_{\mathrm{core}} = 2.1$) yields a \emph{larger} $1d$ spread on AKN ($\sigma_{\AKN} = 0.1614$) than on cubic ($\sigma_{\CUB} = 0.1030$). This reflects local edge/degree heterogeneity coupling across the $1$-form spin-orbit-like K\"ahler--Dirac terms when the wavefunction sits near a single high-curvature shell; crystallographic protection dominates when orbitals average coherently over extended radial wells or symmetric multi-core cages.
+
+\subsection{The 20-Core $\mathrm{C}_{20}$ Dodecahedron and Finite-Size Convergence (\texttt{I2}, \texttt{PD4})}
+
+The $20$-core regular dodecahedron ($\mathrm{C}_{20}$, the smallest fullerene~\cite{prinzbach_2000,fowler_manolopoulos_1995}) carries $8$ cube corners and $12$ golden-ratio vertices that are strictly inequivalent on a cubic lattice (nearest-vertex asymmetry $0.2815$ vs.\ $3.33 \times 10^{-16}$ on AKN). In $0$-form ($R_{\mathrm{circ}} = 3.20$, $V_0 = 8.0$, $\sigma = 0.72$, Fig.~\ref{fig:shells_c20}(c)), AKN preserves the $H_g$ quintet ($0.00641$) and $G_u$ quartet ($0.00449$) separated by clean gaps ($\Delta_4 = 0.1072$, $\Delta_9 = 0.0939$, $\Delta_{13} = 0.2308$), while cubic shatters $H_g$ by $175.92\times$ ($8+12$ site splitting). On the native $R_{\mathrm{circ}} = 2.383963$ shell, cubic shatters $G_u$ by $104.26\times$.
+
+In the full relativistic K\"ahler--Dirac model (\texttt{I2B}, $R_{\mathrm{phys}} = 5.4$, $R_{\mathrm{circ}} = 3.00$, $r_{\mathrm{core}} = 0.85$, $M_{\mathrm{bulk}} = 2.0$, $w = 0.32$, exactly $7$ negative-mass cells per core on all $20$ sites), the $20$ tracked states partition as $1 + 3 + 5 + 4 + 4 + 3$ with exact parities and mean $0$-form weights: $A_g^+$ ($\dim 1$, $\bar{f}_0 = 0.908$, $E_{A_g} = 1.13648$), $T_{1u}^-$ ($\dim 3$, $\bar{f}_0 = 0.831$), $H_g^+$ ($\dim 5$, $\bar{f}_0 = 0.790$, spread $0.00480$), $G_u^-$ ($\dim 4$, $\bar{f}_0 = 0.359$, spread $0.00323$), a K\"ahler--Dirac multi-form hybridized odd quartet ${G_u'}^-$ ($\dim 4$, $\bar{f}_0 = 0.427$), and a $3$-state even-parity slice $S_6^+$ ($\dim 3$, $\bar{f}_0 = 0.597$, truncated at the $20$-mode window rather than a full $4$D $G_g$ quartet), separated by magic gaps $\Delta_4 = 0.1203$, $\Delta_9 = 0.0759$, and $\Delta_{13} = 0.0380$. Compared against the exact cubic ground state ($E_{A_g} = 1.004921$, $f_0 = 0.8522$, $H_g = 0.029172$, $G_u = 0.044693$), AKN tightens $H_g$ by $6.0719\times$ and $G_u$ by $13.8172\times$.
+
+Finite-size convergence (\texttt{PD4}, Fig.~\ref{fig:shells_c20}(d)) verifies that every bulk observable is converged across $R_{\mathrm{phys}} = 4.8\text{--}6.6$ (a $2.87\times$ cell-count span, $N_3 = 460 \to 1320$): $P_{1d}(V_0=24)$ shifts only $188.07\times \to 186.60\times$, $P_{1d}(V_0=40)$ shifts $453.35\times \to 452.48\times$, \texttt{I1B} gap/$G_u$ stabilizes at $6.71\times \to 6.74\times$, and \texttt{I2A} $H_g$ shatter sits at $156.77\times \to 180.30\times \to 175.92\times$. Aligning the cubic shift-invert window to $[1.08, 1.35, 1.60]$ in \texttt{PD4B} reproduces \texttt{I2B} identically at $R_{\mathrm{phys}} = 5.4$ ($6.0719\times$ $H_g$, $13.8172\times$ $G_u$, $D^2$ ratio $3{,}630.9\times$, $Q = 61.0$) and extends cleanly to $R_{\mathrm{phys}} = 6.0$ ($H_g = 0.00512$ vs.\ $0.02936$, $5.7336\times$; $G_u = 0.00208$ vs.\ $0.04543$, $21.8260\times$; $D^2$ ratio $3{,}341.1\times$, $Q = 60.2$). At $R_{\mathrm{phys}} = 5.0$, pruning leaves $N_3 = 460$ (identical to $R_{\mathrm{phys}} = 4.8$, $\max r_c = 4.18$), where the $\mathrm{C}_{20}$ cage touches the open boundary and lowers \texttt{I2B} to $1.11\times / 0.86\times$; thus $R_{\mathrm{phys}} \ge 5.4$ ($\max r_c \ge 5.05$) defines the clean bulk window.
+
+\subsection{12-Core Dual Polyhedra, Relativistic Mackay Path, and Pentagon Tomography (\texttt{I3}, \texttt{I4})}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig2_mackay_and_pentagon.png}
+  \caption{Twelve-core dual polyhedra, relativistic Mackay transformation, and $5$-fold rotation tomography (Suites \texttt{I3}, \texttt{I4}). (a) Full-KD spectra of $12$-core icosahedra ($30$ edges) vs.\ cuboctahedra ($24$ edges) on AKN and matched cubic. (b) Full-KD Mackay Walsh correlation diagram on AKN ($\tau = 0 \to 1$) tracing $H_g(5) \to T_{2g}(3) \oplus E_g(2)$. (c) Occupied positive-energy single-particle difference $\Delta E_{\KD}(\mathrm{Cubo}-\mathrm{Ico})$ across $N_f = 1, 4, 6, 9, 12$, revealing opposite-sign preferences (AKN favors icosahedron; cubic favors cuboctahedron). (d) Five-core regular pentagon rotation around $\hat{\mathbf{u}}_5$ showing exact $72^\circ$ closure ($2.22 \times 10^{-16}$) and ground-state ripple.}
+  \label{fig:mackay_pentagon}
+\end{figure*}
+
+Along the one-parameter Mackay transformation~\cite{mackay_1962} connecting the $12$-core regular icosahedron ($\tau = 0$, $30$ edges, $I_h$) to the cuboctahedron ($\tau = 1$, $24$ edges, $O_h$) via cyclic permutations of $(0, \pm 1, \pm[\varphi - \tau(\varphi-1)])$—radially renormalized to fixed circumradius $R_{\mathrm{circ}} = 2.25$ at every $\tau \in [0, 1]$ so the shortest-edge-to-radius ratio shifts from $1.0515$ to $1.0000$ (Fig.~\ref{fig:mackay_pentagon}(a)--(c))—Full-KD AKN forms a clean icosahedral shell ladder ($\Delta_4 = 0.2284$, $\Delta_9 = 0.1630$, $H_g$ spread $0.01932$) and continuously maps $H_g(5)$ into $T_{2g}(3) \oplus E_g(2)$ as $\tau \to 1$. Summing occupied positive-energy single-particle K\"ahler--Dirac eigenvalues $\Delta E_{\KD} = E_{\mathrm{Cubo}} - E_{\mathrm{Ico}}$ (explicitly excluding Dirac-sea shifts, core--core repulsion, and many-body correlations~\cite{baletto_ferrando_2005}) reveals an opposite-sign preference: across $N_f = 1, 4, 6, 9, 12$, AKN increasingly favors the icosahedron ($+0.1058, +0.3673, +0.4582, +0.5787, +0.7434$), whereas matched cubic favors the cuboctahedron for all $N_f \ge 4$ ($-0.0524, -0.1566, -0.3220, -0.3759$). Notably, $0$-form bond-energy minimization (\texttt{I3A}/\texttt{I4}) favors the less-crowded FCC/cuboctahedron even on AKN ($-45.94$ vs.\ $-41.36$ for $13$-core Mackay at $N_f = 9$; $\Delta E_{\mathrm{Ico}\to\mathrm{Cubo}} = -6.54$ at $N_f=9$), demonstrating that the icosahedral preference originates in the multi-form K\"ahler--Dirac shell coupling rather than simple scalar connectivity. Rotating a $5$-core pentagon by $\alpha \in [0^\circ, 72^\circ]$ around AKN's native $5$-fold axis $\hat{\mathbf{u}}_5$ (Fig.~\ref{fig:mackay_pentagon}(d)) closes to exact machine precision ($2.22 \times 10^{-16}$) with ripple $\Delta E_0 = 0.02526$ (cubic $0.01006$) and nearly matched mean $e_1'$ doublet splittings ($0.01917$ vs.\ $0.01880$).
+
+% ==============================================================================
+\section{Semiclassical Electrodynamics of $\mathrm{C}_{20}$, Endohedral $1@\mathrm{C}_{20}$ Decoupling, and Spinless 4D $G_u$ Jahn--Teller Splitting}
+\label{sec:optics}
+% ==============================================================================
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig3_c20_optics_endohedral_jt.png}
+  \caption{Semiclassical electrodynamics of $\mathrm{C}_{20}$, endohedral $1@\mathrm{C}_{20}$ decoupling, and spinless $4$D $G_u$ Jahn--Teller splitting (Suite \texttt{D}). (a) Full-KD $6\times 6$ electric-dipole matrix $\log_{10} D_{IJ}$ across $(A_g^+, T_{1u}^-, H_g^+, G_u^-, {G_u'}^-, S_6^+)$ on AKN ($3{,}631\times$ bright-to-dark suppression, $677\times$ $G_u$ cascade selectivity, quadrupole $Q_{H_g A_g} = 61.0$). (b) Live coupled Peierls $U(1)$ Maxwell--KD frequency-scaled near-field dissipation $E_{\mathrm{rad}}(t)/\Delta\omega^4$ ($k r_{\mathrm{sp}} < 1$; $6.30\times$ B1/Dark, $4.69\times$ B2/Dark, silent ground $1.27 \times 10^{-28}$), with \texttt{D3} off-center dipole-switch inset ($84.3\times$). (c) Endohedral $1@\mathrm{C}_{20}$ shell levels vs.\ guest radius $r_g$ contrasting $A_g$ avoided crossing ($0.221$ at $r_g=1.16$) against symmetry-/centrifugal-decoupled $H_g$ ($8.38\times$) and $G_u$ ($15.26\times$), with \texttt{D3} escape-barrier inset ($850\times$). (d) Spinless $4$D $G_u \to e_{1u}\oplus e_{2u}$ splitting under uniaxial $D_{5d}$ strain $\epsilon$, with $N_f = 11$ Jahn--Teller cusp inset ($\Delta E_{\JT} = -0.326$ $0$-form, $-0.105$ Full-KD).}
+  \label{fig:c20_optics}
+\end{figure*}
+
+\subsection{Selection Rules and Live Near-Field Maxwell--KD Dynamics (\texttt{D1})}
+
+Exact symmetrized $M$-Hermitian electric-dipole ($D_{IJ}$) and traceless electric-quadrupole ($Q_{IJ}$) transition strengths across the lowest six Full-KD $\mathrm{C}_{20}$ shells ($A_g^+, T_{1u}^-, H_g^+, G_u^-, {G_u'}^-, S_6^+$) obey sharp parity selection rules (Fig.~\ref{fig:c20_optics}(a)). The bright $T_{1u} \to A_g$ transition ($D = 8.9616$) dwarfs the parity-forbidden dark $H_g \to A_g$ channel ($D = 0.002468$) by $3{,}630.9\times$ ($3{,}501.6\times$ in $0$-form), while $G_u \to H_g$ dominates $G_u \to T_{1u}$ by $677.0\times$. Meanwhile, the $H_g \to A_g$ electric-quadrupole channel is strongly allowed ($Q_{H_g A_g} = 60.99$; cubic $54.14$). Cubic achieves exact $O_h$ parity extinction ($D$ ratio $1.39 \times 10^{27}$), whereas AKN's finite residual diagonal $\boldsymbol{\delta}$-shift dipole sums are $D_{II} = (0.0035, 0.028, 0.179, 0.090, 0.063, 0.449)$ across $(A_g^+, T_{1u}^-, H_g^+, G_u^-, {G_u'}^-, S_6^+)$ (the large $7.08$ matrix entry is the parity-allowed off-diagonal $D({G_u'}^-, S_6^+)$ transition).
+
+Evolving two-state superpositions directly in the live open-ball Peierls $U(1)$ Maxwell--KD engine ($q = 1.0$, $T = 12.0$, $\Delta t = 0.10$, SPD sponge at $r_{\mathrm{sp}} = 4.3$, Fig.~\ref{fig:c20_optics}(b)) yields dipole-beat contrast $|\mathbf{p}|_{\max}(B_1/\mathrm{Dark}) = 11.32\times$ ($1.766$ vs.\ $0.156$) and completely silent ground control $E_{\mathrm{rad}}(A_g) = 1.27 \times 10^{-28}$. Crucially, for $B_1$ ($\Delta\omega = 0.0804$, $\lambda = 78.2$) and Dark ($\Delta\omega = 0.2046$, $\lambda = 30.7$), the absorbing sponge lies deep inside the quasistatic near/induction zone ($k r_{\mathrm{sp}} = 0.346$ and $0.880 < 1$) and $T = 12$ spans only $0.15\text{--}0.39$ optical cycles; thus $E_{\mathrm{rad}}$ measures \emph{near-field sponge dissipation}, not asymptotic far-field Larmor radiation. Because the dark $H_g \to A_g$ jump occurs at $2.54\times$ higher frequency ($\Delta\omega^4 \approx 42\times$), raw near-field sponge dissipation is dominated by the allowed $E2$ quadrupole ($Q = 61.0$, raw Dark $5.87 \times 10^{-3}$ vs.\ $B_1$ $8.81 \times 10^{-4}$). Scaling empirically by $\Delta\omega^{-4}$ yields a frequency-scaled near-field ratio of $6.30\times$ ($B_1/\mathrm{Dark}$) and $4.69\times$ ($B_2/\mathrm{Dark}$), with lossless-interior Gauss error $9.46 \times 10^{-15}$, $|\nabla\cdot B| = 2.43 \times 10^{-17}$, and open-system energy ledger residual $2.23 \times 10^{-5}$.
+
+\subsection{Endohedral $1@\mathrm{C}_{20}$ Symmetry Decoupling, Portal Anisotropy, and Dipole Switch (\texttt{D2}, \texttt{D3})}
+
+Placing a $21$-st guest core at the center of $\mathrm{C}_{20}$ with growing radius $r_g \in [0, 1.42]$ (Fig.~\ref{fig:c20_optics}(c)) selectively hybridizes the nodeless $A_g$ cage state (avoided crossing gap $0.2212$ at $r_g = 1.16$, total shift $|\Delta E_{A_g}| = 0.4483$), while higher angular-momentum $H_g$ ($|\Delta E| = 0.0535$, core weight $W_{\mathrm{core}} \le 0.0143$) and $G_u$ ($0.0294$, $W_{\mathrm{core}} \le 0.0077$) shells exhibit symmetry- and centrifugal-barrier decoupling near $r = 0$ by factors of $8.38\times$ and $15.26\times$ (distinct from electrostatic Faraday screening). Displacing a guest ($r_g = 1.00$) radially outward reveals stark geometric portal selectivity (\texttt{D3}, inset of Fig.~\ref{fig:c20_optics}(c)): escaping through a pentagonal face center encounters a barrier of $0.05215$, versus $44.331$ through a cage vertex ($850.1\times$ anisotropy). Simultaneously, off-center guest displacement breaks inversion parity and turns on the dark $H_g \to A_g$ dipole by $84.25\times$ ($0.00216 \to 0.1819$ at $d = 1.2$, inset of Fig.~\ref{fig:c20_optics}(b)).
+
+\subsection{Spinless $4$D $G_u$ Jahn--Teller Splitting Under $D_{5d}$ Strain (\texttt{D4})}
+
+Applying exact volume-preserving uniaxial $D_{5d}$ ($h_g$) quadrupole strain ($\det = 1$ to $1.11 \times 10^{-16}$) along $\hat{\mathbf{u}}_5$ splits the crystal-forbidden four-dimensional $G_u$ quartet into two doublets, $e_{1u} \oplus e_{2u}$ ($2+2$), matching icosahedral Jahn--Teller group theory~\cite{jahn_teller_1937,ceulemans_fowler_1989,chancey_obrien_1997,bersuker_2006} (Fig.~\ref{fig:c20_optics}(d)). In $0$-form, the $2+2$ gap opens cleanly from $0.000385$ ($\epsilon = 0$) to $0.0433$ ($\epsilon = -0.015$) and $0.0851$ ($\epsilon = +0.015$), forming a pronounced cusp ($\Delta E_{\JT} = -0.3256$) at spinless half-filling $N_f = 11$. Full-KD reproduces the same cusp stabilization ($\Delta E_{\JT} = -0.1046$ minimum; $-0.0674$ oblate at $-0.06$, $-0.0124$ prolate at $+0.06$). Note that $N_f = 11$ is a spinless single-taste model restricted to uniaxial $D_{5d}$ strain; in real spin-$1/2$ neutral $\mathrm{C}_{20}$, the full $G_u \otimes (g_g \oplus 2h_g)$ coupling leaves an open-shell doublet under $D_{5d}$ and lowers symmetry further to $D_{3d}$, $D_{2h}$, or $C_{2h}$~\cite{galli_1998,saito_miyamoto_2001}.
+
+% ==============================================================================
+\section{Six-Dimensional Phason Parity Dial and Live Optical Gate on $\mathrm{C}_{20}$}
+\label{sec:dial}
+% ==============================================================================
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig4_phason_parity_dial_gate.png}
+  \caption{Six-dimensional phason parity dial and live Maxwell--KD optical gate on $\mathrm{C}_{20}$ (Suites \texttt{PD1}--\texttt{PD3}). (a) Parity-exact $\sin^2\phi$ control of forbidden $D^2$ transitions on Full-KD AKN ($\lambda = 0.30$: $12.10\times$, $R^2 = 0.9932$ for $H_g \to A_g$; $12.01\times$, $R^2 = 0.9907$ for $G_u \to T_{1u}$) and non-perturbative $0$-form ($\lambda = 0.50$, $692.7\times$ saturated) vs.\ exact cubic solver null ($9.3 \times 10^{-27}$ max, span $7.10 \times 10^{-27}$). (b) Zero-strain even-phason ($\phi = 0^\circ$) $4$D $G_u$ $2+2$ splitting and $N_f = 11$ Jahn--Teller gain. (c) Live \texttt{PD2} dynamic dipole beat $\Delta|\mathbf{p}(t)|$ comparing odd Gate-ON ($90^\circ$, $0.360$), even Gate-OFF ($0^\circ$, $0.039$, $9.20\times$), baseline ($\lambda=0$, $0.025$, $14.15\times$), and silent ground $A_g$ ($90^\circ$, permanent $|p_0| = 0.658$, $\Delta|\mathbf{p}| = 0$, $E_{\mathrm{rad}} = 4.72 \times 10^{-28}$). (d) Mid-flight dynamic \texttt{PD3} trigger ($\lambda: 0 \to 0.30$ over $t \in [6, 10]$) giving $5.97\times$ late activation ($0.167$ vs.\ $0.028$ hold) with Gauss error $1.02 \times 10^{-14}$, $|d_2 B| = 4.16 \times 10^{-17}$, and ledger residual $1.75 \times 10^{-5}$.}
+  \label{fig:phason_dial}
+\end{figure*}
+
+Analogous to symmetry-activated phase-phonon optical gating in low-dimensional solids~\cite{rice_1976}, we bridge static icosahedral cages directly to hyperspace phason control—without moving any physical atom in $\mathbb{R}^3_\parallel$—via a parity-exact internal-space mass perturbation on the reconstructed $\mathbb{R}^3_\perp$ coordinates,
+\begin{align}
+  \delta_{\ph}(\phi) &= \cos\phi\big[\cos\theta - \langle\cos\theta\rangle\big] + \sin\phi\,\sin\theta, \nonumber\\
+  \theta &= \frac{\pi\,(\mathbf{x}_\perp \cdot \hat{\mathbf{b}}_0)}{\max|\mathbf{x}_\perp \cdot \hat{\mathbf{b}}_0|},
+  \label{eq:parity_dial}
+\end{align}
+which zeroes only the even cosine mean so that $\phi = 0^\circ$ is strictly even with zero global mean (residual $3.89 \times 10^{-16}$, mean $3.70 \times 10^{-17}$), $\phi = 90^\circ$ is strictly odd on every inversion-paired cell ($3.33 \times 10^{-16}$), and cubic vanishes identically ($0.0$). Because exact coupling occurs via the cell mass $m_c(t) = m_{\mathrm{C}_{20}} + \lambda(t)\,\delta_{\ph}(\phi)$, the analytical phason power identity at arbitrary Peierls field $A \ne 0$ matches central finite differences to $6.25 \times 10^{-15}$.
+
+We quantify $0$-form parity using the discrete estimator over the $847$ inversion-paired vertices $\mathcal{V}_{\mathrm{pair}}$,
+\begin{equation}
+  P_\psi = \frac{\sum_{v \in \mathcal{V}_{\mathrm{pair}}} s_0(v)\,\psi_0(v)\,\psi_0(-v)}{\sum_{v \in \mathcal{V}_{\mathrm{pair}}} s_0(v)\,\psi_0(v)^2},
+  \label{eq:parity_diag}
+\end{equation}
+where slight $s_0(v) \ne s_0(-v)$ lumped-volume asymmetry induced by $\boldsymbol{\delta}$ allows $|P_{A_g}| \approx 1.002$ slightly above $1$. In \texttt{PD1A} (Fig.~\ref{fig:phason_dial}(a)), using $4$-shell overlap-tracked shift-invert eigensolves ($\min$ subspace overlap $0.499$), Full-KD $\mathrm{C}_{20}$ ($\lambda = 0.30$) exhibits a textbook perturbative $\sin^2\phi$ parity switch: $H_g \to A_g$ turns ON by $12.10\times$ ($R^2 = 0.9932$) and $G_u \to T_{1u}$ by $12.01\times$ ($R^2 = 0.9907$) while maintaining $P_{A_g} = +1.002 \to +0.933$. Stronger $0$-form driving ($\lambda = 0.50$) reaches $692.7\times$ ($H_g \to A_g$) and $185.7\times$ ($G_u \to T_{1u}$) but enters non-perturbative saturation ($P_{A_g}$ drops to $+0.326$, linear $R^2 = 0.506 / 0.075$). On matched cubic, $D_{H_g A_g}$ stays frozen at $2.18\text{--}9.28 \times 10^{-27}$ (span $7.10 \times 10^{-27}$, overlap $1.000000$), confirming an exact solver null control under strictly $\mathbf{x}_\perp$-parameterized driving ($\mathbf{x}_\perp \equiv 0$ on cubic). At $\phi = 0^\circ$ (\texttt{PD1B}, Fig.~\ref{fig:phason_dial}(b)), signed even phasons open a zero-strain $4$D $G_u$ $2+2$ gap up to $0.01014$ ($\Delta E_{\JT} = -0.01291$) in Full-KD and $0.05563$ ($-0.06032$) in $0$-form.
+
+In live open-ball Peierls $U(1)$ Maxwell--KD simulations (\texttt{PD2}--\texttt{PD3}, Fig.~\ref{fig:phason_dial}(c)--(d)), switching from $\phi = 0^\circ$ to $\phi = 90^\circ$ cleanly separates static polarity from dynamic near-field emission. The odd-gated ground state (\texttt{PD2\_gs90}) acquires a permanent static dipole $|p_0| = 0.6580$ yet remains strictly silent ($\Delta|\mathbf{p}| = 0.0000$, $E_{\mathrm{rad}} = 4.72 \times 10^{-28}$). For the $(A_g + H_g)/\sqrt{2}$ superposition, the dynamic oscillating beat $\Delta|\mathbf{p}(t)| = |\mathbf{p}(t) - \mathbf{p}(0)|$ jumps to $0.3599$ under Gate-ON ($9.20\times$ over Gate-OFF $0.0391$, $14.15\times$ over $\lambda = 0$ baseline $0.0254$). Triggering $\lambda(t) = 0.30\sin^2[\frac{\pi}{2}\min((t-6)/4,1)]$ mid-flight (\texttt{PD3}) lifts the late-window ($t \ge 10$) dynamic beat by $5.97\times$ ($0.1673$ vs.\ $0.0280$ hold; $W_{\ph} = 0.00725$). Total $E_{\mathrm{rad}}$ shifts only $+14\%$ in \texttt{PD2} ($6.97 \times 10^{-3}$ vs.\ $6.13 \times 10^{-3}$; $0.99\times$ late peak in \texttt{PD3}) because the allowed $E2$ quadrupole near-field floor ($Q \approx 53\text{--}61$, $5.95 \times 10^{-3}$) sits underneath the switched $E1$ dipole channel at $\lambda = 0.30$.
+
+% ==============================================================================
+\section{Discrete 6D Re-Tiling Pumping and Synthetic Phason-Modulated Berry Holonomy, Fission, and Transduction}
+\label{sec:phason}
+% ==============================================================================
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig5_phason_pumping_fission_light.png}
+  \caption{Discrete $6$D re-tiling pumping and synthetic phason-modulated reactions on boundary-free periodic $\AKN$~$3/2$ (Suite \texttt{Ph}). (a) Discrete $6$D$\to 3$D re-tiling cascade ($176$ exact tile flips, hop error $1.11 \times 10^{-15}$) matching lowest-harmonic Bragg pumping $\Delta x_{\mathrm{pump}} = -L_{\mathrm{box}}/\varphi^2 = -2.7528$ ($3.55 \times 10^{-15}$), with \texttt{Ph2A} local non-quantized charge pump inset ($\Delta Q_0 = 0.203$ vs.\ cubic $3.68 \times 10^{-15}$). (b) 2D closed phason-loop Berry phase $|\gamma_{\mathrm{Berry}}|$ vs.\ area $R_w^2$ ($R^2 = 0.99971$ at $\Phi_0 = 0.08$, $\gamma_{\mathrm{Berry}} = 0$ at $\Phi_0 = 0$, cubic null $\le 4.79 \times 10^{-16}$). (c) Zero-electric-field ($E_{\mathrm{ext}} \equiv 0$) resonant phason-fission action spectrum ($d_{\max} = 7.71$ at $0.90\,\omega_0$ vs.\ $2.40$ at $2.00\,\omega_0$, noting high-frequency $W_{\ph}$ continuum absorption) with live $d(t)$ inset ($1\times$ res vs.\ $4\times$ blue $2.78$, $10.9\times$ recoil, cubic $P_{1s^*} = 1.43 \times 10^{-32}$). (d) Live phason-to-photon transduction ($18.6\%$ conversion $E_{\EM} = 0.04775 / W_{\ph} = 0.2564$, ledger $2.40 \times 10^{-5}$, exact cubic $\mathbf{x}_\perp \equiv 0$ solver null $1.79 \times 10^{-26}$) with quadratic $q^2$ scaling inset ($R^2 = 0.9936$).}
+  \label{fig:phason_reactions}
+\end{figure*}
+
+\subsection{Discrete Re-Tiling Cascades, Bragg Pumping, and 2D Berry Holonomy (\texttt{Ph1}, \texttt{Ph2})}
+
+Sliding the $6$D cut-and-project shift vector along the fundamental $\AKN$~$3/2$ perpendicular lattice vector ($s \in [0, 1]$, Fig.~\ref{fig:phason_reactions}(a)) preserves $(N_0, N_1, N_2, N_3) = (576, 1728, 1728, 576)$ and $\chi = 0$ identically while executing exactly $176$ discrete rhombic-dodecahedron tile flips~\cite{kalugin_katz_1993}. Every single flipped vertex hops by the exact theoretical length $d_{\mathrm{hop}} = 2/(\varphi\sqrt{1+\varphi^2}) = 0.649839$ (max deviation $1.11 \times 10^{-15}$), producing exact displacement $\Delta x_{\mathrm{pump}} = -L_{\mathrm{box}}/\varphi^2 = -2.752764$ (error $3.55 \times 10^{-15}$) when tracked via the lowest unsuppressed box harmonic $k_2 = 4\pi/L_{\mathrm{box}}$ ($n = 2$; odd harmonics are glide-suppressed and $n = 6$ is the dominant reflection). Holding a dimer fixed across the re-tiling sequence modulates Mulliken charge by $\Delta Q_{\mathrm{flip}} = 0.2090$ and ground energy by $0.02894$.
+
+In the continuous adiabatic limit (\texttt{Ph2A}), sweeping a global $5$-fold internal-space phason phase $\phi_{\ph} \in [0, 2\pi]$ drives a local, \emph{non-quantized} dimer Mulliken charge cycle ($\Delta Q_0 = 0.2031$, dipole swing $p_x = 0.3142$, loop closure $1.02 \times 10^{-15}$, mirror correlation $-0.910$), distinct from quantized filled-band Thouless transport~\cite{thouless_1983,marra_nitta_2020}, while matched cubic remains zero ($3.68 \times 10^{-15}$). Driving closed 2D loops of radius $R_w$ in $\mathbb{R}^3_\perp$ with gauge-flux bias $\Phi_0 = 0.08$ (\texttt{Ph2B}, Fig.~\ref{fig:phason_reactions}(b)) yields genuine non-zero Berry holonomy~\cite{berry_1984,kraus_2012,verbin_2015,lohse_2018,zilberberg_2018,petrides_2018,zilberberg_2021} scaling linearly with loop area ($\gamma_{\mathrm{Berry}} \propto R_w^2$, $R^2 = 0.99971$, reaching $1.439 \times 10^{-4}$ rad at $R_w = 0.50$), vanishing identically when time-reversal symmetry is restored ($\gamma_{\mathrm{Berry}} = 0.0$ at $\Phi_0 = 0$) and on cubic ($\le 4.79 \times 10^{-16}$).
+
+\subsection{Zero-Electric-Field Resonant Phason-Fission and Phason-to-Photon Light (\texttt{Ph3}, \texttt{Ph4})}
+
+On the static $\AKN$~$3/2$ mesh with zero external electromagnetic field ($E_{\mathrm{ext}} \equiv 0$, zero Coulomb repulsion $\alpha_C = 0$), dimer cores ($M_{\mathrm{core}} = 12$) evolve under Ehrenfest Hellmann--Feynman forces while a smooth synthetic phason drive modulates the cell masses:
+\begin{align}
+  M_{\mathrm{core}}\ddot{\mathbf{R}}_k &= -\langle\Psi|\partial_{\mathbf{R}_k} H|\Psi\rangle - \nabla_{\mathbf{R}_k} V_{\mathrm{steric}}, \nonumber\\
+  \phi_{\ph}(t) &= \phi_0 + A_{\ph}\sin^2\!\left(\frac{\pi t}{T_p}\right)\sin(\omega_{\ph} t), \nonumber\\
+  W_{\ph}(t) &= \int_0^t \sum_c s_c(\Psi)\,\dot{m}_c^{\ph}\,dt'.
+  \label{eq:ehrenfest_ph}
+\end{align}
+Here $s_c(\Psi)$ is the cell chirality density paired with $\dot{m}_c^{\ph}$ and the EM sector couples to a divergence-free transverse sink. Note explicitly that coherent oscillatory driving at $\omega_{\ph} \sim \omega_0$ is a \emph{synthetic} harmonic modulation, in contrast to real overdamped diffusive atomic phasons ($\Gamma \propto q^2$) measured in metallic $i$-AlPdMn quasicrystals~\cite{francoual_2003}.
+
+Tuned to the relaxed $\AKN$~$3/2$ dimer's bonding--antibonding frequency $\omega_0$ (verified against a $2$-level Rabi curve to $1.42 \times 10^{-4}$, silent zero-phason noise $E_{\EM} = 1.92 \times 10^{-21}$, exact phason power identity $7.81 \times 10^{-18}$), dynamic bond softening across $\omega_{\ph}/\omega_0 \in [0.35, 2.00]$ (\texttt{Ph3A}, Fig.~\ref{fig:phason_reactions}(c)) drives complete fission at $0.90\,\omega_0$ ($d_{\max} = 7.710$) and $1.00\,\omega_0$ ($7.245$), while blue detuning to $2.00\,\omega_0$ remains bound ($d_{\max} = 2.400$). Even at $4\times$ higher drive power (\texttt{Ph3B}), the $2.00\,\omega_0$ pulse stays bound ($d_{\max} = 2.775$), giving a resonant-over-blue recoil ratio of $10.94\times$. Note transparently that total absorbed phason work $W_{\ph}$ rises at $2.00\,\omega_0$ ($0.539$ vs.\ $0.234$ at $0.90\,\omega_0$) because high-frequency modulation excites non-dissociative upper delocalized bands rather than the $1s^*$ antibonding pathway. On matched cubic ($\mathbf{x}_\perp \equiv 0$), the identical drive leaves $P_{1s^*} = 1.43 \times 10^{-32}$ and $T_{\mathrm{kin}} = 2.27 \times 10^{-28}$.
+
+Enabling full self-consistent Peierls $U(1)$ Maxwell back-reaction with $E_{\mathrm{ext}} \equiv 0$ (\texttt{Ph4A}, Fig.~\ref{fig:phason_reactions}(d)) converts synthetic phason work directly into live propagating electromagnetic radiation: $W_{\ph} = 0.2564$ drives fission ($d_{\max} = 5.809$) and radiates $E_{\EM,\max} = 0.04775$ ($18.62\%$ conversion efficiency), conserving the closed work--matter--EM ledger to $2.40 \times 10^{-5}$ (Gauss $3.15 \times 10^{-14}$, $|\nabla\cdot B| = 3.84 \times 10^{-17}$, norm $1.19 \times 10^{-13}$). Sub-fission sweeps confirm quadratic $q^2$ scaling ($R^2 = 0.9936$, $q=0$ gives $0.0$), resonant efficiency exceeds blue detuning ($3.57\times$ $E_{\EM}/W_{\ph}$, $1.74\times$ raw), and matched cubic ($\mathbf{x}_\perp \equiv 0$) yields $E_{\EM} = 1.79 \times 10^{-26}$ ($\approx 2.66 \times 10^{24}\times$ below AKN), serving as an exact solver null verification under strictly $\mathbf{x}_\perp$-parameterized driving.
+
+\begin{table*}[t]
+  \caption{Audited metrics across Suites \texttt{I}, \texttt{D}, \texttt{PD}, and \texttt{Ph} bound verbatim to \texttt{outputs/icosahedral\_phason/*.csv}.}
+  \label{tab:master}
+  \begin{ruledtabular}
+  \scriptsize
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular}{llll}
+    Suite / Exp & Observable & AKN Result & Cubic Control / Check \\
+    \hline
+    \texttt{I1A} / \texttt{I1B} & $5$-fold $d$-shell $P_{1d}$ ($V_0=40$); $4+3$ $f$-shell gap & $452.84\times$; gap $0.1857$ ($6.74\times$) & Exact $2+3$; $1+3+3$ ($2.55\times 10^{-14}$) \\
+    \texttt{I1C} (neg.\ ctrl) & Single-core Full-KD $1d$ fractional spread & $\sigma_{\AKN} = 0.1614$ & $\sigma_{\CUB} = 0.1030$ (tighter on cubic) \\
+    \texttt{I2A} / \texttt{I2B} & $\mathrm{C}_{20}$ $0$-form $H_g$ / native $G_u$ / KD $H_g, G_u$ & $175.9\times$ / $104.3\times$ / $6.07\times, 13.82\times$ & $R=5.4$ exact match w/ \texttt{PD4B} \\
+    \texttt{PD4B} ($R=6.0$) & Converged Full-KD $\mathrm{C}_{20}$ $H_g, G_u$; $D^2$ ratio & $5.73\times, 21.83\times$; $3{,}341.1\times$ ($Q=60.2$) & $R=5.0$ boundary contact ($N_3=460$) \\
+    \texttt{I3A} / \texttt{I4} & KD Mackay $\Delta E(\mathrm{Cubo}-\mathrm{Ico})$ ($N_f=9,12$) & $+0.5787, +0.7434$ (favors Ico) & $-0.3220, -0.3759$ (favors Cubo) \\
+    \texttt{D1A} / \texttt{D1B} & $\mathrm{C}_{20}$ $D^2(T_{1u}/H_g)$; near-field B1/Dark & $3{,}630.9\times$ ($Q=61.0$); $6.30\times$ & Ground $1.27\times 10^{-28}$; $O_h$ $1.39\times 10^{27}$ \\
+    \texttt{D2} / \texttt{D3} & $1@\mathrm{C}_{20}$ decoupled ($H_g/G_u$); portal; switch & $8.38\times / 15.26\times$; $850.1\times$; $84.25\times$ & $A_g$ avoided crossing $0.2212$ ($r_g=1.16$) \\
+    \texttt{D4} & Spinless $4$D $G_u$ $N_f=11$ $D_{5d}$ JT cusp & $-0.3256$ ($0$-form); $-0.1046$ (KD) & $\det = 1$ strain ($1.11\times 10^{-16}$) \\
+    \texttt{PD1A} & 6D phason $\sin^2\phi$ switch ($H_g, G_u$, $\lambda=0.30$) & $12.10\times$ ($R^2=0.9932$), $12.01\times$ & Span $7.10\times 10^{-27}$ ($\mathrm{ov}=1.000$) \\
+    \texttt{PD2} / \texttt{PD3} & Live dynamic beat $\Delta|\mathbf{p}|$ (static / trigger) & $9.20\times$ / $5.97\times$ ($E_{\mathrm{rad}}$ $+14\%$ / $0.99\times$) & $A_g$: $|p_0|=0.658$, $E_{\mathrm{rad}}=4.72\times 10^{-28}$ \\
+    \texttt{Ph1A} / \texttt{Ph2B} & Tile flips, Bragg $\Delta x$; 2D Berry $R^2$ & $176$, $-2.7528$ ($3.55\times 10^{-15}$); $0.99971$ & $\Delta Q_0 = 3.68\times 10^{-15}$; $\gamma \le 4.79\times 10^{-16}$ \\
+    \texttt{Ph3B} / \texttt{Ph4A} & Zero-$E$ fission; phason$\to$photon eff. & $7.71$ vs.\ $2.78$ ($10.94\times$); $18.62\%$ & $P_{1s^*}=1.43\times 10^{-32}$; $E_{\EM}=1.79\times 10^{-26}$ \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+% ==============================================================================
+\section{Master Verification Summary and Scope}
+\label{sec:scope}
+% ==============================================================================
+
+Table~\ref{tab:master} compiles the primary audited metrics spanning all four pillars alongside their matched-cubic controls.
+
+Four scope boundaries warrant explicit emphasis. First, icosahedral multiplet protection (\texttt{I1}--\texttt{I2}, \texttt{PD4}) is a \emph{finite-lattice crystallographic} effect relative to periodic $O_h$ lattices, not a superiority over continuum $\mathrm{SO}(3)$ symmetry; indeed, single-core Full-KD shells (\texttt{I1C}) favor the more uniform cubic mesh. Second, nuclear/core trajectories in \texttt{Ph3}--\texttt{Ph4} evolve semiclassically under exact Hellmann--Feynman forces without quantized nuclear zero-point motion or tunneling, and \texttt{Ph3B} disables Coulomb repulsion ($\alpha_C = 0$) to isolate electronic phason fission cleanly. Third, the \texttt{PD1}--\texttt{PD3} parity dial and \texttt{Ph3}--\texttt{Ph4} oscillatory drives act smoothly on cell masses $m_c$ on a static mesh (contrasting with both discrete tile flips in \texttt{Ph1} and overdamped diffusive phasons in real metallic quasicrystals~\cite{francoual_2003}), while open-ball electrodynamics (\texttt{D1B}, \texttt{PD2}--\texttt{PD3}) resides in the quasistatic near zone ($k r_{\mathrm{sp}} < 1$) rather than asymptotic far-field radiation. Finally, the periodic $\AKN$~$3/2$ approximant breaks infinite-quasicrystal self-similarity at the torus scale $L_{\mathrm{box}}$; extending these protocols to $\AKN$~$5/3$ ($4.24\times$ volume), far-field sponge radii ($k r_{\mathrm{sp}} \gg 1$), and fully quantized multi-core nuclei remain natural future directions.
+
+\section*{AI Collaboration and Transparency Statement}
+
+This study was developed through human-directed AI collaboration. The author conceived the conceptual questions, physical framing, experimental directions, negative-control criteria, and critical review, while formal derivations, numerical implementation, plotting pipelines, and LaTeX manuscript drafting were produced and iterated with AI assistance (large language models paired with an AI-assisted coding environment). The author assumes sole responsibility for releasing the work. Every equation, discrete operator invariant ($d^2 = 0$, Hermiticity, Peierls gauge covariance, Noether continuity, Gauss law, $\nabla\cdot B = 0$, and loop closures), zero-FFT AST check, and quoted numerical value is independently verifiable via \texttt{tests/\allowbreak audit\_repo.py} and \texttt{papers/\allowbreak icosahedral\_\allowbreak phason\_\allowbreak paper/\allowbreak verify\_\allowbreak manuscript\_\allowbreak numbers.py} in the public archive~\cite{lindenbeck_2026_software}.
+
+\FloatBarrier
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

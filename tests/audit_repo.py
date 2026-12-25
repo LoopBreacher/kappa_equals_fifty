@@ -48,6 +48,14 @@ _WHITNEY_ENGINES: tuple[str, ...] = (
     "engines.elastic_metric_strain_akn",
     "engines.regular_bh_laser_akn",
 )
+_PAPER2_ENGINES: tuple[str, ...] = (
+    "engines.akn_peierls_ehrenfest_core",
+    "engines.icosahedral_shells_engine",
+    "engines.dodecahedral_optics_endohedral_engine",
+    "engines.phason_c20_bridge_engine",
+    "engines.phason_reactions_engine",
+)
+_ALL_LIVE_ENGINES: tuple[str, ...] = _WHITNEY_ENGINES + _PAPER2_ENGINES
 
 
 def _collect_py_files() -> list[Path]:
@@ -97,7 +105,12 @@ def _check_zero_fft(py_files: list[Path]) -> tuple[bool, str]:
 
 
 def _check_no_stale_sandbox_refs(py_files: list[Path]) -> tuple[bool, str]:
-    needle = "v2" + "_lab"
+    needles = (
+        "v2" + "_lab",
+        "lab" + ".",
+        "lab" + "_frustrated_mortar",
+        "lab" + "/",
+    )
     targets = list(py_files)
     for extra in ("README.md", "CITATION.cff", ".gitignore"):
         p = REPO_ROOT / extra
@@ -106,8 +119,9 @@ def _check_no_stale_sandbox_refs(py_files: list[Path]) -> tuple[bool, str]:
     hits: list[str] = []
     for path in targets:
         txt = path.read_text(encoding="utf-8")
-        if needle in txt:
-            hits.append(str(path.relative_to(REPO_ROOT)))
+        matched = [n for n in needles if n in txt]
+        if matched:
+            hits.append(f"{path.relative_to(REPO_ROOT)}({','.join(matched)})")
     ok = len(hits) == 0
     detail = f"0 stale refs across {len(targets)} files" if ok else f"Found in: {hits}"
     return ok, detail
@@ -115,18 +129,24 @@ def _check_no_stale_sandbox_refs(py_files: list[Path]) -> tuple[bool, str]:
 
 def _check_engine_imports() -> tuple[bool, str]:
     failed: list[str] = []
-    for mod in _WHITNEY_ENGINES:
+    for mod in _ALL_LIVE_ENGINES:
         try:
             importlib.import_module(mod)
         except Exception as exc:  # pragma: no cover - diagnostic reporting
             failed.append(f"{mod} ({exc})")
     ok = len(failed) == 0
-    detail = f"{len(_WHITNEY_ENGINES)}/{len(_WHITNEY_ENGINES)} Hybrid-Whitney engines imported" if ok else f"Failed: {failed}"
+    detail = (
+        f"{len(_ALL_LIVE_ENGINES)}/{len(_ALL_LIVE_ENGINES)} live engines imported "
+        f"({len(_WHITNEY_ENGINES)} flagship + {len(_PAPER2_ENGINES)} Paper 2)"
+        if ok
+        else f"Failed: {failed}"
+    )
     return ok, detail
 
 
-def _check_whitney_outputs() -> tuple[bool, str]:
-    out_dir = REPO_ROOT / "outputs" / "whitney"
+def _audit_output_dir(out_dir: Path, expected_csvs: int | None = None, expected_pngs: int | None = None) -> tuple[bool, str]:
+    if not out_dir.is_dir():
+        return False, f"Missing directory: {out_dir}"
     csvs = sorted(out_dir.glob("*.csv"))
     pngs = sorted(out_dir.glob("*.png"))
     total_rows = 0
@@ -145,12 +165,32 @@ def _check_whitney_outputs() -> tuple[bool, str]:
         if na_cnt > 0 or inf_cnt > 0:
             issues.append(f"{cp.name}(na={na_cnt},inf={inf_cnt})")
 
-    ok = len(csvs) > 0 and bad_nan == 0 and bad_inf == 0
+    empty_pngs = [p.name for p in pngs if p.stat().st_size == 0]
+    if empty_pngs:
+        issues.append(f"empty_pngs={empty_pngs}")
+    if expected_csvs is not None and len(csvs) != expected_csvs:
+        issues.append(f"csv_count={len(csvs)}!={expected_csvs}")
+    if expected_pngs is not None and len(pngs) != expected_pngs:
+        issues.append(f"png_count={len(pngs)}!={expected_pngs}")
+
+    ok = len(csvs) > 0 and bad_nan == 0 and bad_inf == 0 and not issues
     if ok:
         detail = f"{len(csvs)} CSVs ({total_rows} rows, 0 NaN, 0 Inf), {len(pngs)} PNG figures"
     else:
         detail = f"Issues: {issues}"
     return ok, detail
+
+
+def _check_whitney_outputs() -> tuple[bool, str]:
+    return _audit_output_dir(REPO_ROOT / "outputs" / "whitney")
+
+
+def _check_icosahedral_phason_outputs() -> tuple[bool, str]:
+    return _audit_output_dir(
+        REPO_ROOT / "outputs" / "icosahedral_phason",
+        expected_csvs=16,
+        expected_pngs=7,
+    )
 
 
 def main() -> None:
@@ -160,8 +200,9 @@ def main() -> None:
         ("Syntax & Warnings (py_compile)", _check_py_compile(py_files)),
         ("Zero-FFT AST Audit", _check_zero_fft(py_files)),
         ("Zero Stale Sandbox Refs", _check_no_stale_sandbox_refs(py_files)),
-        ("Hybrid-Whitney Engine Imports", _check_engine_imports()),
+        ("Live Engine Imports", _check_engine_imports()),
         ("Whitney CSV & Figure Integrity", _check_whitney_outputs()),
+        ("Icosahedral-Phason CSV & Figs", _check_icosahedral_phason_outputs()),
     ]
 
     print("=" * 78)
