@@ -1,0 +1,63 @@
+experiment,metric,value,units,status,notes
+calib,L_box,7.206829298588774,len,PASS,Periodic AKN 3/2
+calib,sym_d_eq,2.194608532820549,len,PASS,BFGS relaxed symmetric dimer
+calib,sym_grad_norm,3.227891107075167e-16,force,PASS,BFGS residual
+calib,sym_w_vib,0.3918370030985946,rad/t,PASS,Live free-breathing M=6
+calib,sym_dip_e1,-0.027463231834529006,dipole,PASS,Residual mesh asymmetry
+calib,polar_d_eq,2.334357896087616,len,PASS,BFGS relaxed polar dimer
+calib,polar_grad_norm,7.093815423736823e-16,force,PASS,BFGS residual
+calib,polar_w_vib,0.21691681401747265,rad/t,PASS,Live free-breathing M=6
+calib,polar_dip_e1,-0.8007971795647884,dipole,PASS,Heteronuclear permanent dipole
+startup,pole_rel_err,1.5076058718992572e-15,rel_err,PASS,18-pole strained Zolotarev
+startup,patch_err,4.440892098500626e-16,max_abs,PASS,"Riemannian patch test (0.15,-0.08)"
+startup,det_err,1.1102230246251565e-16,abs,PASS,|det(g)-1|
+startup,gauge_cov_err,5.135315235993416e-16,rel_err,PASS,Curved Peierls gauge covariance
+startup,continuity_err,3.5561831257524545e-17,max_abs,PASS,Curved Noether continuity
+startup,hf_curved_fd_err,7.351913473121786e-10,rel_err,PASS,Curved HF force vs FD
+startup,steric_curved_fd_err,7.002496458056124e-11,rel_err,PASS,Curved steric force vs FD
+startup,chk20_dE_ledger,9.339420283804856e-07,energy,PASS,20-step strong h0=0.25 QED
+startup,chk20_norm_drift,2.4424906541753444e-15,max_abs,PASS,20-step strong h0=0.25 QED
+startup,chk20_gauss_err,1.3893508739315497e-15,max_abs,PASS,20-step strong h0=0.25 QED
+startup,chk20_div_B,4.336808689942018e-19,max_abs,PASS,20-step strong h0=0.25 QED
+startup,lap_phi_tidal,0.0,abs,PASS,Ricci-flat Weyl Laplacian
+startup,Q_zz_0,4.440892098500626e-16,len^2,PASS,Regular tetrahedron quadrupole
+startup,dip_ratio_polar_sym,29.158883571669126,ratio,PASS,|dip_polar / dip_sym|
+GW1,Tp_gw1,96.21120911235535,time,PASS,6 breathing cycles
+GW1A,peak_w_ratio,1.0,ratio,PASS,Weber-bar resonance peak
+GW1A,peak_W_gw,0.03329969465935201,energy,PASS,Peak absorbed GW work
+GW1A,peak_T_kin_post,0.027530296022970042,energy,PASS,Peak post-pulse recoil
+GW1A,tkin_pk_over_045,5602.562381576264,ratio,PASS,Resonance vs red wing
+GW1A,tkin_pk_over_200,4518.067255517439,ratio,PASS,Resonance vs blue wing
+GW1A,W_pk_over_045,7974.733278304873,ratio,PASS,Work vs red wing
+GW1A,W_pk_over_200,2.9231000272843377,ratio,PASS,Work vs blue wing (e- ionization)
+GW1B,cos2_2theta_R2_W,0.9974018363573208,R2,PASS,W_gw vs cos^2(2 theta)
+GW1B,cos2_2theta_R2_Tkin,0.9964969270559453,R2,PASS,T_kin_post vs cos^2(2 theta)
+GW1B,extinction_0_over_45,1315.7488168059747,ratio,PASS,h+ (0 deg) / hx (45 deg)
+GW2A,h_crit,0.1360947648753571,strain,PASS,Interp threshold at d_phys=3.6
+GW2A,h030_dephase_d_max,3.5931787113990707,len,PASS,Over-driven Morse anharmonic dephasing at 0.90 w_vib
+GW2B,res_d_phys_max,12.721628857908785,len,PASS,Resonant h+ FISSION
+GW2B,blue_d_phys_max,2.828644099033744,len,PASS,High-flux blue BOUND
+GW2B,hx_d_phys_max,2.2411628670340877,len,PASS,Cross-polarized h_x BOUND
+GW2B,flux_ratio_blue_over_res,16.0,ratio,PASS,(w_b h_b / w_r h_r)^2
+GW2B,tkin_res_over_blue,243.87816834692595,ratio,PASS,Recoil res / blue
+GW2B,tkin_res_over_hx,339.2293908554031,ratio,PASS,Recoil res / h_x
+GW3,Tp_gw3,57.93174987968868,time,PASS,2 polar breathing cycles
+GW3A,larmor_q2_R2,0.9992073545870599,R2,PASS,E_em_max vs q^2
+GW3A,q0_E_em_max,0.0,energy,PASS,Zero charge null
+GW3A,q15_E_em_max,0.0007977977640127203,energy,PASS,Polar h+ transduction
+GW3A,q15_max_dE_ledger,7.997695394279525e-06,energy,PASS,GW work = matter + EM
+GW3A,q15_max_gauss_err,1.9328288969333585e-14,max_abs,PASS,Curved Gauss law
+GW3A,q15_max_div_B,5.299038118022903e-18,max_abs,PASS,Exact d2 B = 0
+GW3B,polar_over_sym,6.711146762060236,ratio,PASS,E_em(polar)/E_em(sym)
+GW3C,hplus_over_hcross,30.512061799163437,ratio,PASS,E_em(h+)/E_em(h_x)
+GW3C,zero_gw_E_em_max,4.981974456418241e-27,energy,PASS,h0=0 noise floor
+GW4A,tet_gap,0.3977233358380715,energy,PASS,Closed-shell magic gap
+GW4A,M_kappa_Roche,0.14200000000000002,M*kappa,PASS,Static Roche threshold
+GW4B,sub_dp_end,2.1722480205080377,len,PASS,0.55 Roche BOUND
+GW4B,near_dp_end,3.04275079375037,len,PASS,0.95 Roche saddle dwell
+GW4B,super_dp_end,4.988285396838345,len,PASS,1.40 Roche 4->2+2 FISSION
+GW4B,super_d01_end,2.0489627568483115,len,PASS,Upper daughter intact
+GW4B,super_d23_end,2.167959782408864,len,PASS,Lower daughter intact
+GW4B,super_max_orth_err,3.432216862768053e-13,max_abs,PASS,4-fermion Pauli orth
+GW4B,super_max_dE_ledger,0.0003575890331517506,energy,PASS,Closed tidal ledger
+GW4B,super_fid_min,0.7848548524384482,ratio,PASS,4-fermion BO fidelity

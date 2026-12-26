@@ -1,0 +1,97 @@
+experiment,metric,value,target_or_ref,status,notes
+GC1A_R6p5_weak,theta_ratio,1.899698960242003,2.00,PASS,"x_det=1.5, M=1.0"
+GC1A_R6p5_weak,dy_screen_ratio,1.6816945916135335,2.00,INFO,Matched screen x=1.5
+GC1A_R6p5_weak,dy_fixed_t_ratio,1.913555427575544,diag,INFO,Legacy fixed-t Shapiro lag
+GC1A_R6p5_weak,r2_theta,0.9948308194534627,>0.999,INFO,Linearity vs 1+gamma
+GC1A_R6p5_weak,r2_dy_screen,0.9467220594178384,>0.999,INFO,Linearity vs 1+gamma
+GC1A_R6p5_weak,max_gauss_rel,1.0006785942037297e-15,<1e-13,PASS,Discrete Gauss law
+GC1A_R6p5_weak,max_divb_rel,5.10045595561802e-16,<1e-15,PASS,Exact |d2 B|/||B0||
+GC1A_R6p5_weak,max_divb_abs,1.6930901125533637e-15,info,INFO,Raw max |d2 B|
+GC1A_R6p5_weak,rev_err,4.2699282879497374e-16,<1e-12,PASS,20+20 leapfrog rev
+GC1A_R8p0_weak,theta_ratio,2.006911391769508,2.00,PASS,"x_det=2.6, M=1.0"
+GC1A_R8p0_weak,dy_screen_ratio,1.9896845721900065,2.00,PASS,Matched screen x=2.6
+GC1A_R8p0_weak,dy_fixed_t_ratio,1.8762145314250576,diag,INFO,Legacy fixed-t Shapiro lag
+GC1A_R8p0_weak,r2_theta,0.9999387253294076,>0.999,PASS,Linearity vs 1+gamma
+GC1A_R8p0_weak,r2_dy_screen,0.9999895901919588,>0.999,PASS,Linearity vs 1+gamma
+GC1A_R8p0_weak,max_gauss_rel,6.35506691343849e-16,<1e-13,PASS,Discrete Gauss law
+GC1A_R8p0_weak,max_divb_rel,4.168516864818272e-16,<1e-15,PASS,Exact |d2 B|/||B0||
+GC1A_R8p0_weak,max_divb_abs,1.3877787807814457e-15,info,INFO,Raw max |d2 B|
+GC1A_R8p0_weak,rev_err,4.50450601071899e-16,<1e-12,PASS,20+20 leapfrog rev
+GC1A_R9p5_weak,theta_ratio,1.997401156317384,2.00,PASS,"x_det=3.6, M=1.0"
+GC1A_R9p5_weak,dy_screen_ratio,1.9639704196921663,2.00,PASS,Matched screen x=3.6
+GC1A_R9p5_weak,dy_fixed_t_ratio,1.8826466954846104,diag,INFO,Legacy fixed-t Shapiro lag
+GC1A_R9p5_weak,r2_theta,0.9999959846964478,>0.999,PASS,Linearity vs 1+gamma
+GC1A_R9p5_weak,r2_dy_screen,0.9999643496072372,>0.999,PASS,Linearity vs 1+gamma
+GC1A_R9p5_weak,max_gauss_rel,8.992944393231227e-16,<1e-13,PASS,Discrete Gauss law
+GC1A_R9p5_weak,max_divb_rel,4.460219663818167e-16,<1e-15,PASS,Exact |d2 B|/||B0||
+GC1A_R9p5_weak,max_divb_abs,1.4849232954361469e-15,info,INFO,Raw max |d2 B|
+GC1A_R9p5_weak,rev_err,4.3140132755015965e-16,<1e-12,PASS,20+20 leapfrog rev
+GC1A_R8p0_strong_diag,theta_ratio,1.7734802354595074,2.00,INFO,"x_det=2.6, M=4.0"
+GC1A_R8p0_strong_diag,dy_screen_ratio,1.104175967085907,2.00,INFO,Matched screen x=2.6
+GC1A_R8p0_strong_diag,dy_fixed_t_ratio,1.4312316787977533,diag,INFO,Legacy fixed-t Shapiro lag
+GC1A_R8p0_strong_diag,r2_theta,0.9997463939999424,>0.999,PASS,Linearity vs 1+gamma
+GC1A_R8p0_strong_diag,r2_dy_screen,0.5337695546350576,>0.999,INFO,Linearity vs 1+gamma
+GC1A_R8p0_strong_diag,max_gauss_rel,7.800103528215645e-16,<1e-13,PASS,Discrete Gauss law
+GC1A_R8p0_strong_diag,max_divb_rel,5.2106460810228395e-16,<1e-15,PASS,Exact |d2 B|/||B0||
+GC1A_R8p0_strong_diag,max_divb_abs,1.7347234759768069e-15,info,INFO,Raw max |d2 B|
+GC1A_R8p0_strong_diag,rev_err,3.908342713700084e-16,<1e-12,PASS,20+20 leapfrog rev
+GC1B1_AKN,m0_cons_patch_err,0.0,<1e-14,PASS,2x2x2 GL linear patch
+GC1B1_AKN,lin_lump_std,0.4143328203341823,interior,INFO,r < 0.45 R
+GC1B1_AKN,lin_cons_std,2.397659261073318,interior,INFO,r < 0.45 R
+GC1B1_AKN,lin_checkerboard_ratio,5.7867954055376885,>5x AKN,PASS,cons/lump std ratio
+GC1B1_AKN,gauss_Ediv_lump_pct,12.283395906553784,0%,INFO,sig=1.6
+GC1B1_AKN,gauss_Ediv_cons_pct,101.06385252459016,<3% CUB,INFO,sig=1.6
+GC1B1_AKN,gauss_checkerboard_ratio,6.174272284560761,>5x AKN,PASS,Pointwise err std ratio
+GC1B1_CUB,m0_cons_patch_err,2.2767214138692763e-16,<1e-14,PASS,2x2x2 GL linear patch
+GC1B1_CUB,lin_lump_std,2.4516816581946825e-16,interior,INFO,r < 0.45 R
+GC1B1_CUB,lin_cons_std,0.0147734365743946,interior,INFO,r < 0.45 R
+GC1B1_CUB,lin_checkerboard_ratio,68083687157590.62,>5x AKN,INFO,cons/lump std ratio
+GC1B1_CUB,gauss_Ediv_lump_pct,-10.002823270693083,0%,INFO,sig=1.6
+GC1B1_CUB,gauss_Ediv_cons_pct,1.1612377910464655,<3% CUB,PASS,sig=1.6
+GC1B1_CUB,gauss_checkerboard_ratio,0.4959348185336436,>5x AKN,INFO,Pointwise err std ratio
+GC1B2_AKN_R5p0,slope_lump,1.963318893549041,2.00,INFO,sig=1.50
+GC1B2_AKN_R5p0,slope_cons,2.8298009689486023,2.00,INFO,sig=1.50
+GC1B2_CUB_R5p0,slope_lump,1.8394628129113104,2.00,INFO,sig=1.50
+GC1B2_CUB_R5p0,slope_cons,1.978590293153182,2.00,INFO,sig=1.50
+GC1B2_AKN_R6p2,slope_lump,2.004363229107504,2.00,INFO,sig=1.86
+GC1B2_AKN_R6p2,slope_cons,2.725860899448354,2.00,INFO,sig=1.86
+GC1B2_CUB_R6p2,slope_lump,1.890043043770119,2.00,INFO,sig=1.86
+GC1B2_CUB_R6p2,slope_cons,1.9856403386560415,2.00,INFO,sig=1.86
+GC1B2_AKN_R7p4,slope_lump,2.038023562287224,2.00,INFO,sig=2.22
+GC1B2_AKN_R7p4,slope_cons,2.670723986479035,2.00,INFO,sig=2.22
+GC1B2_CUB_R7p4,slope_lump,1.9212399569797185,2.00,INFO,sig=2.22
+GC1B2_CUB_R7p4,slope_cons,1.987880225814216,2.00,INFO,sig=2.22
+GC1B2_AKN_R8p6,slope_lump,2.059847523542149,2.00,INFO,sig=2.58
+GC1B2_AKN_R8p6,slope_cons,2.6533344420466296,2.00,INFO,sig=2.58
+GC1B2_CUB_R8p6,slope_lump,1.938539559372668,2.00,INFO,sig=2.58
+GC1B2_CUB_R8p6,slope_cons,1.988763964308475,2.00,INFO,sig=2.58
+GC1B3_hodge_AKN,coexact_m0_diff_max,1.1102230246251563e-15,<1e-13,PASS,Lowest 3 transverse modes
+GC1B3_hodge_AKN,long_iso_err_lump,1.054711873393899e-15,<1e-13,PASS,Lowest 5 longitudinal modes
+GC1B3_hodge_AKN,long_iso_err_cons,9.992007221626409e-16,<1e-13,PASS,Lowest 5 longitudinal modes
+GC1B3_hodge_CUB,coexact_m0_diff_max,2.7755575615628914e-16,<1e-13,PASS,Lowest 3 transverse modes
+GC1B3_hodge_CUB,long_iso_err_lump,4.440892098500626e-16,<1e-13,PASS,Lowest 5 longitudinal modes
+GC1B3_hodge_CUB,long_iso_err_cons,7.771561172376097e-16,<1e-13,PASS,Lowest 5 longitudinal modes
+GC1B3_trap_AKN_w50,slope_lump,2.2428618212078013,2.00,INFO,w_trap=0.5
+GC1B3_trap_AKN_w50,slope_cons,2.4298478256600142,2.00,INFO,w_trap=0.5
+GC1B3_trap_AKN_w50,cons_vs_lump_pct,8.336938222592744,<3.5% @0.25,INFO,w_trap=0.5
+GC1B3_trap_CUB_w50,slope_lump,2.090077284965349,2.00,INFO,w_trap=0.5
+GC1B3_trap_CUB_w50,slope_cons,2.160114309373473,2.00,INFO,w_trap=0.5
+GC1B3_trap_CUB_w50,cons_vs_lump_pct,3.350929887230712,<3.5% @0.25,INFO,w_trap=0.5
+GC1B3_trap_AKN_w35,slope_lump,2.556013865385779,2.00,INFO,w_trap=0.35
+GC1B3_trap_AKN_w35,slope_cons,2.657704695385728,2.00,INFO,w_trap=0.35
+GC1B3_trap_AKN_w35,cons_vs_lump_pct,3.9784928938404103,<3.5% @0.25,PASS,w_trap=0.35
+GC1B3_trap_CUB_w35,slope_lump,2.2094494583751385,2.00,INFO,w_trap=0.35
+GC1B3_trap_CUB_w35,slope_cons,2.2582859659816066,2.00,INFO,w_trap=0.35
+GC1B3_trap_CUB_w35,cons_vs_lump_pct,2.2103473524297383,<3.5% @0.25,PASS,w_trap=0.35
+GC1B3_trap_AKN_w25,slope_lump,2.382738652569398,2.00,INFO,w_trap=0.25
+GC1B3_trap_AKN_w25,slope_cons,2.4466484237371087,2.00,INFO,w_trap=0.25
+GC1B3_trap_AKN_w25,cons_vs_lump_pct,2.682198112612747,<3.5% @0.25,PASS,w_trap=0.25
+GC1B3_trap_CUB_w25,slope_lump,2.5329267762148646,2.00,INFO,w_trap=0.25
+GC1B3_trap_CUB_w25,slope_cons,2.5942953520183853,2.00,INFO,w_trap=0.25
+GC1B3_trap_CUB_w25,cons_vs_lump_pct,2.4228326053399862,<3.5% @0.25,PASS,w_trap=0.25
+GC1B3_trap_AKN_R8_w25,slope_lump,2.2090043028351065,2.00,INFO,"R=8.0, w_trap=0.25"
+GC1B3_trap_AKN_R8_w25,slope_cons,2.252078938073778,2.00,INFO,"R=8.0, w_trap=0.25"
+GC1B3_trap_AKN_R8_w25,cons_vs_lump_pct,1.9499570545601888,<3.5% @0.25,PASS,"R=8.0, w_trap=0.25"
+GC1B3_trap_CUB_R8_w25,slope_lump,2.083668463656565,2.00,INFO,"R=8.0, w_trap=0.25"
+GC1B3_trap_CUB_R8_w25,slope_cons,2.1065996567408765,2.00,INFO,"R=8.0, w_trap=0.25"
+GC1B3_trap_CUB_R8_w25,cons_vs_lump_pct,1.100520235549864,<3.5% @0.25,PASS,"R=8.0, w_trap=0.25"

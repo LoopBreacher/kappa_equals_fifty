@@ -1,0 +1,17 @@
+experiment,metric,value,target_or_ref,status
+W1_constitutive_speed,max_rel_err_gamma_0_05_1,6.645891410094252e-16,<1e-13,PASS
+W1A_shapiro_doubling,ratio_gamma1_over_gamma0,2.007505478319747,2.0000,PASS
+W1A_shapiro_linearity,R2_vs_1_plus_gamma,0.999705440792854,>0.998,PASS
+W1B_lensing_doubling,theta_ratio_gamma1_over_gamma0,1.9094435042790592,2.0000,PASS
+W1B_lensing_doubling,dy_ratio_gamma1_over_gamma0,1.2718474495230556,2.0000,PASS
+W1C_tt_strain,max_det_g_err,2.664535259100376e-15,<1e-13,PASS
+W1_invariants,max_gauss_divb_rev_err,1.1047325021879052e-15,"gauss/divB<1e-13, rev<1e-12",PASS
+W2_s3_h3_weitzenbock,central_slope_lumped_M0,1.988336014419956,+2.0000,PASS
+W2_s3_h3_weitzenbock,central_slope_consistent_M0,2.908527972597552,+2.0000,INFO
+W2_dirichlet_slope,lam1T_minus_lam0_slope,0.2663229516702114,+2.0000_ref,INFO
+W3_schw_tidal_M08,dE_tidal_M08,0.03241431750445667,0.02847,PASS
+W3_live_kd_midpoint,max_norm_drift,3.4861002973229915e-14,<1e-12,PASS
+W4_shell_beta2_zero_mode,max_lam0_across_5_metrics,4.378181631606549e-17,<1e-11,PASS
+W4_shell_beta2_gap,min_lam1_across_5_metrics,0.09980387602665014,>0.05,PASS
+W4_shell_flux_s2,min_abs_flux_s2,7.366269040127506,>0.1,PASS
+W4_ball_beta2_trivial,min_lam0_across_5_metrics,0.12519165770386337,>0.1,PASS
