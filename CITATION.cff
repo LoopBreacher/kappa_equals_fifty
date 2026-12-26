@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or benchmark datasets, please cite them using the metadata below."
 type: software
 title: "kappa_equals_fifty: Hybrid-Whitney Discrete Exterior Calculus on the 3D Ammann-Kramer-Neri Quasicrystal"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-25"
 doi: "10.5281/zenodo.25449300"
 repository-code: "https://github.com/LoopBreacher/kappa_equals_fifty"
@@ -18,6 +18,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25631272"
     description: "Concept DOI for all versions of Paper 2 (Icosahedral defect shells, C20 electrodynamics, and 6D phason dynamics)"
+  - type: doi
+    value: "10.5281/zenodo.25661247"
+    description: "Concept DOI for all versions of Paper 3 (Full-GR optics, Weitzenböck spectral topology, and semiclassical GW/tidal matter coupling)"
 authors:
   - family-names: "Lindenbeck"
     given-names: "Marco"
@@ -38,6 +41,10 @@ keywords:
   - "phason pumping"
   - "Jahn-Teller effect"
   - "Berry holonomy"
+  - "parametrized post-Newtonian optics"
+  - "Bochner-Weitzenböck Laplacian"
+  - "gravitational-wave cavity transduction"
+  - "vacuum Weyl tidal disruption"
 abstract: >-
   A modular, zero-FFT, structure-preserving Hybrid-Whitney Discrete Exterior Calculus
   (DEC) computational physics suite on the 6D-to-3D Ammann-Kramer-Neri (AKN) golden
@@ -53,4 +60,10 @@ abstract: >-
   symmetry/centrifugal decoupling, spinless 4D Gu Jahn-Teller splitting, a 6D phason
   parity dial, and boundary-free AKN 3/2 discrete re-tiling pumping and synthetic
   phason-modulated Berry holonomy, zero-electric-field fission, and phason-to-photon
-  transduction.
+  transduction. Release v1.2.0 adds full 3+1D parametrized post-Newtonian optics and
+  wide-aperture lensing, constitutive versus Fresnel optics and L2 kinematic clocks,
+  S3/H3 Bochner-Weitzenböck FEEC mass-matrix resolution, regularized isotropic
+  Schwarzschild psi^4 tidal splitting and beta_2=1 zero-mode protection, spin-2
+  gravitational-wave Weber-bar resonance, dissociation, and dimer-seeded cavity
+  transduction, and zero-Coulomb vacuum Weyl 4->2+2 tidal disruption with live
+  Peierls U(1) near-field electromagnetic transients.

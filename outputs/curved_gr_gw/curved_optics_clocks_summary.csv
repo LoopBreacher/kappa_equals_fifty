@@ -1,0 +1,13 @@
+experiment,metric,value,target_or_ref,status
+B1_time_dilation_L2,rmse_clk_vs_L2,0.02645228640964803,<0.05,PASS
+B1_time_dilation_L2,r2_clk_vs_L2,0.963400590698767,>0.94,PASS
+B1_time_dilation_L1,rmse_clk_vs_L1,0.31408334713171726,>0.20_falsified,PASS
+B1_zb_dilation_L2,rmse_wZ_vs_L2,0.014067876355845946,info,INFO
+B2_uniform_constit,max_c_Z_rel_err,1.868783819980842e-16,<1e-13,PASS
+B2A_shapiro_doubling,ratio_gr_over_g0,2.1173803827270343,2.00,PASS
+B2B_fresnel_mirror,R_scat_asym_over_gr_t4,4.271349370880388,>3.0,PASS
+B2B_fresnel_mirror,R_scat_asym_over_gr_t5,2.2057760492285334,info,INFO
+B3_reversibility,strang_40p40_rev_err_eta1,1.247854289146811e-14,<1e-12,PASS
+B3A_kugelblitz,wZ_eta1_over_eta0,0.8935989790559627,<0.94,PASS
+B3B_birkhoff,dPhi_ext_eta1_over_eta0_t35,0.11542290206789356,<0.35,PASS
+B3B_birkhoff,max_energy_transfer_err,1.7763568394002505e-15,<1e-10,PASS

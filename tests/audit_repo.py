@@ -55,7 +55,14 @@ _PAPER2_ENGINES: tuple[str, ...] = (
     "engines.phason_c20_bridge_engine",
     "engines.phason_reactions_engine",
 )
-_ALL_LIVE_ENGINES: tuple[str, ...] = _WHITNEY_ENGINES + _PAPER2_ENGINES
+_PAPER3_ENGINES: tuple[str, ...] = (
+    "engines.full_gr_weitzenbock_engine",
+    "engines.weitzenbock_lensing_closure_engine",
+    "engines.curved_optics_clocks_engine",
+    "engines.gw_tidal_fission_engine",
+    "engines.tidal_qed_bridge_engine",
+)
+_ALL_LIVE_ENGINES: tuple[str, ...] = _WHITNEY_ENGINES + _PAPER2_ENGINES + _PAPER3_ENGINES
 
 
 def _collect_py_files() -> list[Path]:
@@ -137,7 +144,7 @@ def _check_engine_imports() -> tuple[bool, str]:
     ok = len(failed) == 0
     detail = (
         f"{len(_ALL_LIVE_ENGINES)}/{len(_ALL_LIVE_ENGINES)} live engines imported "
-        f"({len(_WHITNEY_ENGINES)} flagship + {len(_PAPER2_ENGINES)} Paper 2)"
+        f"({len(_WHITNEY_ENGINES)} flagship + {len(_PAPER2_ENGINES)} Paper 2 + {len(_PAPER3_ENGINES)} Paper 3)"
         if ok
         else f"Failed: {failed}"
     )
@@ -193,6 +200,14 @@ def _check_icosahedral_phason_outputs() -> tuple[bool, str]:
     )
 
 
+def _check_curved_gr_gw_outputs() -> tuple[bool, str]:
+    return _audit_output_dir(
+        REPO_ROOT / "outputs" / "curved_gr_gw",
+        expected_csvs=17,
+        expected_pngs=5,
+    )
+
+
 def main() -> None:
     t0 = time.perf_counter()
     py_files = _collect_py_files()
@@ -203,6 +218,7 @@ def main() -> None:
         ("Live Engine Imports", _check_engine_imports()),
         ("Whitney CSV & Figure Integrity", _check_whitney_outputs()),
         ("Icosahedral-Phason CSV & Figs", _check_icosahedral_phason_outputs()),
+        ("Curved-GR / GW / Tidal Outputs", _check_curved_gr_gw_outputs()),
     ]
 
     print("=" * 78)

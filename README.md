@@ -3,6 +3,7 @@
 
 [![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449387.svg)](https://doi.org/10.5281/zenodo.25449387)
 [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25631272.svg)](https://doi.org/10.5281/zenodo.25631272)
+[![Paper 3 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661247.svg)](https://doi.org/10.5281/zenodo.25661247)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449300.svg)](https://doi.org/10.5281/zenodo.25449300)
 
 
@@ -12,7 +13,7 @@ This repository provides a self-contained, bare-metal Python suite for studying 
 
 - **Exact discrete topology:** Nilpotent coboundaries ($d_1 d_0 = 0$, $d_2 d_1 = 0$), orphan-free pruned golden rhombohedra, and exact rational Fibonacci $F_{n+1}/F_n$ periodic 3-tori (`0%` boundary faces, $\chi = 0$).
 - **Zero-FFT compliance:** Verified by AST scan across every `.py` module in `core/`, `engines/`, `benchmarks/`, and `tests/`.
-- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Paper 2 icosahedral/phason diagnostics (`16` CSVs, `7` white-background figures) live in `outputs/icosahedral_phason/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
+- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Paper 2 icosahedral/phason diagnostics (`16` CSVs, `7` white-background figures) live in `outputs/icosahedral_phason/`. Paper 3 curved-GR, Weitzenböck, and GW/tidal diagnostics (`17` CSVs, `5,101` rows, `5` diagnostic figures) live in `outputs/curved_gr_gw/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
 
 ---
 
@@ -22,6 +23,7 @@ This repository provides a self-contained, bare-metal Python suite for studying 
 | :--- | :--- | :--- | :--- |
 | **Paper 1 (Flagship, `v1.0.1`)** — Hybrid-Whitney DEC on the 3D AKN Quasicrystal (Pillars 1–7) | **Published** (Paper DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387)) | [`benchmarks/whitney/`](benchmarks/whitney/) & [`outputs/whitney/`](outputs/whitney/) (`30` CSVs, `9` PNGs) — all `v1.0.1` code, CSVs, and `verify_manuscript_numbers.py` (`36/36`) remain completely unmodified | [`papers/flagship_paper/`](papers/flagship_paper/) |
 | **Paper 2 (Companion, `v1.1.0`)** — *Symmetry-Protected Icosahedral Defect Shells, Semiclassical Electrodynamics of Dodecahedral $C_{20}$ Cages, and Synthetic Six-Dimensional Phason-Modulated Dynamics on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 2 DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272)) | [`benchmarks/icosahedral_phason/`](benchmarks/icosahedral_phason/) (Suites `I`, `D`, `PD`, `Ph`) & [`outputs/icosahedral_phason/`](outputs/icosahedral_phason/) (`16` CSVs, `7` PNGs) | [`papers/icosahedral_phason_paper/`](papers/icosahedral_phason_paper/) |
+| **Paper 3 (Companion, `v1.2.0`)** — *Full General-Relativistic Optics, Curved-Space Weitzenböck Spectral Topology, and Semiclassical Gravitational-Wave and Tidal Matter Coupling on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 3 DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247)) | [`benchmarks/curved_gr_gw/`](benchmarks/curved_gr_gw/) (Suites `W1–W4`, `GC1`, `B1–B3`, `GW1–GW4`, `GC2`) & [`outputs/curved_gr_gw/`](outputs/curved_gr_gw/) (`17` CSVs, `5,101` rows, `5` PNGs) | [`papers/curved_gr_gw_paper/`](papers/curved_gr_gw_paper/) (`50/50` verifier checks, `58` verified references, `5` figures) |
 
 ---
 
@@ -63,6 +65,20 @@ All numbers below are bound verbatim to the audited CSV datasets in [`outputs/ic
 
 ---
 
+## Verified Results — Paper 3: Full-GR Optics, Weitzenböck Topology & Semiclassical GW/Tidal Coupling (`outputs/curved_gr_gw/`)
+
+All numbers below are bound verbatim to the audited CSV datasets in [`outputs/curved_gr_gw/`](outputs/curved_gr_gw/) (`17` CSVs, `5,101` rows, `0` `NaN`, `0` `Inf`).
+
+| Suite | Engine (`engines/`) | Headline Verified Results | Key Audited CSV |
+| :--- | :--- | :--- | :--- |
+| **Suites `W1–W4`** — PPN Optics, $S^3/H^3$ Weitzenböck, Schwarzschild $\psi^4$ & $\beta_2=1$ Topology | [`full_gr_weitzenbock_engine.py`](engines/full_gr_weitzenbock_engine.py) | `W1` constitutive speed/impedance err `6.65e-16`, Shapiro doubling **`2.0075×`** ($R^2 = 0.999705$), `W1C` TT $\|\det g - 1\| \le 2.66\times 10^{-15}$, `W2` $S^3/H^3$ slope **`1.9883`** lumped vs. `2.9085` consistent, `W3` true isotropic Schwarzschild ($\psi^4 I_3$, $M_{\mathrm{src}}=0.8$, $\epsilon^2=0.25$) tidal split **`0.03241`** vs. $\langle\mathrm{Ric}^{(3)}\rangle = 0.03165$ (`2.4%`, drift `3.49e-14`), `W4` $S^2\times I$ $\beta_2=1$ zero mode $\max\|\lambda_0\| = \mathbf{4.38\times 10^{-17}}$ across 5 metrics (`15`-decade gap $\min\lambda_1 = 0.0998$, ball $\min\lambda_0 = 0.1252$, $\|\Phi_{S^2}\| \ge 7.366$) | [`full_gr_summary.csv`](outputs/curved_gr_gw/full_gr_summary.csv) |
+| **Suite `GC1`** — Wide-Aperture Lensing & FEEC $M_0$ Resolution | [`weitzenbock_lensing_closure_engine.py`](engines/weitzenbock_lensing_closure_engine.py) | `GC1A` wide-aperture matched-screen PPN lensing ($R_{\mathrm{phys}} = 8.0$: $\theta = \mathbf{2.0069\times}$, $\Delta y_{\mathrm{scr}} = \mathbf{1.9897\times}$, $R^2 = 0.99994 / 0.99999$; $R_{\mathrm{phys}} = 9.5$: `1.9974× / 1.9640×`), `GC1B` FEEC mass-matrix resolution: consistent-$M_0$ linear patch `0.00` AKN / `2.28e-16` Cubic, checkerboard amplification `5.787×`, exact $S^3$ Hodge split ($\Delta\lambda_T = 1.11\times 10^{-15}$, $\Delta\lambda_L = 1.05\times 10^{-15}$), soft-trap ($w_{\mathrm{trap}} = 0.25$) gap relaxes from $R_{\mathrm{phys}} = 6.0$ (`+2.68%` AKN / `+2.42%` Cubic) to $R_{\mathrm{phys}} = 8.0$ (**`2.2090 / 2.2521`**, **`+1.95%`** AKN; `2.0837 / 2.1066`, **`+1.10%`** Cubic) | [`gc1_weitzenbock_lensing_summary.csv`](outputs/curved_gr_gw/gc1_weitzenbock_lensing_summary.csv) |
+| **Suites `B1–B3`** — Kinematic Clocks, Fresnel Mirrors & Geon/Birkhoff Analogs | [`curved_optics_clocks_engine.py`](engines/curved_optics_clocks_engine.py) | `B1` 3D waveguide $L_2$ kinematic time dilation (**`RMSE = 0.0265`**, **$R^2 = 0.9634$**; Zitterbewegung `RMSE = 0.0141`; linear $L_1$ falsified `RMSE = 0.3141`), `B2` uniform constitutive err `1.87e-16`, Shapiro **`2.117×`** ($Z_c = 1$) vs. asymmetric Fresnel mirror **`4.271×`** backscatter ($t=4$; `2.206×` at $t=5$), `B3A` scalar-gravity geon-well redshift **`0.8936×`**, `B3B` shell-theorem Birkhoff analog **`0.1154`** at $t=3.5$ (`40+40` Strang rev `1.25e-14`, energy transfer err `1.78e-15`) | [`curved_optics_clocks_summary.csv`](outputs/curved_gr_gw/curved_optics_clocks_summary.csv) |
+| **Suites `GW1–GW4`** — Spin-2 Weber Bar, Bond Dissociation & Vacuum Weyl Fission | [`gw_tidal_fission_engine.py`](engines/gw_tidal_fission_engine.py) | Periodic `AKN 3/2` spin-2 TT Weber-bar resonance at $1.00\,\omega_{\mathrm{vib}}$ (**`5,603×`** red / **`4,518×`** blue recoil), exact $\cos^2(2\theta)$ antenna ($R^2 = 0.9974 / 0.9965$, **`1,316×`** $0^\circ/45^\circ$ extinction), bond dissociation threshold $h_{\mathrm{crit}} = 0.1361$ ($d_{\mathrm{phys,max}} = 12.722$, $t_{\mathrm{half}} = 52.43$; Morse dephasing `3.593`; **`243.9× / 339.2×`** spin-2 lockout), `GW3` dimer-seeded transduction ($q^2$ $R^2 = 0.99921$, `6.711×` polar/sym, `30.51×` $h_+/h_\times$, null `4.98e-27`), `GW4` zero-Coulomb vacuum Weyl $4\to 2+2$ spaghettification ($M_{\mathrm{core}}\kappa_{\mathrm{Roche}} = 0.142$, $d_{\mathrm{pair,end}} = 4.988$, intact daughters `2.049 / 2.168`, Pauli orth `3.43e-13`, ledger `3.58e-04`) | [`gw_tidal_fission_summary.csv`](outputs/curved_gr_gw/gw_tidal_fission_summary.csv) |
+| **Suite `GC2`** — Cavity-Band Transduction & Live Weyl Tidal Near-Field EM | [`tidal_qed_bridge_engine.py`](engines/tidal_qed_bridge_engine.py) | `GC2B` direct sweep from vibrational induction ($kL = 1.563$, $f_{\mathrm{mag}} = 8.80\%$) into propagating transverse cavity band ($kL = 6.412$, $f_{\mathrm{mag}}$ jumps **`4.880×`** to **`42.92%`** $h_+$ and **`5.447×`** to **`47.91%`** $h_\times$; empty-torus null **`0.0`** identically), `GC2A` live 4-fermion Peierls $U(1)$ near-field EM transient ($q=0$ recovery `5.15e-14`, Larmor $q^2$ $R^2 = 0.99090$, Super/Sub **`27.53×`** full / **`18.76×`** pre-wrap, Super/Zero `48.48×`, `~96%` static-$\rho_0$ Coulomb quadrupole; polar $2A+2B$ vs. sym. $4A$: $E_{\mathrm{mag}}$ `1.168×` full / `1.120×` pre-wrap, $\Delta p_z$ `2.407×`, net $\|\Delta p_z\|$ `5.857×`, Pauli orth `3.71e-13`, Gauss `6.03e-14`, $\|d_2 B\| = 2.08\times 10^{-17}$, ledger `3.94e-04`) | [`tidal_qed_bridge_summary.csv`](outputs/curved_gr_gw/tidal_qed_bridge_summary.csv) |
+
+---
+
 ## Visual Highlights
 
 ### Pillar 7 — 3D Regular BH Lasing vs. Pauli Quenching & Local 3+1D `PG + λφ⁴` Back-Reaction
@@ -87,6 +103,7 @@ This repository reports bare-metal numerical experiments and deliberately surfac
 - **Isostatic Maxwell threshold on unbraced AKN (Pillar 6):** Because the pure 3D AKN graph has exact mean coordination $z = 6.0000$, unbraced central-force elasticity carries floppy modes under non-affine relaxation (`12` on `AKN 2/1`) and requires local face-diagonal bracing ($k_b > 0$) to recover finite non-affine shear rigidity ($A_{\mathrm{rel}} = 0.9175 \to 0.9815$).
 - **Semiclassical & finite-volume scope (Pillars 4 & 7):** Pillar 4 uses an Ehrenfest coupling between a classical Hybrid-Whitney 3D bulk shell and a 12-qubit quantum horizon scrambler rather than full quantized bulk gravity. Pillar 7 evaluates free-fermion unitary Dirac-sea occupations and a classical local `PG + λφ⁴` PDE on finite waveguides with absorbing outer sponges.
 - **Finite-torus & phason-strain effects (Pillars 3 & 5):** Periodic rational Fibonacci approximants eliminate open-ball boundary wetting (`19.98% -> 0%`), while preserving small rational-approximant rank-2 phason-strain offsets relative to the infinite quasicrystal.
+- **Prescribed metrics, strong-strain acceleration & periodic near-field scope (Paper 3):** Suites `W1–W4`, `GC1`, `GW1–GW4`, and `GC2` evolve semiclassical Ehrenfest trajectories on prescribed background metrics (isotropic PPN, $S^3/H^3$, regularized isotropic Schwarzschild $\psi^4 I_3$ with $\epsilon^2 = 0.25$ yielding residual $\langle R_g^{(3)}\rangle = 9.429\times 10^{-3}$, homogeneous $k_{\mathrm{GW}} = 0$ TT bursts, or Ricci-flat Weyl tidal potentials) without dynamical metric back-reaction on $g_{ij}$; `GW1–GW3` use accelerated strains ($h_0 \in [0.04, 0.30]$), and periodic `AKN 3/2` ($L_{\mathrm{box}} = 7.206829$, half-box $3.603$ crossed at $t_{\mathrm{half}} = 52.43 / 16.32 / 15.86\text{–}16.12$) retains a fixed $t=0$ neutralizing charge background $\rho_0$ responsible for the `~96%` longitudinal Coulomb quadrupole in `GC2A`.
 
 ---
 
@@ -95,18 +112,21 @@ This repository reports bare-metal numerical experiments and deliberately surfac
 ```text
 kappa_equals_fifty/
 ├── core/                        # 120-cell topology, 6D->3D AKN cut-and-project & cochain builders
-├── engines/                     # 8 flagship Hybrid-Whitney + 5 Paper 2 engines + baseline engines
+├── engines/                     # 8 flagship + 5 Paper 2 + 5 Paper 3 engines + baseline engines
 ├── benchmarks/
 │   ├── whitney/                 # Paper 1 (flagship): 9 Hybrid-Whitney pillar benchmarks (test_pillar*.py)
 │   ├── icosahedral_phason/      # Paper 2 (v1.1.0): 4 Suites I, D, PD, Ph runners
+│   ├── curved_gr_gw/            # Paper 3 (v1.2.0): 5 Suites W, GC1, B, GW, GC2 runners
 │   └── baseline_dec/            # 18 archived diagonal-DEC & automaton verification scripts
 ├── outputs/
 │   ├── whitney/                 # Paper 1: 30 strictly rectangular zero-NaN CSVs & 9 PNG figures
 │   ├── icosahedral_phason/      # Paper 2: 16 strictly rectangular zero-NaN CSVs & 7 PNG figures
+│   ├── curved_gr_gw/            # Paper 3: 17 strictly rectangular zero-NaN CSVs (5,101 rows) & 5 PNG figures
 │   └── baseline_dec/            # 114 archived baseline CSVs & diagnostic PNG figures
 ├── papers/
 │   ├── flagship_paper/          # Paper 1 PRD manuscript source, figures, bib & number verifier
-│   └── icosahedral_phason_paper/# Paper 2 PRB manuscript source, figures, bib & number verifier
+│   ├── icosahedral_phason_paper/# Paper 2 PRB manuscript source, figures, bib & number verifier
+│   └── curved_gr_gw_paper/      # Paper 3 PRD manuscript source, figures, bib & number verifier
 ├── tests/
 │   └── audit_repo.py            # One-command syntax, zero-FFT AST, import & CSV/PNG audit
 ├── CITATION.cff
@@ -122,6 +142,7 @@ kappa_equals_fifty/
 - **Paper 1 publication figures & verifier:** [`papers/flagship_paper/build_paper_figures.py`](papers/flagship_paper/build_paper_figures.py) generates five 300-DPI white-background figures in `papers/flagship_paper/figures/` strictly from `outputs/whitney/*.csv` (zero re-simulation, zero FFTs); `python papers/flagship_paper/verify_manuscript_numbers.py` (`36/36` numerical checks, figure-path existence, and bibliography cross-check).
 - **Paper 1 compiled preprint PDF:** Hosted on Zenodo under Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
 - **Paper 2 (Companion, `v1.1.0`) manuscript source & verifier:** [`papers/icosahedral_phason_paper/main.tex`](papers/icosahedral_phason_paper/main.tex) (`revtex4-2`, two-column Physical Review B layout), [`papers/icosahedral_phason_paper/references.bib`](papers/icosahedral_phason_paper/references.bib) (`49` cited entries), [`papers/icosahedral_phason_paper/build_paper_figures.py`](papers/icosahedral_phason_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/icosahedral_phason/*.csv`), and `python papers/icosahedral_phason_paper/verify_manuscript_numbers.py` (`42/42` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
+- **Paper 3 (Companion, `v1.2.0`) manuscript source & verifier:** [`papers/curved_gr_gw_paper/main.tex`](papers/curved_gr_gw_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout), [`papers/curved_gr_gw_paper/references.bib`](papers/curved_gr_gw_paper/references.bib) (`58` cited entries), [`papers/curved_gr_gw_paper/build_paper_figures.py`](papers/curved_gr_gw_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/curved_gr_gw/*.csv`), and `python papers/curved_gr_gw_paper/verify_manuscript_numbers.py` (`50/50` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247) (excluded from Git via `.gitignore`; rebuilds cleanly in `13` pages with `pdflatex` + `bibtex`).
 
 ---
 
@@ -143,6 +164,13 @@ python benchmarks/icosahedral_phason/test_dodecahedral_optics_endohedral.py
 python benchmarks/icosahedral_phason/test_phason_c20_bridge.py
 python benchmarks/icosahedral_phason/test_phason_reactions.py
 
+# Paper 3 (v1.2.0): reproduce full-GR optics, Weitzenböck topology & GW/tidal suites
+python benchmarks/curved_gr_gw/test_full_gr_weitzenbock.py
+python benchmarks/curved_gr_gw/test_weitzenbock_lensing_closure.py
+python benchmarks/curved_gr_gw/test_curved_optics_clocks.py
+python benchmarks/curved_gr_gw/test_gw_tidal_fission.py
+python benchmarks/curved_gr_gw/test_tidal_qed_bridge.py
+
 # Earlier diagonal-DEC / automaton baseline benchmarks remain runnable
 python benchmarks/baseline_dec/verify_phase1_120cell.py
 ```
@@ -151,4 +179,4 @@ python benchmarks/baseline_dec/verify_phase1_120cell.py
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.1.0`, released `2026-12-25`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), Paper 1 Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387), Paper 2 Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272)). Release `v1.0.1` remains archived under the same Concept DOI for the flagship paper.
+See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.2.0`, released `2026-12-25`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), Paper 1 Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387), Paper 2 Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272), Paper 3 Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247)). Releases `v1.0.1` and `v1.1.0` remain archived under the same software Concept DOI.

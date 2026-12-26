@@ -1,0 +1,356 @@
+\documentclass[10pt,aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\topfraction}{0.85}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\AKN}{\mathrm{AKN}}
+\newcommand{\CUB}{\mathrm{CUB}}
+\newcommand{\KD}{\mathrm{KD}}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\PPN}{\mathrm{PPN}}
+\newcommand{\PW}{\mathrm{PW}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\trap}{\mathrm{trap}}
+\newcommand{\tid}{\mathrm{tidal}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\scr}{\mathrm{scr}}
+\newcommand{\magsub}{\mathrm{mag}}
+\newcommand{\conv}{\mathrm{conv}}
+
+\begin{document}
+
+\title{Full General-Relativistic Optics, Curved-Space Weitzenb\"ock Spectral Topology, and Semiclassical Gravitational-Wave and Tidal Matter Coupling on a 3D Hybrid-Whitney Quasicrystal}
+
+\author{Marco Lindenbeck}
+\email{marcolindenbeck@arrowoftime.de}
+\affiliation{Independent Researcher (ORCID: 0009-0003-8413-6027)}
+
+\date{December 25, 2026}
+
+\begin{abstract}
+We promote a zero-FFT, structure-preserving three-dimensional (3D) Hybrid-Whitney discrete exterior calculus (DEC) platform on the Ammann--Kramer--Neri (AKN) icosahedral quasicrystal from scalar-lapse gravity into curved spatial geometry, electromagnetic self-gravitation, accelerated strong-strain gravitational-wave (GW) driving, and vacuum Weyl tidal disruption. Four coupled benchmarks are audited strictly against $17$ zero-\texttt{NaN} CSV tables ($5{,}101$ rows, $0$ FFT imports across all $85$ repository Python modules). First, full $3{+}1$D parametrized post-Newtonian (PPN) constitutive Maxwell evolution recovers exact $\gamma_{\PPN}=1$ Shapiro delay doubling ($2.0075\times$, $R^2=0.999705$) and wide-aperture matched-screen light bending ($R_{\mathrm{phys}}=8.0$: $\theta=2.0069\times$, $\Delta y_{\scr}=1.9897\times$, $R^2=0.99994/0.99999$; $R_{\mathrm{phys}}=9.5$: $1.9974\times/1.9640\times$), isolates impedance-matched curved optics ($\varepsilon_c=\mu_c=n_c$, $Z_c=1$, Shapiro $2.117\times$) from asymmetric refractive Fresnel mirrors ($\varepsilon_c=n_c^2,\mu_c=1$: $4.271\times$ backscatter at $t=4$), demonstrates electromagnetic self-gravitation via a scalar-gravity geon analog (redshift $0.8936\times$) and active mass-energy shell-theorem exterior invariance ($0.1154$ at $t=3.5$, Strang reversibility $1.25\times 10^{-14}$), and verifies Pythagorean $L_2$ kinematic time dilation on a live 3D consistent-$M_0$ waveguide ($\mathrm{RMSE}=0.0265$, $R^2=0.9634$; Zitterbewegung $0.0141$) while decisively falsifying linear $L_1$ dilation ($\mathrm{RMSE}=0.3141$). Second, finite-element exterior calculus (FEEC) patch and convergence tests resolve the $S^3/H^3$ Bochner--Weitzenb\"ock lumped ($1.9883$) versus consistent-$M_0$ ($2.9085$) slope split: consistent $M_0$ passes the linear patch test to $0.00$ (AKN) and $2.28\times 10^{-16}$ (cubic), but valence irregularity amplifies interior checkerboard modes by $5.787\times$ ($+101.06\%$ Gaussian $E_{\mathrm{div}}$ error on AKN vs.\ $+1.16\%$ on cubic); exact curved-$S^3$ Hodge-split invariance ($\Delta\lambda_T=1.11\times 10^{-15}$, $\Delta\lambda_L=1.05\times 10^{-15}$) holds across $M_0$ choices, trapped eigenmodes at $\omega_{\trap}=0.25$ close the gap to $+2.68\%$ (AKN) / $+2.42\%$ (cubic) at $R_{\mathrm{phys}}=6.0$ and relax monotonically toward $+2.00$ at $R_{\mathrm{phys}}=8.0$ (AKN $2.2090/2.2521$, $+1.95\%$; cubic $2.0837/2.1066$, $+1.10\%$), true isotropic Schwarzschild ($\psi^4 I_3$, $\epsilon^2=0.25$, $\langle R_g^{(3)}\rangle=9.429\times 10^{-3}$) tidal splitting gives $0.03241$ (continuum $\langle\mathrm{Ric}^{(3)}\rangle=0.03165$, live norm drift $3.49\times 10^{-14}$), and a carved $S^2\times I$ shell ($\chi=2$) protects its $\beta_2=1$ harmonic zero mode to $\max|\lambda_0|=4.38\times 10^{-17}$ across five metrics (15-decade gap $\min\lambda_1=0.0998$, trivial ball $\min\lambda_0=0.1252$). Third, on boundary-free periodic $\AKN$~$3/2$, homogeneous transverse-traceless (TT) GW driving excites a microscopic Weber-bar resonance at $1.00\,\omega_{\mathrm{vib}}$ ($5{,}603\times$ red / $4{,}518\times$ blue recoil contrast), follows the exact spin-2 $\cos^2(2\theta)$ antenna pattern ($R^2=0.9974/0.9965$, $1{,}316\times$ $0^\circ/45^\circ$ extinction), triggers bond dissociation at $h_{\crit}=0.1361$ ($t_{\mathrm{half}}=52.43$, unwrapped $d_{\mathrm{phys,max}}=12.722$ at $h_0=0.22$, Morse dephasing $3.593$ at $h_0=0.30$, and $243.9\times$/$339.2\times$ recoil lockout vs.\ $16\times$-flux blue and $h_\times$), and drives dimer-seeded semiclassical metric-strain-to-electromagnetic cavity transduction ($R^2=0.99921$, $6.711\times$ polar/symmetric, $30.51\times$ $h_+/h_\times$, zero-GW floor $4.98\times 10^{-27}$, empty-torus null $0.0$), exhibiting a $4.880\times$ ($h_+$) to $5.447\times$ ($h_\times$) magnetic-share jump from vibrational induction ($kL_{\mathrm{box}}=1.563$, $f_{\magsub}=8.80\%$) to propagating transverse cavity modes ($kL_{\mathrm{box}}=6.412$, $f_{\magsub}=42.92\%\text{--}47.91\%$). Fourth, a zero-Coulomb vacuum Ricci-flat Weyl tidal field ($\nabla^2\Phi_{\tid}\equiv 0$) drives $4\to 2+2$ spaghettification above $M_{\mathrm{core}}\kappa_{\mathrm{Roche}}=0.142$ ($4A$) and $0.148$ ($2A{+}2B$), crossing $L_{\mathrm{box}}/2=3.603$ at $t_{\mathrm{half}}=16.32$ ($4A$, final $4.988$, intact daughters $2.049/2.168$, Pauli orthogonality $3.43\times 10^{-13}$) and $t_{\mathrm{half}}=15.86\text{--}16.12$ ($2A{+}2B$), generating a live Peierls $U(1)$ near-field electromagnetic transient ($q^2$ $R^2=0.99090$, $\mathrm{Super}/\mathrm{Sub}=27.53\times$ full / $18.76\times$ pre-wrap, $\mathrm{Super}/\mathrm{Zero}=48.48\times$, ledger $3.94\times 10^{-4}$), separating the parity-even static-$\rho_0$ longitudinal Coulomb quadrupole ($\sim 96\%$ of $E_{\EM}$) from $1.168\times$ ($1.120\times$ pre-wrap) higher $E_{\magsub}$, $2.407\times$ wider $\Delta p_z$ swing, and $5.857\times$ larger net axial dipole shift in polar $2A{+}2B$.
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Aperiodic icosahedral metallic phases discovered by Shechtman \textit{et al.}~\cite{shechtman_1984} and formulated mathematically via dual-grid and $6$D cut-and-project geometry~\cite{kramer_neri_1984,levine_steinhardt_1984,duneau_katz_1985,senechal_1995} provide a non-periodic, nearly isotropic spatial scaffold whose vertices and edges never repeat translationally yet preserve exact discrete exterior calculus (DEC) homology~\cite{whitney_1957,bossavit_1988,hirani_2003,desbrun_2005,arnold_falk_winther_2006,arnold_falk_winther_2010,holst_stern_2012,leopardi_stern_2016,schulz_tsogtgerel_2020}, complementing coordinate-free simplicial discretizations of gravity such as Regge calculus~\cite{regge_1961,christiansen_2011}. In our first flagship study~\cite{lindenbeck_2026_flagship,lindenbeck_2026_software}, we coupled Hybrid-Whitney DEC fields to a regularized nonlinear-gradient scalar gravity model motivated by Born--Infeld electrodynamics~\cite{born_infeld_1934} and elastic-metric quadrupole bracing~\cite{born_huang_1954,maxwell_1864} on the 3D Ammann--Kramer--Neri (AKN) golden-rhombohedral quasicrystal, establishing horizon kinematics, Dirac-sea Hawking emission, and preferred-frame loop baselines without fast Fourier transforms (FFTs). A second companion study~\cite{lindenbeck_2026_paper2} expanded the matter sector to symmetry-protected icosahedral defect shells, $\mathrm{C}_{20}$ cage electrodynamics, and synthetic six-dimensional phason-driven dynamics.
+
+Two fundamental curved-spacetime questions remained open after Refs.~\cite{lindenbeck_2026_flagship,lindenbeck_2026_paper2}. First, scalar-lapse gravity alone ($g_{ij}=\delta_{ij}$) yields only half of the general-relativistic light deflection and Shapiro time delay~\cite{shapiro_1964,will_2014}, does not test whether a valence-irregular complex reproduces curved-space Bochner--Weitzenb\"ock curvature shifts~\cite{bochner_1946,lichnerowicz_1963,benn_tucker_1983} or topologically protected harmonic modes across arbitrary Riemannian metrics~\cite{boffi_2010}, and does not distinguish impedance-matched curved-space optics~\cite{plebanski_1960,leonhardt_philbin_2006} from refractive Fresnel mirrors or test self-gravitating electromagnetic fields inspired by Wheeler's geons~\cite{wheeler_1955} and Birkhoff's theorem~\cite{birkhoff_1923}. Second, static-metric tests omit time-dependent transverse-traceless (TT) gravitational waves (GWs)~\cite{weber_1960,maggiore_2007,abbott_2016,speliotopoulos_1995}, curved-spacetime metric-to-electromagnetic (EM) cavity transduction~\cite{gertsenshtein_1962,pegoraro_1978,berlin_2022,berlin_2023,domcke_2022}, and pure vacuum Weyl tidal disruption of multi-fermion bound states~\cite{rees_1988,mashhoon_1977} evolving self-consistently with live Peierls $U(1)$ gauge fields~\cite{peierls_1933}.
+
+Here we close all four gaps within a single zero-FFT Hybrid-Whitney AKN framework spanning Suites \texttt{W1}--\texttt{W4}, \texttt{GC1}, \texttt{B1}--\texttt{B3}, \texttt{GW1}--\texttt{GW4}, and \texttt{GC2} of the open archive~\cite{lindenbeck_2026_software}:
+\begin{enumerate}
+  \item \emph{Full-GR spatial curvature optics, EM self-gravitation, and $L_2$ kinematic clocks (Sec.~\ref{sec:optics_clocks}).} Exact $3{+}1$D PPN Maxwell propagation ($\gamma_{\PPN}\in[0,1]$), wide-aperture lensing convergence, impedance-matched versus Fresnel optics, scalar-gravity geon redshift and shell-theorem exterior invariance, and live 3D waveguide clock dilation comparing Pythagorean $L_2$ against linear $L_1$ invariance.
+  \item \emph{Curved-space Weitzenb\"ock shift, FEEC $M_0$ resolution, and $\beta_2=1$ topology (Sec.~\ref{sec:weitzenbock}).} Constant-curvature $S^3/H^3$ Bochner--Weitzenb\"ock benchmarks resolving the lumped-versus-consistent $M_0$ discrepancy against volume-matched cubic controls, exact curved-$S^3$ Hodge-split invariance, $R_{\mathrm{phys}}=6.0\to 8.0$ trapped-mode relaxation, true isotropic Schwarzschild ($\psi^4 I_3$) tidal splitting~\cite{parker_1980,pinto_1993}, and five-metric topological zero-mode protection on a carved $S^2\times I$ shell.
+  \item \emph{Spin-2 GW resonance, dissociation, and dimer-seeded metric-to-EM cavity transduction (Sec.~\ref{sec:gw_em}).} Microscopic Weber-bar spectra, $\cos^2(2\theta)$ antenna response, Morse dissociation and spin-2 lockout, empty-torus null verification, and a direct frequency-band transition from vibrational induction to propagating transverse cavity modes on periodic $\AKN$~$3/2$.
+  \item \emph{Zero-Coulomb vacuum Weyl tidal fission and live near-field EM transient (Sec.~\ref{sec:weyl_tidal}).} Exact Ricci-flat tidal spaghettification ($4\to 2+2$) of closed-shell magic tetrahedra coupled directly to live four-fermion Peierls $U(1)$ Maxwell fields, transparently auditing half-box torus crossing and the static-$\rho_0$ longitudinal Coulomb quadrupole against magnetic and axial-dipole polarity signatures.
+\end{enumerate}
+
+Throughout this paper we work in dimensionless code units with flat-space light speed $c_0=\hbar=1$ and unit rhombohedral edge length $a_{\mathrm{edge}}=1$. Every quantitative claim is audited directly against the $17$ rectangular, zero-\texttt{NaN}, zero-\texttt{Inf} CSV files in \texttt{outputs/curved\_gr\_gw/} via \texttt{verify\_manuscript\_numbers.py}, and repository integrity ($18/18$ live engines, $0$ FFT hits, $0$ stale sandbox references) is enforced via \texttt{tests/audit\_repo.py}.
+
+% ==============================================================================
+\section{Riemannian Hybrid-Whitney Complexes, Curved-Spacetime Peierls $U(1)$ Coupling, and Vacuum Weyl Potentials}
+\label{sec:methods}
+% ==============================================================================
+
+\subsection{Complexes, Potentials, and Exact 3+1D Riemannian Constitutive Maxwell Matrices}
+
+Open 3D AKN balls are constructed by projecting $\mathbb{Z}^6$ with canonical shift $\boldsymbol{\delta}=(0.013,0.017,0.019)$~\cite{kramer_neri_1984,duneau_katz_1985} and pruning all orphan sub-cells across $R_{\mathrm{phys}}\in[5.0,9.5]$ (Euler characteristic $\chi=1$, single face-connected component, exact nilpotency $d_1 d_0=0$ and $d_2 d_1=0$). Carved spherical shells remove cells with $|\mathbf{x}_c|<r_H$ ($R_{\mathrm{out}}=5.5$, $r_H=1.8$, $\chi=2$, topology $S^2\times I$). Boundary-free dynamical GW and tidal simulations run on the periodic Fibonacci $3/2$ approximant $\AKN$~$3/2$ ($L_{\mathrm{box}}=7.206829$, $N=(576,1728,1728,576)$, $\chi=0$, zero boundary faces)~\cite{lindenbeck_2026_flagship}. FEEC control benchmarks pair each AKN ball with a volume-matched, origin-centered 3D cubic complex (\texttt{MatchedCubicWhitneyBall}, exact $O_h$ symmetry)~\cite{lindenbeck_2026_paper2}.
+
+Following the Plebanski--Leonhardt--Philbin $3{+}1$D medium representation~\cite{adm_1962,plebanski_1960,leonhardt_philbin_2006} of a zero-shift ($\beta^i=0$) ADM metric $\dd s^2=-\alpha^2\dd t^2+g_{ij}\dd x^i\dd x^j$, Maxwell's equations on Whitney cochains $(E_1,B_2)$ take the exact constitutive form
+\begin{equation}
+  D_1 = M_{1,\eff} E_1, \qquad H_2 = M_{2,\eff} B_2,
+  \label{eq:constitutive}
+\end{equation}
+where each cell $c$ with edge-vector Jacobian $E_c\in\mathbb{R}^{3\times 3}$, flat volume $V_{0,c}=|\det E_c|$, metric $g_c$, and lapse $\alpha_c$ contributes exact trilinear Whitney element mass matrices~\cite{whitney_1957,bossavit_1988,arnold_falk_winther_2006,arnold_boffi_bonizzoni_2015}
+\begin{align}
+  M_{1,c}(g,\alpha) &= \frac{V_{0,c}\sqrt{\det g_c}}{\alpha_c}\,\big(G_c^{-1}\big)_{ab}\,T^{(1)}_{ab}, \nonumber\\
+  \big[M_{2,c}(g,\alpha)\big]_{2k:2k+2,\,2l:2l+2} &= \frac{\alpha_c\,(G_c)_{kl}}{V_{0,c}\sqrt{\det g_c}}\,S^{\mathrm{face}}_{kl}\odot B_{kl},
+  \label{eq:whitney_g}
+\end{align}
+with pullback metric $G_c = E_c^T g_c E_c$, reference $1$-form contraction tensor $T^{(1)}_{ab}$, $2\times 2$ face-orientation sign sub-block $S^{\mathrm{face}}_{kl}$ acting elementwise ($\odot$), and 1D mass blocks $B_{kl}=M_{1\mathrm{D}}=\tfrac{1}{6}\!\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ ($k=l$) or $\tfrac{1}{4}\mathbf{1}_{2\times 2}$ ($k\neq l$). Across arbitrary SPD metrics and TT strains, constant-field Riemannian Whitney patch error equals $4.44\times 10^{-16}$ and $|\det g_{\mathrm{TT}}-1|\le 1.11\times 10^{-16}$.
+
+For isotropic PPN optics~\cite{will_2014} with optional TT perturbation $H_c^{\mathrm{TT}}$ ($\Tr H_c^{\mathrm{TT}}=0$), cell lapse and metric are
+\begin{equation}
+  \alpha_c = e^{\Phi_c}, \qquad g_c = e^{-2\gamma_{\PPN}\Phi_c}\exp\!\big(H_c^{\mathrm{TT}}\big),
+  \label{eq:ppn_metric}
+\end{equation}
+giving isotropic impedance-matched effective permittivity and permeability $\varepsilon_c=\mu_c=n_c=e^{-(1+\gamma_{\PPN})\Phi_c}$ ($Z_c=\sqrt{\mu_c/\varepsilon_c}=1$). Static gravitational potentials $\Phi$ in \texttt{W1} and \texttt{GC1A} solve the Born--Infeld scalar-gradient equation ($\kappa_G=1.0, g_{\max}=1.0$) sourced by a dual Gaussian mass density $\rho_v \propto D_{0,vv}\exp(-r_v^2/(2\cdot 0.9^2))$ normalized to total source mass $M_{\mathrm{src}}$ (\texttt{W1A}: $M_{\mathrm{src}}=6.2$, $\min\Phi_v=-0.512$, $\min\Phi_c=-0.275$; \texttt{GC1A} weak: $M_{\mathrm{src}}=1.0$, $\min\Phi_c=-0.042$ to $-0.048$; \texttt{GC1A} strong: $M_{\mathrm{src}}=4.0$, $\min\Phi_c=-0.180$). In \texttt{B2}, an analytical Gaussian well $\Phi_c=-0.40\exp(-r_c^2/(2\cdot 1.35^2))$ defines the cell lapse variable $u_c \equiv \alpha_c = e^{\Phi_c} = n_c^{-1/2}$ (restricted to $\gamma_{\PPN}=1$, so $n_c = u_c^{-2}$), and general per-cell $(\varepsilon_c,\mu_c^{-1})$ weights contrast isotropic $\varepsilon_c=\mu_c=n_c=u_c^{-2}$ ($Z_c=1$) against asymmetric refractive media ($\varepsilon_c=n_c^2=u_c^{-4}$, $\mu_c=1$, giving $Z_c=\sqrt{\mu_c/\varepsilon_c}=1/n_c=u_c^2$). Constant-curvature $S^3/H^3$ benchmarks use conformal factor $\Omega(r)=(1+Kr^2/4)^{-1}$ ($g_c=\Omega^2 I_3$), while regularized true isotropic Schwarzschild curvature in \texttt{W3} and \texttt{W4} sets $\Omega_{\mathrm{conf}}(r)=\psi(r)^2$ with $\psi(r)=1+M_{\mathrm{src}}/(2\sqrt{r^2+\epsilon^2})$ and $\epsilon^2=0.25$, so that $g_c=\psi(r)^4 I_3$ identically.
+
+\subsection{Lumped vs.\ Consistent $M_0(g)$, Boundary Conditions, and Hodge Laplacians}
+
+On $0$-forms, the consistent trilinear Whitney mass matrix $M_0^{\mathrm{cons}}(g)$ integrates $\sqrt{\det g_c}\,M_{0,\mathrm{ref}}$ with $2\times 2\times 2$ (or $3\times 3\times 3$ curved) Gauss--Legendre quadrature, whereas mass lumping sums rows onto a diagonal $D_0(g)$~\cite{cohen_2001}. On open balls and shells we impose \emph{absolute (natural) boundary conditions} throughout~\cite{arnold_falk_winther_2010,boffi_2010} (no essential Dirichlet constraints on the outer boundary, matching the discrete cochain complex directly: $\partial_n\phi=0$ on $0$-forms, $n\cdot A=0$ on $1$-forms, and $n\cdot B=0$ on $2$-forms in the continuum limit). The curved $1$-form Hodge--Laplacian~\cite{bochner_1946,leopardi_stern_2016}
+\begin{equation}
+  \Delta_1(g) = d_1^T M_2(g) d_1 + M_1(g) d_0 M_0(g)^{-1} d_0^T M_1(g)
+  \label{eq:hodge1}
+\end{equation}
+is inverted without dense $M_0^{-1}$ fill-in by solving the exact mixed saddle-point augmented system
+\begin{equation}
+  \begin{pmatrix}
+    d_1^T M_2 d_1 & M_1 d_0 \\
+    d_0^T M_1 & -M_0
+  \end{pmatrix}
+  \begin{pmatrix} u \\ p \end{pmatrix}
+  =
+  \begin{pmatrix} r \\ 0 \end{pmatrix},
+  \label{eq:saddle_point}
+\end{equation}
+whose Schur complement equals $\Delta_1(g)u=r$ identically for both lumped $D_0(g)$ and consistent $M_0^{\mathrm{cons}}(g)$. Analogously, the curved $2$-form Hodge--Laplacian probed in \texttt{W4} is $\Delta_2(g)=d_2^T M_3(g) d_2 + M_2(g) d_1 M_1(g)^{-1} d_1^T M_2(g)$ with diagonal $3$-form mass $M_{3,c}(g)=(V_{0,c}\sqrt{\det g_c})^{-1}$.
+
+\subsection{Curved-Spacetime Peierls $U(1)$ K\"ahler--Dirac Dynamics and Vacuum Weyl Tidal Potential}
+
+Multi-core matter defects use smooth signed-mass domain walls evaluated at the proper geodesic distance $r_g=\sqrt{\Delta\mathbf{r}^T g(t)\Delta\mathbf{r}}$ inside a bulk mortar $M_{\mathrm{bulk}}$~\cite{jackiw_rebbi_1976,lindenbeck_2026_paper2}, coupled to curved spatial metrics $g(t)=\exp(h_+(t)E_++h_\times(t)E_\times)$ ($\det g\equiv 1$) and cell-anchored Peierls $U(1)$ link variables $U_e=e^{-iq A_e}$~\cite{peierls_1933} acting inside both coboundaries and the Whitney mass blocks of $M(g,A)$ on the K\"ahler--Dirac cochain bundle~\cite{kahler_1962,becher_joos_1982,banks_dothan_horn_1982,rabin_1982,benn_tucker_1983,catterall_2018}. Evaluating $M_{\mathrm{mid}}^{\pm 1/2}$ at the frozen midpoint $(g_{\mathrm{mid}},A_{\mathrm{mid}})$ via an $18$-pole Hale--Higham--Trefethen Zolotarev rational expansion~\cite{hale_higham_trefethen_2008} (strained-spectrum relative error $1.51\times 10^{-15}$), midpoint Crank--Nicolson evolution of $\chi^n = M_{\mathrm{mid}}^{1/2}\Psi^n$ updates $\chi^{n+1}=M_{\mathrm{mid}}^{1/2}\tilde{\Psi}^{n+1}$ and preserves $\chi^\dagger\chi=1$ (and $4$-fermion Pauli orthogonality $C^\dagger C=I_4$ for the state matrix $C=[\chi_1,\dots,\chi_4]$ to $\le 3.71\times 10^{-13}$) with zero Zolotarev evaluations inside GMRES.
+
+Canonical Maxwell fluxes $(D_1,B_2)$ evolve via reversible Strang splitting~\cite{strang_1968} driven by the exact adjoint Noether current, preserving curved Gauss's law ($d_0^T D_1 + q(\rho-\rho_0)=0$, matching the $d_0$ coboundary adjoint and $U_e=e^{-iqA_e}$) and $d_2 B_2=0$ to machine precision, while covariant core momenta $p_k=M_{\mathrm{core}}\,g(t)\,\dot{c}_k$ ($M_{\mathrm{core}}=6.0$) evolve under Hellmann--Feynman forces plus geodesic steric exclusion on unwrapped core displacements (while quantum and EM fields reside on the periodic 3-torus of side $L_{\mathrm{box}}=7.206829$). Smooth $\sin^2$-windowed TT bursts $h(t)=h_0\sin^2(\pi t/T_p)\sin(\omega_{\GW}t)$ close the midpoint-telescoping work ledger $E_{\mathrm{tot}}(t)-W_{\GW}(t)=\mathrm{const}$ with $E_{\mathrm{tot}}=T_{\mathrm{kin}}+V_{\mathrm{steric}}+E_{\KD}+E_{\EM}$.
+
+For vacuum tidal disruption of four-core clusters (\texttt{GW4}, \texttt{GC2A}), we apply the exact Ricci-flat axisymmetric Weyl tidal potential
+\begin{align}
+  V_{\tid}(\{\mathbf{r}_k\}) &= -\frac{1}{2}\,M_{\mathrm{core}}\,\kappa\,Q_{zz}, \nonumber\\
+  Q_{zz} &= \sum_{k=1}^{4}\!\left(z_k^2 - \frac{1}{2}x_k^2 - \frac{1}{2}y_k^2\right),
+  \label{eq:weyl_tidal}
+\end{align}
+where $\mathbf{r}_k=\mathbf{c}_k-\bar{\mathbf{c}}$ are unwrapped center-of-mass displacements. Its single-particle potential $\Phi_{\tid}=-\frac{1}{2}\kappa(z^2-\frac{1}{2}x^2-\frac{1}{2}y^2)$ satisfies the vacuum Laplace condition $\nabla^2\Phi_{\tid}=(+\tfrac{1}{2}+\tfrac{1}{2}-1)\kappa\equiv 0$ identically ($0.00$ in startup audits).
+
+% ==============================================================================
+\section{Full-GR Spatial Curvature Optics, Electromagnetic Self-Gravitation, and $L_2$ Kinematic Clocks}
+\label{sec:optics_clocks}
+% ==============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig1_gr_optics_and_clocks.png}
+  \caption{Full-GR spatial curvature optics, constitutive versus Fresnel media, electromagnetic self-gravitation, and live 3D kinematic clocks (Suites \texttt{W1}, \texttt{GC1A}, \texttt{B1}--\texttt{B3}). (a) Weak-field matched-screen deflection-angle ratio $\theta(1)/\theta(0)$ and centroid-shift ratio $\Delta y_{\scr}(1)/\Delta y_{\scr}(0)$ across $R_{\mathrm{phys}}\in\{6.5,8.0,9.5\}$ ($b_{\mathrm{imp}}=2.1, M_{\mathrm{src}}=1.0$) alongside legacy fixed-$t$ lag and the strong-field $M_{\mathrm{src}}=4.0$ diagnostic; inset confirms exact \texttt{W1A} Shapiro linearity in $1+\gamma_{\PPN}$ ($2.008\times$, $R^2=0.9997$). (b) \texttt{B2A} smooth Shapiro delay ($\mathrm{GR}/\gamma{=}0=2.12\times$) and \texttt{B2B} sharp-step scattered reflection ($R_{\mathrm{scat}}(t=4)$: $\mathrm{Asym}/\mathrm{GR}=4.27\times$). (c) \texttt{B3B} Birkhoff-analog exterior potential $\Phi_{\ext}(r=3.2,t)$ for $\eta=0$ vs.\ $\eta=1$ ($|\Delta\Phi_1/\Delta\Phi_0|=0.115$ at $t=3.5$, Strang rev.\ $1.25\times 10^{-14}$), with \texttt{B3A} scalar-gravity geon-well clock inset ($0.894\times$). (d) Live 3D consistent-$M_0$ waveguide time dilation comparing Pythagorean $L_2$ ($\mathrm{RMSE}=0.0265$, $R^2=0.963$; ZB $0.0141$) and lumped-$D_0$ UV rollover against falsified linear $L_1$ ($\mathrm{RMSE}=0.314$).}
+  \label{fig:gr_optics}
+\end{figure*}
+
+\subsection{PPN Shapiro Doubling and Wide-Aperture Lensing (\texttt{W1}, \texttt{GC1A})}
+
+On the $R_{\mathrm{phys}}=7.5$ pruned AKN ball (\texttt{W1}, $M_{\mathrm{src}}=6.2$, $\min\Phi_c=-0.275$), uniform constitutive light speed and impedance hold across $\gamma_{\PPN}\in\{0,0.5,1\}$ to $6.65\times 10^{-16}$, discrete Gauss, $|\nabla\cdot B|$, and leapfrog reversibility hold to $1.10\times 10^{-15}$, and superimposed TT strain preserves $|\det g-1|\le 2.66\times 10^{-15}$. Along a grazing trajectory, increasing spatial curvature from scalar-lapse gravity ($\gamma_{\PPN}=0$) to full GR ($\gamma_{\PPN}=1$) doubles the Shapiro delay~\cite{shapiro_1964} by $2.0075\times$ ($\Delta t=0.7065\to 1.4182$, linearity $R^2=0.999705$ vs.\ $1+\gamma_{\PPN}$; inset of Fig.~\ref{fig:gr_optics}(a)).
+
+The initial fixed-radius lensing test (\texttt{W1B}, $R_{\mathrm{phys}}=7.5$) yielded $\theta(1)/\theta(0)=1.9094\times$ but fixed-time centroid ratio $\Delta y(1)/\Delta y(0)=1.2718\times$, raising the question of whether the discrepancy reflected Shapiro arrival lag or aperture truncation. Closure probe \texttt{GC1A} resolves this decisively using matched physical detector screens ($b_{\mathrm{imp}}=2.1$, $M_{\mathrm{src}}=1.0$; Fig.~\ref{fig:gr_optics}(a)). At $R_{\mathrm{phys}}=6.5$ ($x_{\mathrm{det}}=1.5$), $\theta$ ratio is $1.8997\times$ and $\Delta y_{\scr}$ ratio is $1.6817\times$. Expanding to $R_{\mathrm{phys}}=8.0$ ($x_{\mathrm{det}}=2.6$, $|\Phi_{\min,c}|=0.045$) locks both observables to the exact GR factor of two: $\theta(1)/\theta(0)=2.0069\times$ ($R^2=0.99994$) and $\Delta y_{\scr}(1)/\Delta y_{\scr}(0)=1.9897\times$ ($R^2=0.99999$). At $R_{\mathrm{phys}}=9.5$ ($x_{\mathrm{det}}=3.6$, $|\Phi_{\min,c}|=0.048$), both remain tightly converged at $1.9974\times$ and $1.9640\times$ ($R^2=1.00000/0.99996$, with the minor $1.3\%$ dip in $\Delta y_{\scr}$ reflecting transverse wavepacket diffraction across the longer baseline), while legacy fixed-$t$ evaluation stays depressed at $1.876\text{--}1.914\times$ due to Shapiro transit lag. By contrast, increasing the source mass to the strong-field diagnostic ($R_{\mathrm{phys}}=8.0$, $M_{\mathrm{src}}=4.0$, $|\Phi_{\min,c}|=0.180$) drives $\theta$ ratio to $1.7735\times$ and $\Delta y_{\scr}$ ratio down to $1.1042\times$, isolating nonlinear ray curvature and near-source phase distortion cleanly from weak-field GR doubling.
+
+\subsection{Impedance-Matched Curved Optics vs.\ Fresnel Mirrors (\texttt{B2}) and EM Self-Gravitation (\texttt{B3})}
+
+Suite \texttt{B2} ($R_{\mathrm{phys}}=6.5$, $\Phi_{\min}=-0.40$, Fig.~\ref{fig:gr_optics}(b)) verifies that isotropic constitutive gravity ($\varepsilon_c=\mu_c=n_c$, $Z_c=1$) reproduces exact uniform $(c,Z)$ scaling to $1.87\times 10^{-16}$ and smooth Gaussian Shapiro doubling ($\mathrm{GR}/\gamma{=}0=2.117\times$, $\Delta t=2.1693$ vs.\ $1.0245$; the $+5.9\%$ excess above $2.00$ follows directly from the nonlinear ratio $(e^{-2\Phi}-1)/(e^{-\Phi}-1)=1+e^{-\Phi}>2$ at peak $|\Phi|=0.40$). Against a sharp step discontinuity (\texttt{B2B}), however, an asymmetric refractive medium ($\varepsilon_c=n_c^2=u_c^{-4}$, $\mu_c=1$, $Z_c=1/n_c=u_c^2$ at $\gamma_{\PPN}=1$ with $u_c\equiv\alpha_c=n_c^{-1/2}$) acts as a strong impedance-mismatched Fresnel mirror~\cite{plebanski_1960,leonhardt_philbin_2006}, boosting scattered reflection $R_{\mathrm{scat}}$ by $4.271\times$ at $t=4$ ($1.87\%$ vs.\ $0.44\%$) and $2.206\times$ at $t=5$ relative to impedance-matched GR, confirming that genuine curved-space optics requires equal electric and magnetic constitutive scaling.
+
+Suite \texttt{B3} ($R_{\mathrm{phys}}=5.5$, $\kappa_G=1.2$, $g_{\max}=1.0$, Fig.~\ref{fig:gr_optics}(c)) activates explicit electromagnetic gravitational coupling weight $\eta\in\{0,1\}$ inside reversible Born--Infeld Strang splitting~\cite{strang_1968} ($40{+}40$ step reversibility error $1.25\times 10^{-14}$). In \texttt{B3A}, a horizonless self-gravitating light well—a scalar-gravity geon analog inspired by Wheeler~\cite{wheeler_1955}—redshifts a probe's Zitterbewegung clock~\cite{lock_1979} from $\omega_Z=4.0984$ ($\eta=0$) to $3.6623$ ($\eta=1$), a ratio of $0.8936\times$. In \texttt{B3B}, converting massive energy into a strictly divergence-free magnetic template over $t_{\conv}=2.5$ leaves the exterior potential at $r=3.2$ nearly unchanged when light gravitates ($\eta=1$, $\Phi_{\ext}(3.5)=-0.04860$ vs.\ $\Phi_{\ext}(0)=-0.04533$, a residual $7.2\%$ deepening arising from finite multipole redistribution and scalar-wave transients prior to boundary arrival), whereas decoupling light ($\eta=0$) drops the interior source and shifts $\Phi_{\ext}(3.5)$ sharply to $-0.01697$, yielding $|\Delta\Phi_{\ext}(\eta=1)/\Delta\Phi_{\ext}(\eta=0)|=0.1154$ at coordinate time $t=3.5$ (energy transfer error $1.78\times 10^{-15}$). This demonstrates active gravitational mass-energy equivalence—a scalar-sector shell-theorem analog of Birkhoff exterior invariance~\cite{birkhoff_1923}.
+
+\subsection{Dispersion-Governed $L_2$ Kinematic Proper-Time Invariance (\texttt{B1})}
+
+On a live 3D consistent-$M_0$ AKN waveguide ($x_{\max}=16.0$, $r_\perp=2.40$, empirical light speed $c_{\AKN}=1.0118$, lumped ref.\ $1.0054$, bare masses $m_1=1.6, m_2=2.0$; Fig.~\ref{fig:gr_optics}(d)), propagating localized K\"ahler--Dirac wavepackets across $\beta=v/c_{\AKN}\in[0.001,0.741]$ tests whether discrete graph propagation obeys Pythagorean $L_2$ proper-time dilation ($\sqrt{1-\beta^2}$) or linear $L_1$ slowing ($1-|\beta|$). The measured internal beat clock matches $L_2$ closely ($\mathrm{RMSE}=0.0265$, $R^2=0.9634$), the Zitterbewegung frequency ratio $\omega_Z(0)/\omega_Z(v)=\gamma^{-1}$~\cite{lock_1979} tracks $L_2$ even more tightly ($\mathrm{RMSE}=0.0141$), and linear $L_1$ dilation is decisively falsified ($\mathrm{RMSE}=0.3141$). Comparing against the lumped-$D_0$ reference illustrates how consistent $M_0$ eliminates premature UV group-velocity rollover at high $k_x$, extending the clean $L_2$ dispersion regime to $\beta=0.741$ (Table~\ref{tab:static_curved}).
+
+% ==============================================================================
+\section{Curved-Space Weitzenb\"ock Spectral Shift, FEEC $M_0$ Resolution, and $\beta_2=1$ Topological Zero-Mode Protection}
+\label{sec:weitzenbock}
+% ==============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig2_weitzenbock_and_topology.png}
+  \caption{Curved-space Weitzenb\"ock FEEC resolution and topological zero-mode protection (Suites \texttt{W2}--\texttt{W4}, \texttt{GC1B}). (a) Flat-space Gaussian $E_{\mathrm{div}}$ relative error ($R_{\mathrm{phys}}=7.4$) comparing AKN lumped ($+12.3\%$) and consistent ($+101.1\%$) against cubic lumped ($-10.0\%$) and consistent ($+1.2\%$), with linear $A=x\,\dd x$ checkerboard ratio $5.79\times$. (b) Multi-radius \texttt{W2} wavepacket Rayleigh slopes $d(E_1-E_0)/dK$ vs.\ $1/\sigma^2$ ($R_{\mathrm{phys}}=5.0\to 8.6$) against exact Bochner--Weitzenb\"ock $+2.00$. (c) Harmonic-trapped eigenmodes ($\omega_{\trap}=0.25$) at $R_{\mathrm{phys}}=6.0$ (curves) and wider-radius $R_{\mathrm{phys}}=8.0$ relaxation readouts (AKN $2.21/2.25$, $+1.95\%$; cubic $2.08/2.11$, $+1.10\%$), noting exact curved-$S^3$ Hodge invariance ($\Delta\lambda_T=1.11\times 10^{-15}$, $\Delta\lambda_L=1.05\times 10^{-15}$). (d) Five-metric carved $S^2\times I$ shell $\beta_2=1$ protection ($\max|\lambda_0|=4.38\times 10^{-17}$, 15-decade gap $\min\lambda_1=0.0998$, trivial ball $\min\lambda_0=0.1252$) with \texttt{W3} true isotropic Schwarzschild ($\psi^4 I_3, \epsilon^2=0.25$) tidal-splitting inset ($\Delta E_{0.8}=0.0324$ vs.\ $\langle\mathrm{Ric}^{(3)}\rangle=0.0316$, live drift $3.5\times 10^{-14}$).}
+  \label{fig:weitzenbock}
+\end{figure*}
+
+\subsection{Constant-Curvature $S^3/H^3$ Shift and FEEC $M_0$ Checkerboard Diagnosis (\texttt{W2}, \texttt{GC1B-1}, \texttt{GC1B-2})}
+
+On a constant-curvature 3-manifold of sectional curvature $K$ ($S^3$: $K>0$, $H^3$: $K<0$, Ricci tensor $R_{ij}^{(3)}=2Kg_{ij}$), the $1$-form Bochner--Weitzenb\"ock operator $\Delta_1 = \nabla^*\nabla + \mathrm{Ric}^{(3)}$ shifts transverse $1$-form energy relative to scalar $0$-forms by $+2K$ (distinct from the spinor Lichnerowicz shift $+\frac{1}{4}R^{(3)}=+1.5K$~\cite{bochner_1946,lichnerowicz_1963,benn_tucker_1983}). In the initial $R_{\mathrm{phys}}=5.5$ wavepacket test (\texttt{W2}), lumped $D_0$ yielded central slope $1.9883$—matching $+2.00$ closely—whereas consistent $M_0^{\mathrm{cons}}$ returned $2.9085$ (the untrapped Dirichlet mode-difference slope $0.2663$ reflects mismatched $0$-form Neumann vs.\ $1$-form normal-vanishing profiles across the open boundary rather than curvature).
+
+Closure probe \texttt{GC1B} pinpoints the exact finite-element origin of that discrepancy. On flat space (\texttt{GC1B-1}, $R_{\mathrm{phys}}=7.4$, Fig.~\ref{fig:weitzenbock}(a)), consistent $M_0^{\mathrm{cons}}$ passes the exact linear $2\times 2\times 2$ Gauss--Legendre patch test to $0.00$ (AKN) and $2.28\times 10^{-16}$ (cubic), proving the matrix assembly is bug-free. However, the inverse of a consistent trilinear mass matrix $(M_0^{\mathrm{cons}})^{-1}$ is a dense, sign-alternating deconvolution operator; on valence-irregular rhombohedral/hexahedral complexes, applying $d_0 (M_0^{\mathrm{cons}})^{-1} d_0^T M_1$ to $A_{\mathrm{lin}}=x\,\dd x$ amplifies interior checkerboard oscillations ($r<0.45R_{\mathrm{phys}}$) by $5.787\times$ relative to positive diagonal $D_0^{-1}$ (std $2.398$ vs.\ $0.414$), whereas mass lumping damps high-frequency oscillations directly~\cite{cohen_2001}. On a flat Gaussian packet ($\sigma=1.6$), the same inverse-mass checkerboard drives $+101.06\%$ $E_{\mathrm{div}}$ error with AKN consistent $M_0^{\mathrm{cons}}$ (pointwise std ratio $6.174\times$), versus $+12.28\%$ for AKN lumped, $-10.00\%$ for cubic lumped, and only $+1.16\%$ for regular cubic consistent $M_0^{\mathrm{cons}}$.
+
+Across wider radii (\texttt{GC1B-2}, $R_{\mathrm{phys}}=5.0\to 8.6$, Fig.~\ref{fig:weitzenbock}(b)), AKN consistent $M_0^{\mathrm{cons}}$ relaxes monotonically from $2.830$ toward $2.653$ while AKN lumped tracks $1.963\to 2.060$; volume-matched cubic stays near exact $+2.00$ throughout (lumped $1.839\to 1.939$, consistent $1.979\to 1.989$). Thus the wavepacket overshoot arises from valence-irregular off-diagonal coupling in $(M_0^{\mathrm{cons}})^{-1}$ acting on unrelaxed trial packets, not from a defect in the curved metric operators.
+
+\subsection{Exact Hodge-Split Invariance and Harmonic-Trapped Eigenmodes (\texttt{GC1B-3})}
+
+Confirming that the divergence-free and longitudinal sectors remain algebraically exact under curvature, \texttt{GC1B-3} tests the curved-$S^3$ Hodge decomposition directly on $R_{\mathrm{phys}}=6.0$. Changing $M_0$ between lumped and consistent leaves the lowest three co-exact transverse eigenvalues identical to $1.11\times 10^{-15}$ (AKN) and $2.78\times 10^{-16}$ (cubic), while the lowest five longitudinal eigenvalues match the scalar spectrum to $1.05\times 10^{-15}$/$9.99\times 10^{-16}$ (AKN) and $4.44\times 10^{-16}$/$7.77\times 10^{-16}$ (cubic).
+
+Replacing unrelaxed Gaussian trial packets with true harmonic-trapped eigenmodes solving $(\Delta_k(g)+V_c)u=E_k u$ with $V_c=\tfrac{1}{2}\omega_{\trap}^2 r_g(r_c)^2$ under natural open-complex boundary conditions ($\partial_n\phi=0$ on $0$-forms vs.\ $n\cdot A=0$ on $1$-forms; Fig.~\ref{fig:weitzenbock}(c)) collapses the consistent-versus-lumped discrepancy dramatically. At $R_{\mathrm{phys}}=6.0$: tight confinement ($\omega_{\trap}=0.50$) keeps cubic closest to continuum $+2.00$ ($2.090$ lumped / $2.160$ consistent, $+3.35\%$ gap) with AKN at $2.243/2.430$ ($+8.34\%$); $\omega_{\trap}=0.35$ narrows both to $+3.98\%$ (AKN: $2.556/2.658$) and $+2.21\%$ (cubic: $2.209/2.258$); and $\omega_{\trap}=0.25$ closes the gap to $+2.68\%$ (AKN: $2.383/2.447$) and $+2.42\%$ (cubic: $2.533/2.594$), even as wider mode tails sense the open $R_{\mathrm{phys}}=6.0$ boundary. Expanding the domain to $R_{\mathrm{phys}}=8.0$ at fixed $\omega_{\trap}=0.25$ confirms this boundary diagnosis directly: both lattices relax monotonically back toward $+2.00$ while halving their $M_0$ gaps—AKN drops to $2.2090$ lumped / $2.2521$ consistent ($+1.95\%$, $R^2=0.99980/0.99978$) and cubic drops to $2.0837$ lumped / $2.1066$ consistent ($+1.10\%$, $R^2=0.99984/0.99984$).
+
+\begin{table*}[t]
+  \caption{Summary of static curved-spacetime optics, electromagnetic self-gravitation, live 3D $L_2$ kinematic clocks, Weitzenb\"ock FEEC $M_0$ resolution, isotropic Schwarzschild ($\psi^4 I_3$) tidal splitting, and $\beta_2=1$ topological protection (\texttt{W1}--\texttt{W4}, \texttt{GC1}, \texttt{B1}--\texttt{B3}).}
+  \label{tab:static_curved}
+  \begin{ruledtabular}
+  \footnotesize
+  \setlength{\tabcolsep}{3.0pt}
+  \renewcommand{\arraystretch}{0.95}
+  \begin{tabular}{llrl}
+    Exp & Metric & Value & Ref.\ / Status \\
+    \midrule
+    \multicolumn{4}{l}{\textit{(a) Full-GR PPN optics, constitutive/Fresnel media, EM self-gravitation, and $L_2$ kinematic clocks (\texttt{W1}, \texttt{GC1A}, \texttt{B1}--\texttt{B3})}} \\
+    \midrule
+    \texttt{W1A} & Shapiro $\Delta t(1)/\Delta t(0)$ ($|\Phi_{\min,c}|=0.275$) & $2.0075\times$ & $2.00$ ($R^2=0.999705$) \\
+    \texttt{W1C} & TT $\max|\det g-1|$ & $2.66\times 10^{-15}$ & PASS ($<10^{-13}$) \\
+    \texttt{GC1A} & $R_{\mathrm{phys}}=8.0$ $\theta$ / $\Delta y_{\scr}$ ratio & $2.0069 / 1.9897$ & $R^2=0.99994/0.99999$ \\
+    \texttt{GC1A} & $R_{\mathrm{phys}}=9.5$ $\theta$ / $\Delta y_{\scr}$ ratio & $1.9974 / 1.9640$ & PASS (weak field) \\
+    \texttt{GC1A} & $R_{\mathrm{phys}}=8.0$ ($M_{\mathrm{src}}=4.0$) $\theta / \Delta y_{\scr}$ & $1.7735 / 1.1042$ & Strong-field diag. \\
+    \texttt{B2A} & Shapiro $\mathrm{GR}/\gamma{=}0$ ($|\Phi_{\min}|=0.40$) & $2.117\times$ & $(c,Z)$ err $1.87\times 10^{-16}$ \\
+    \texttt{B2B} & $R_{\mathrm{scat}}$ $\mathrm{Asym}/\mathrm{GR}$ ($t=4$) & $4.271\times$ & $2.206\times$ at $t=5$ \\
+    \texttt{B3A} & Geon-well $\omega_Z(\eta{=}1/\eta{=}0)$ & $0.8936\times$ & $3.6623 / 4.0984$ \\
+    \texttt{B3B} & $|\Delta\Phi_1/\Delta\Phi_0|$ ($t=3.5$) & $0.1154$ & Rev.\ $1.25\times 10^{-14}$ \\
+    \texttt{B1} & Clock vs.\ $L_2$ / $L_1$ RMSE & $0.0265 / 0.3141$ & $R^2_{L_2}=0.9634$ \\
+    \texttt{B1} & ZB $\omega_Z(0)/\omega_Z(v)$ RMSE & $0.0141$ & $c_{\AKN}=1.0118$ \\
+    \midrule
+    \multicolumn{4}{l}{\textit{(b) Curved-space Weitzenb\"ock FEEC $M_0$ resolution, isotropic Schwarzschild ($\psi^4 I_3$) tidal splitting, and $\beta_2=1$ topology (\texttt{W2}--\texttt{W4}, \texttt{GC1B})}} \\
+    \midrule
+    \texttt{W2} & $S^3/H^3$ lump / cons slope & $1.9883 / 2.9085$ & Target $+2.00$ \\
+    \texttt{GC1B-1} & AKN lin.\ $M_0$ patch / chkb. & $0.00 / 5.787\times$ & CUB $2.28\times 10^{-16}$ \\
+    \texttt{GC1B-1} & Gauss $E_{\mathrm{div}}$ AKN (L / C) & $+12.28\% / +101.06\%$ & CUB $-10.00\% / +1.16\%$ \\
+    \texttt{GC1B-2} & AKN $R_{\mathrm{phys}}=8.6$ (L / C) & $2.060 / 2.653$ & CUB $1.939 / 1.989$ \\
+    \texttt{GC1B-3} & $S^3$ Hodge $\Delta\lambda_T / \Delta\lambda_L$ & $1.11\times 10^{-15} / 1.05\times 10^{-15}$ & AKN (CUB $\le 7.8\times 10^{-16}$) \\
+    \texttt{GC1B-3} & Trap $\omega_{\trap}=0.25$ ($R_{\mathrm{phys}}=6.0$) & AKN $+2.68\%$, CUB $+2.42\%$ & $2.383/2.447$; $2.533/2.594$ \\
+    \texttt{GC1B-3} & Trap $\omega_{\trap}=0.25$ ($R_{\mathrm{phys}}=8.0$) & AKN $+1.95\%$, CUB $+1.10\%$ & $2.2090/2.2521$; $2.0837/2.1066$ \\
+    \texttt{W3} & Schw.\ $\psi^4$ ($M_{\mathrm{src}}=0.8$) $\Delta E_{\tid}$ & $0.03241$ & $\langle\mathrm{Ric}^{(3)}\rangle=0.03165$, drift $3.49\times 10^{-14}$ \\
+    \texttt{W4} & Shell $\max|\lambda_0|$ / $\min\lambda_1$ & $4.38\times 10^{-17} / 0.0998$ & 15-decade gap ($\psi^4, M_{\mathrm{src}}=1.2$) \\
+    \texttt{W4} & Shell $|\Phi_{S^2}|$; ball $\min\lambda_0$ & $\ge 7.366$; $0.1252$ & Unit $M_2$-norm, absolute BCs \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+\subsection{Isotropic Schwarzschild Tidal Splitting (\texttt{W3}) and $\beta_2=1$ Topological Protection (\texttt{W4})}
+
+On a time-symmetric spatial slice of vacuum Schwarzschild spacetime, the 4D Ricci tensor vanishes ($R^{(4)}_{\mu\nu}=0$) and the unregularized 3D Ricci scalar vanishes ($R_g^{(3)}=0$), while the traceless 3D spatial Ricci tensor $R_{ij}^{(3)}$ (inherited from 4D Weyl tidal curvature via Gauss--Codazzi, since the 3D Weyl tensor vanishes identically) enters $\Delta_1=\nabla^*\nabla+\mathrm{Ric}^{(3)}$ and splits radial from tangential $1$-form polarizations (complementing curved-space spinor/atomic studies~\cite{parker_1980,pinto_1993}). Using true isotropic Schwarzschild $g_c=\psi(r)^4 I_3$ on $R_{\mathrm{phys}}=6.5$ ($\mathbf{x}_0=(3.0,0,0)$, $\sigma=1.15$, $\epsilon^2=0.25$; \texttt{W3}, inset of Fig.~\ref{fig:weitzenbock}(d)), the regularization introduces a small residual scalar curvature at $M_{\mathrm{src}}=0.8$: pointwise $R_g^{(3)}(\mathbf{x}_0)=4.972\times 10^{-3}$ and packet-averaged $\langle R_g^{(3)}\rangle=9.429\times 10^{-3}$ (strictly zero at $\epsilon^2=0$). Discrete tidal splitting reaches $\Delta E_{\tid}=0.03241$, agreeing closely with the exact packet-averaged continuum $\langle\mathrm{Ric}^{(3)}\rangle=0.03165$ ($2.4\%$ match; $\langle\mathrm{Ric}+\mathrm{conn}\rangle=0.02847$) across $M_{\mathrm{src}}\in[0,1.0]$, while live midpoint curved-space K\"ahler--Dirac evolution preserves norm to $3.49\times 10^{-14}$.
+
+Finally, \texttt{W4} (Fig.~\ref{fig:weitzenbock}(d)) tests cohomological stability of $\Delta_2(g)$ under absolute boundary conditions~\cite{arnold_falk_winther_2010,boffi_2010} by carving an interior cavity ($r_H=1.8$, $R_{\mathrm{out}}=5.5$, topology $S^2\times I$, $\chi=2$, $\beta_2=1$) and comparing its $2$-form Hodge spectrum against a solid ball ($\chi=1$, $\beta_2=0$) across five metrics: flat, $S^3$ ($K=+0.006$), true isotropic Schwarzschild ($\psi^4 I_3, M_{\mathrm{src}}=1.2$), TT strain, and curved+TT. On the carved shell, the single harmonic $2$-form zero mode stays pinned to machine precision ($\max|\lambda_0|=4.38\times 10^{-17}$) with homologically invariant, non-zero $S^2$ flux $|\int_{S^2}\omega_0|\ge 7.366$ (under unit $M_2$-norm normalization) across a 15-decade spectral gap ($\min\lambda_1=0.0998$, attained on Schwarzschild $M_{\mathrm{src}}=1.2$), whereas the solid ball holds no zero mode ($\min\lambda_0=0.1252$). All static curved-spacetime optics, clock, Weitzenb\"ock, Schwarzschild, and topological protection audits are consolidated in Table~\ref{tab:static_curved}.
+
+% ==============================================================================
+\section{Spin-2 Gravitational-Wave Resonance, Bond Dissociation, and Curved-Spacetime Metric-to-EM Transduction}
+\label{sec:gw_em}
+% ==============================================================================
+
+\subsection{Microscopic Weber-Bar Resonance and Spin-2 $\cos^2(2\theta)$ Antenna Pattern (\texttt{GW1})}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig3_gw_weber_and_dissociation.png}
+  \caption{Spin-2 Weber-bar resonance, LIGO antenna pattern, and accelerated strong-strain GW bond dissociation on boundary-free periodic $\AKN$~$3/2$ (Suites \texttt{GW1}--\texttt{GW2}, $\alpha_C=0, E_{\ext}\equiv 0$). (a) Frequency sweep ($h_0=0.04$, $T_p=96.21$) plotting absorbed work $W_{\GW}$ and post-pulse peak recoil $T_{\mathrm{kin,post}}$, peaking sharply at $1.00\,\omega_{\mathrm{vib}}$ ($5{,}603\times$ red / $4{,}518\times$ blue recoil contrast) with direct electronic excitation at $2.00\,\omega_{\mathrm{vib}}$. (b) Exact spin-2 $\cos^2(2\theta)$ antenna response ($R^2=0.9974$ work, $0.9965$ recoil; $1{,}316\times$ extinction at $45^\circ$). (c) Resonant dissociation threshold ($h_{\crit}=0.1361$), full unwrapped fission at $h_0=0.22$ ($d_{\mathrm{phys,max}}=12.722$, $t_{\mathrm{half}}=52.43$), and over-driven Morse anharmonic dephasing at $h_0=0.30$ ($3.593$). (d) Three-way spin-2 lockout trajectories contrasting resonant $h_+$ (fission, $12.72$) against $16\times$-flux blue $h_+$ (bound, $2.81$ strided / $2.83$ full-step, $244\times$ lower recoil) and cross-polarized $h_\times$ (bound, $2.24$, $339\times$ lower recoil).}
+  \label{fig:gw_weber}
+\end{figure*}
+
+On the boundary-free periodic $\AKN$~$3/2$ 3-torus ($L_{\mathrm{box}}=7.206829$, $\alpha_C=0$, $E_{\ext}\equiv 0$, bulk mortar $M_{\mathrm{bulk}}=1.6$, wall width $w=0.40$), BFGS-relaxed homonuclear symmetric ($r_A=r_B=1.08$, $d_{\mathrm{eq}}=2.1946$, $\omega_{\mathrm{vib}}=0.3918$, residual dipole $-0.0275$) and heteronuclear polar ($r_A=1.24, r_B=0.92$, $d_{\mathrm{eq}}=2.3344$, $\omega_{\mathrm{vp}}=0.2169$, permanent dipole $-0.8008$, $29.16\times$ polarity ratio) dimers act as microscopic resonant antennas~\cite{weber_1960,speliotopoulos_1995}. Here $h_0\in[0.04,0.30]$ is explicitly an \emph{accelerated strong-strain numerical benchmark} designed to probe nonlinear dissociation and transduction within finite integration times rather than astrophysical strains ($h\sim 10^{-21}$). Startup invariants hold to $4.44\times 10^{-16}$ (Riemannian patch), $5.14\times 10^{-16}$ (curved Peierls gauge covariance), $3.56\times 10^{-17}$ (Noether continuity), and $9.34\times 10^{-7}$ ($20$-step strong-$h_0{=}0.25$ QED ledger).
+
+Sweeping a six-cycle TT burst ($h_0=0.04$, $T_p=96.21$) across $\omega_{\GW}/\omega_{\mathrm{vib}}\in[0.45,2.00]$ (\texttt{GW1A}, Fig.~\ref{fig:gw_weber}(a)) produces a sharp microscopic Weber-bar peak exactly at $1.00\,\omega_{\mathrm{vib}}$ ($W_{\GW}=0.03330$, post-pulse peak recoil $T_{\mathrm{kin,post}}=0.02753$), delivering $5{,}603\times$ higher recoil than the red wing ($0.45\,\omega_{\mathrm{vib}}$) and $4{,}518\times$ higher than the blue wing ($2.00\,\omega_{\mathrm{vib}}$). Notably, absorbed total work $W_{\GW}$ rises again at $2.00\,\omega_{\mathrm{vib}}$ ($W_{\mathrm{pk}}/W_{2.00}=2.92\times$ vs.\ $7{,}975\times$ on the red wing) due to direct non-dissociative electronic excitation by the high-frequency metric shear. Rotating the TT polarization angle $\theta\in[0^\circ,90^\circ]$ at $1.00\,\omega_{\mathrm{vib}}$ (\texttt{GW1B}, Fig.~\ref{fig:gw_weber}(b)) reproduces the exact spin-2 quadrupole antenna pattern $\cos^2(2\theta)$~\cite{maggiore_2007,abbott_2016} with $R^2=0.9974$ ($W_{\GW}$) and $0.9965$ ($T_{\mathrm{kin,post}}$), reaching $1{,}316\times$ extinction between $h_+$ ($0^\circ$) and $h_\times$ ($45^\circ$).
+
+\subsection{Dissociation Threshold, Morse Dephasing, and Spin-2 Lockout (\texttt{GW2})}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig4_curved_gw_em_transduction.png}
+  \caption{Curved-spacetime dimer-seeded semiclassical metric-strain-to-electromagnetic cavity transduction and near-field-to-cavity transition on periodic $\AKN$~$3/2$ (Suites \texttt{GW3}, \texttt{GC2B}, $q=1.50$, $E_{\ext}\equiv 0$). (a) Two-cycle vibrational-band transduction ($kL_{\mathrm{box}}=1.563$) contrasting polar $h_+$ against parity-suppressed symmetric $h_+$ ($6.71\times$), cross-polarized $h_\times$ ($30.5\times$), and zero-GW floor ($4.98\times 10^{-27}$), with Larmor $q^2$ fit inset ($R^2=0.9992$, curved Gauss $1.93\times 10^{-14}$, $|d_2 B|=5.3\times 10^{-18}$, ledger $8.00\times 10^{-6}$). (b) Time traces of magnetic share $f_{\magsub}(t)=E_{\magsub}/E_{\EM}$ across Bands 1--3 against $50\%$ equipartition. (c) Log-scale $E_{\EM}(t)$ across Bands 1--3 highlighting dimer-seeded TT metric-shear excitation of the $12$ degenerate transverse torus modes above the electronic gap. (d) Energy-weighted, active-mean, and post-pulse $f_{\magsub}$ across $kL_{\mathrm{box}}=2\pi$, showing the $4.88\times$ ($h_+$) to $5.45\times$ ($h_\times$) jump ($8.8\%\to 42.9\%/47.9\%$) and mechanical-vs.-shear contrast ($T_{\mathrm{kin}}(h_+/h_\times)=2.45\times$, $E_{\EM}(h_+/h_\times)=0.64\times$).}
+  \label{fig:gw_em}
+\end{figure*}
+
+Increasing resonant strain amplitude at $\omega=0.90\,\omega_{\mathrm{vib}}$ (\texttt{GW2A}, Fig.~\ref{fig:gw_weber}(c)) reveals a sharp bond-dissociation threshold at $h_{\crit}=0.1361$ ($d_{\mathrm{phys,unw}}=3.6$, matching $L_{\mathrm{box}}/2=3.603$ crossed at $t_{\mathrm{half}}=52.43$ for $h_0=0.22$), full breakup reaching unwrapped separation $d_{\mathrm{phys,max}}=12.722$ at $h_0=0.22$ (post-crossing separations evolve past one periodic-torus wrap), and classic over-driven Morse anharmonic dephasing back to $3.593$ at $h_0=0.30$ as rapid bond softening sweeps the dimer out of phase with the monochromatic drive. Comparing three trajectories (\texttt{GW2B}, Fig.~\ref{fig:gw_weber}(d)) confirms strict frequency-and-polarization lockout: resonant $h_+$ dissociates ($12.722$), whereas both a blue-detuned $h_+$ burst at $2.40\,\omega_{\mathrm{vib}}, h_0=0.33$ carrying $16.0\times$ higher GW flux ($(\omega_b h_b/\omega_r h_r)^2=16$) and a resonant $45^\circ$ cross-polarized $h_\times$ burst remain tightly bound ($d_{\mathrm{phys,max}}=2.829$ and $2.241$ on the full-resolution trace), suppressing final kinetic recoil by $243.9\times$ and $339.2\times$, respectively.
+
+\subsection{Dimer-Seeded Semiclassical Metric-Strain-to-EM Cavity Transduction (\texttt{GW3}, \texttt{GC2B})}
+
+Turning on live curved-spacetime Peierls $U(1)$ Maxwell back-reaction on the relaxed polar dimer under a two-cycle burst ($T_p=57.93$, $h_0=0.10$, $E_{\ext}\equiv 0$) at the vibrational frequency $\omega_{\mathrm{vp}}=0.2169$ (\texttt{GW3}, Fig.~\ref{fig:gw_em}(a)) produces clean metric-strain-to-EM transduction reaching $E_{\EM,\max}=7.978\times 10^{-4}$ at $q=1.50$ ($q=0$ returns $0.00$). Peak emission follows quadratic Larmor $q^2$ scaling ($R^2=0.99921$), polar beats symmetric parity protection by $6.711\times$, $h_+$ beats $h_\times$ by $30.51\times$, and the zero-GW control sits at $4.98\times 10^{-27}$, with curved Gauss error $1.93\times 10^{-14}$, $|d_2 B|=5.30\times 10^{-18}$, and closed GW ledger residual $8.00\times 10^{-6}$.
+
+However, because $\omega_{\mathrm{vp}}L_{\mathrm{box}}=1.563<2\pi$ ($\lambda/L_{\mathrm{box}}=4.019$), \texttt{GW3} lies strictly in the \emph{vibrational induction zone}, with energy-weighted magnetic share $f_{\magsub}=8.80\%$ (active mean $15.37\%$, post-pulse $11.81\%$). Closure probe \texttt{GC2B} sweeps the identical polar dimer upward through the electronic gap ($\omega_0=0.3290$, $kL_{\mathrm{box}}=2.371$, $\lambda/L_{\mathrm{box}}=2.650$, $f_{\magsub}=12.33\%$) into the fundamental propagating transverse cavity band of the periodic torus ($12$ degenerate modes spanning $\omega_{\PW}\in[0.8885,0.8906]$, mean $0.8897$, $kL_{\mathrm{box}}=6.412>2\pi$, $\lambda/L_{\mathrm{box}}=0.980$; Fig.~\ref{fig:gw_em}(b)--(d)), using the spatially homogeneous ($k_{\GW}=0$) TT metric-shear approximation despite $\lambda_{\GW}\approx L_{\mathrm{box}}$. Across $kL_{\mathrm{box}}=2\pi$, energy-weighted $f_{\magsub}$ jumps by $4.880\times$ to $42.92\%$ for $h_+$ (post-pulse $45.39\%$) and by $5.447\times$ to $47.91\%$ for $h_\times$ (post-pulse $44.95\%$), approaching $50\%$ electromagnetic wave equipartition.
+
+Crucially, an empty-torus control ($D_1(0)=0, B_2(0)=0$, zero dimer / $J_1\equiv 0$) driven by the exact Band 3 TT strain ($\omega_{\PW}=0.8897, h_0=0.10$, both $h_+$ and $h_\times$) yields $E_{\EM,\max}=0.0$ identically. Thus, unlike classical external-field Gertsenshtein conversion~\cite{gertsenshtein_1962} or static-bias cavity haloscopes~\cite{pegoraro_1978,berlin_2022,berlin_2023,domcke_2022}, Band 3 cavity modes here are seeded strictly by the charged polar dimer's internal electric field $E_1$ and above-gap electronic Noether currents $J_1$ at $\omega_{\PW}$, then parametrically amplified by TT metric shear entering $M_1(g)$ and $M_2(g)$. This mechanism explains why under $45^\circ$ $h_\times$ driving mechanical dimer recoil stays suppressed ($T_{\mathrm{kin}}(h_+)/T_{\mathrm{kin}}(h_\times)=2.450\times$), while direct cavity-mode shear yields higher EM energy under $h_\times$: $E_{\EM}(h_+)/E_{\EM}(h_\times)=0.635\times$ ($2.784\times 10^{-3}$ vs.\ $4.383\times 10^{-3}$).
+
+% ==============================================================================
+\section{Zero-Coulomb Vacuum Weyl Tidal Fission ($4\to 2+2$) and Live Near-Field EM Transient}
+\label{sec:weyl_tidal}
+% ==============================================================================
+
+\subsection{Static Roche Barrier and Live $4\to 2+2$ Spaghettification (\texttt{GW4})}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig5_weyl_tidal_fission_and_em.png}
+  \caption{Zero-Coulomb vacuum Ricci-flat Weyl tidal fission ($4\to 2+2$) and live Peierls $U(1)$ near-field EM transient on periodic $\AKN$~$3/2$ (Suites \texttt{GW4}, \texttt{GC2A}, $\alpha_C=0$, $v(0)=0$, $\nabla^2\Phi_{\tid}\equiv 0$). (a) Static effective potential $V_{\eff}(s;M_{\mathrm{core}}\kappa)-V_{\eff}(0)$ vs.\ quadrupole elongation $s$ showing Roche barrier collapse at $M_{\mathrm{core}}\kappa_{\mathrm{Roche}}=0.142$ ($4A$) and $0.148$ ($2A{+}2B$); $Q_{zz}(0)=-4.44\times 10^{-16}$. (b) Live inter-dimer separation $d_{\mathrm{pair}}(t)$ across Sub- ($0.55\kappa_R$), Near- ($0.95\kappa_R$), and Super-Roche ($1.40\kappa_R$, reaching $4.99$) alongside intact compressed daughters $d_{01},d_{23}$ ($2.05/2.17$); vertical dotted line marks half-box crossing $L_{\mathrm{box}}/2=3.60$ at $t_{\mathrm{half}}=16.32$ ($4A$), with $(x,z)$ scission trajectory inset. (c) Live 4-fermion Peierls $U(1)$ near-field EM transient ($q=1.50$; Super/Sub $27.5\times$ full / $18.8\times$ pre-wrap, Super/Zero $48.5\times$, $\sim 96\%$ static-$\rho_0$ Coulomb quadrupole) with Larmor $q^2$ inset ($R^2=0.9909$). (d) Closed tidal work ledger ($W_{\tid}$ overlaid on $\Delta(T_{\mathrm{kin}}+V+E_{\KD}+E_{\EM})$, max $|\Delta E_{\mathrm{led}}|=3.94\times 10^{-4}$, Pauli orth $3.71\times 10^{-13}$, Gauss $6.03\times 10^{-14}$, $|d_2 B|=2.08\times 10^{-17}$) paired with axial dipole $p_z(t)$ ($\Delta p_z=1.925$ polar $2A{+}2B$ vs.\ $0.800$ symmetric $4A$).}
+  \label{fig:weyl_tidal}
+\end{figure*}
+
+To test pure vacuum tidal disruption~\cite{rees_1988} without Coulomb repulsion ($\alpha_C=0$), zero initial kick ($v(0)=0$), and zero intrinsic quadrupole moment, we initialize a closed-shell four-fermion regular tetrahedron ($d_0=2.20$, $Q_{zz}(0)=-4.44\times 10^{-16}$, $M_{\mathrm{bulk}}=1.6$, $w=0.40$; magic shell gap $0.3977$ for homonuclear $4A$ with $r=1.08$ and $0.3636$ for heteronuclear polar $2A{+}2B$ with $r_A=1.16, r_B=1.00$). Stretching along the $\pm z$ tidal axis while keeping daughter bonds $(0,1)$ and $(2,3)$ paired (\texttt{GW4A}, Fig.~\ref{fig:weyl_tidal}(a)) erodes the static binding barrier until it vanishes completely at $M_{\mathrm{core}}\kappa_{\mathrm{Roche}}=0.142$ ($4A$) and $0.148$ ($2A{+}2B$).
+
+Driving the live four-fermion homonuclear $4A$ system with a smooth $\sin^2$ vacuum Weyl tidal ramp ($T_{\mathrm{ramp}}=8.0$, $T_{\mathrm{end}}=19.2$, $\nabla^2\Phi_{\tid}=0.00$; \texttt{GW4B}, Fig.~\ref{fig:weyl_tidal}(b)) sharply separates three dynamical outcomes: Sub-Roche ($0.55\kappa_R$) stays bound ($d_{\mathrm{pair,end}}=2.172$), Near-Roche ($0.95\kappa_R$) dwells along the saddle ($3.043$), and Super-Roche ($1.40\kappa_R$, $M_{\mathrm{core}}\kappa=0.1988$) undergoes full $4\to 2+2$ spaghettification, crossing half-box $L_{\mathrm{box}}/2=3.603$ at $t_{\mathrm{half}}=16.32$ and reaching $d_{\mathrm{pair,end}}=4.988$ while transverse tidal compression keeps both daughter dimers tightly bound ($d_{01}=2.049$, $d_{23}=2.168$). Throughout scission, four-fermion Pauli orthogonality holds to $3.43\times 10^{-13}$, the closed tidal work ledger stays within $3.58\times 10^{-4}$, and Born--Oppenheimer adiabatic fidelity remains $0.9693$ at $t=14.4$ and $0.8743$ at $t=16.8$ (interpolated $0.894$ near $t_{\mathrm{half}}=16.32$), tapering to $0.785$ by $t=19.2$ in the post-crossing regime.
+
+\subsection{Live Four-Fermion Peierls $U(1)$ Near-Field EM Transient and Static-$\rho_0$ Electrostatics (\texttt{GC2A})}
+
+Coupling the $4\to 2+2$ tidal disruption directly to the live cell-anchored Peierls $U(1)$ Maxwell field (\texttt{GC2A}, $T_{\mathrm{ramp}}=8.0, T_{\mathrm{end}}=19.2$, Fig.~\ref{fig:weyl_tidal}(c)--(d)) recovers the exact $4A$ $q=0$ \texttt{GW4B} trajectory ($M_{\mathrm{core}}\kappa=0.1988$) to $5.15\times 10^{-14}$ and maintains strict machine-precision invariants at $q=1.50$: Pauli orthogonality $3.71\times 10^{-13}$, Gauss law $6.03\times 10^{-14}$, $|d_2 B|=2.08\times 10^{-17}$, and closed tidal work ledger $3.94\times 10^{-4}$. Note that the polar $2A{+}2B$ production sweep and its matched $4A$ control use $M_{\mathrm{core}}\kappa=1.40\times 0.148=0.2072$ (accounting for the larger $q=0$ end separation $5.357$ vs.\ $4.988$ in \texttt{GW4B}'s $M_{\mathrm{core}}\kappa=0.1988$ run).
+
+Peak electromagnetic energy scales quadratically with charge ($R^2=0.99090$, $q=0$ null $0.00$), jumping $27.53\times$ above the bound Sub-Roche control ($0.2002$ vs.\ $7.274\times 10^{-3}$; pre-wrap $t\le 16.56$: $18.76\times$) and $48.48\times$ above the Zero-Tidal control ($4.131\times 10^{-3}$, arising solely from free mechanical breathing of the unrelaxed $d_0=2.20$ $2A{+}2B$ initial tetrahedron at $\kappa=0$), while daughter dimers again remain intact ($d_{01}=2.095$, $d_{23}=2.123$). Unlike asymptotic astrophysical tidal radiation~\cite{mashhoon_1977}, \texttt{GC2A} measures a \emph{near-field electromagnetic transient} dominated by the fixed $t{=}0$ neutralizing background charge $\rho_0$ required for periodic-torus neutrality: as the four charged fermions pull away from static $\rho_0$, they induce a large parity-even longitudinal Coulomb quadrupole accounting for $\sim 96\%$ of total $E_{\EM}$ ($f_{\magsub}=4.03\%$). That electrostatic pullback both gently brakes scission from $d_{\mathrm{pair,end}}=5.357$ ($q=0$, $t_{\mathrm{half}}=15.86$) to $5.043$ ($q=1.50$, $t_{\mathrm{half}}=16.12$; $4A$ control at $M_{\mathrm{core}}\kappa=0.2072$: $5.116$, $t_{\mathrm{half}}=16.04$) and equalizes raw total $E_{\EM}$ between polar $2A{+}2B$ and symmetric $4A$ ($E_{\EM}(2A{+}2B)/E_{\EM}(4A)=0.982$, $0.2002$ vs.\ $0.2039$). Removing that parity-even longitudinal baseline via magnetic and dipole observables immediately restores the clean polarity signature: polar $2A{+}2B$ generates $1.168\times$ higher peak magnetic energy $E_{\magsub}$ ($6.286\times 10^{-3}$ vs.\ $5.383\times 10^{-3}$; pre-wrap $t\le 16.56$: $1.120\times$), drives a $2.407\times$ wider peak-to-peak axial dipole swing ($\Delta p_z=1.925$ vs.\ $0.800$), and produces a $5.857\times$ larger net axial dipole shift $|p_z(t_{\mathrm{end}})-p_z(0)|$.
+
+% ==============================================================================
+\section{Master Verification Summary, Scope, and Outlook}
+\label{sec:scope}
+% ==============================================================================
+
+\begin{table*}[t]
+  \caption{Master summary of dynamical spin-2 GW resonance, dimer-seeded cavity transduction, zero-Coulomb vacuum Weyl tidal disruption ($4\to 2+2$), and repository-wide invariance audits (\texttt{GW1}--\texttt{GW4}, \texttt{GC2}; $17$ CSVs in \texttt{outputs/curved\_gr\_gw/}, $5{,}101$ rows, $0$ \texttt{NaN}, $0$ \texttt{Inf}, $0$ FFT imports across $85$ Python modules, $18/18$ live engines).}
+  \label{tab:dynamic_master}
+  \begin{ruledtabular}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \renewcommand{\arraystretch}{0.95}
+  \begin{tabular}{@{}p{0.10\textwidth}p{0.29\textwidth}p{0.27\textwidth}p{0.30\textwidth}@{}}
+    Exp & Metric / Observable & Value / Audited Result & Ref.\ / Note \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(a) Spin-2 GW resonance, bond dissociation, and dimer-seeded metric-to-EM cavity transduction (\texttt{GW1}--\texttt{GW3}, \texttt{GC2B})}} \\
+    \midrule
+    \texttt{GW1A} & Peak $1.00\,\omega_{\mathrm{vib}}$ recoil contrast & $5{,}603\times$ / $4{,}518\times$ & Red / blue wings \\
+    \texttt{GW1B} & $\cos^2(2\theta)$ $R^2$ ($W$ / $T_{\mathrm{kin}}$) & $0.9974 / 0.9965$ & $1{,}316\times$ ext. \\
+    \texttt{GW2A} & $h_{\crit}$ / $h_0=0.22$ / $h_0=0.30$ & $0.1361 / 12.722 / 3.593$ & Unwrapped, $t_{\mathrm{half}}=52.43$ \\
+    \texttt{GW2B} & Recoil ratio res / blue / $h_\times$ & $243.9\times / 339.2\times$ & $16\times$ blue flux \\
+    \texttt{GW3A} & Larmor $q^2$ $R^2$ ($kL=1.563$) & $0.99921$ & Null $4.98\times 10^{-27}$ \\
+    \texttt{GW3B/C} & Polar/sym; $h_+/h_\times$ EM ratio & $6.711\times$; $30.51\times$ & Ledger $8.00\times 10^{-6}$ \\
+    \texttt{GC2B} & $f_{\magsub}$ B1$\to$B2$\to$B3 ($h_+,h_\times$) & $8.80\to 12.33\to 42.92\%$ & $h_\times$: $47.91\%$ ($4.880\text{--}5.447\times$) \\
+    \texttt{GC2B} & B3 $T_{\mathrm{kin}}$ / $E_{\EM}$ ($h_+/h_\times$); empty null & $2.450\times / 0.635\times$ & Empty torus $E_{\EM,\max}=0.0$ \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(b) Zero-Coulomb vacuum Weyl tidal fission ($4\to 2+2$) and live Peierls $U(1)$ near-field EM transient (\texttt{GW4}, \texttt{GC2A})}} \\
+    \midrule
+    \texttt{GW4A} & $M_{\mathrm{core}}\kappa_{\mathrm{Roche}}$ ($4A$ / $2A{+}2B$) & $0.142 / 0.148$ & $Q_{zz}(0)=-4.44\times 10^{-16}$ \\
+    \texttt{GW4B} & $4A$ ($M_{\mathrm{core}}\kappa=0.1988$) Sub / Near / Super & $2.172 / 3.043 / 4.988$ & $t_{\mathrm{half}}=16.32$; $d_{01},d_{23}=2.049,2.168$ \\
+    \texttt{GW4B} & Pauli orth / BO fid.\ ($t_{\mathrm{half}}$ / end) & $3.43\times 10^{-13} / 0.894, 0.785$ & Ledger $3.58\times 10^{-4}$ \\
+    \texttt{GC2A} & $4A$ $q=0$ recovery; $q^2$ $R^2$ & $5.15\times 10^{-14}$; $0.99090$ & Matches \texttt{GW4B} ($M_{\mathrm{core}}\kappa=0.1988$) \\
+    \texttt{GC2A} & Super/Sub (full / pre-wrap); Super/Zero & $27.53\times / 18.76\times$; $48.48\times$ & $E_{\EM}=0.2002$ \\
+    \texttt{GC2A} & $2A{+}2B$ ($M_{\mathrm{core}}\kappa=0.2072$) $q=0\to 1.5$ & $5.357\to 5.043$ & $t_{\mathrm{half}}=15.86\to 16.12$ \\
+    \texttt{GC2A} & Polar/sym $E_{\EM}$ / $E_{\magsub}$ (full / pre-wrap) & $0.982 / 1.168\times, 1.120\times$ & $4A$ ctrl $5.116$ ($t_{\mathrm{half}}=16.04$) \\
+    \texttt{GC2A} & Polar/sym $\Delta p_z$ / net $|\Delta p_z|$ & $2.407\times / 5.857\times$ & $1.925$ vs.\ $0.800$ \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(c) Repository-wide discrete operator invariants and zero-FFT audit (\texttt{W1}--\texttt{W4}, \texttt{GC1}, \texttt{B1}--\texttt{B3}, \texttt{GW1}--\texttt{GW4}, \texttt{GC2})}} \\
+    \midrule
+    Operators & Patch, $|\det g_{\mathrm{TT}}-1|$, Zolotarev, gauge, Noether & $4.44\times 10^{-16}$; $1.11\times 10^{-16}$; $1.51\times 10^{-15}$ & Gauge $5.14\times 10^{-16}$; cont.\ $3.56\times 10^{-17}$ \\
+    Archive & Gauss, $|d_2 B|$, Pauli orth, ledger, CSV/AST & Gauss $\le 6.03\times 10^{-14}$; $|d_2 B|\le 2.08\times 10^{-17}$ & $17$ CSVs ($5{,}101$ rows, $0$ \texttt{NaN}/\texttt{Inf}), $0$ FFT, $18/18$ eng. \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+Tables~\ref{tab:static_curved} and~\ref{tab:dynamic_master} unify every primary curved-spacetime observable and discrete invariant audited across Suites \texttt{W1}--\texttt{W4}, \texttt{GC1}, \texttt{B1}--\texttt{B3}, \texttt{GW1}--\texttt{GW4}, and \texttt{GC2}.
+
+Five scientific scope boundaries warrant explicit statement. First, all multi-core trajectories (\texttt{GW1}--\texttt{GW4}, \texttt{GC2}) evolve semiclassically under exact Ehrenfest Hellmann--Feynman forces without quantized nuclear zero-point motion, tunneling, or spontaneous pair creation, and \texttt{GW1}--\texttt{GW3} employ accelerated strong strains ($h_0\in[0.04,0.30]$) rather than astrophysical amplitudes ($h\sim 10^{-21}$). Second, background metrics in \texttt{W1}--\texttt{W4}, \texttt{GC1}, \texttt{GW1}--\texttt{GW4}, and \texttt{GC2} are prescribed solutions (isotropic PPN, $S^3/H^3$, regularized isotropic Schwarzschild $\psi^4 I_3$, homogeneous $k_{\GW}=0$ TT burst, or vacuum Weyl tidal); full dynamical back-reaction onto the spatial metric $g_{ij}$ (solving coupled discrete Einstein constraints beyond the scalar Born--Infeld potential $\Phi$ tested in \texttt{B3}) lies outside the present study. Third, periodic $\AKN$~$3/2$ introduces a finite torus scale ($L_{\mathrm{box}}=7.206829$, half-box $3.603$ crossed at $t_{\mathrm{half}}=52.43$ in \texttt{GW2A}, $16.32$ in \texttt{GW4B}, and $15.86\text{--}16.12$ in \texttt{GC2A}), applies homogeneous $k_{\GW}=0$ metric shear even in Band 3 ($\lambda_{\GW}\approx L_{\mathrm{box}}$), and retains a static $t{=}0$ neutralizing background charge $\rho_0$ responsible for the $\sim 96\%$ longitudinal Coulomb quadrupole in \texttt{GC2A}; extending to larger rational approximants ($\AKN$~$5/3$), spatially modulated $k_{\GW}\neq 0$ waves, dynamic co-moving backgrounds, and open-boundary far-field radiation zones ($kr\gg 1$) will cleanly separate radiative $1/r$ Poynting flux from cavity eigenmodes. Fourth, consistent-$M_0$ checkerboard amplification in \texttt{GC1B-1} reflects a finite-element property of valence-irregular rhombohedral/hexahedral complexes under unrelaxed trial fields rather than a continuum curvature anomaly, and \texttt{GC1B-3}'s soft-trap slope drift above $+2.00$ at $R_{\mathrm{phys}}=6.0$ relaxes cleanly toward $+2.00$ at $R_{\mathrm{phys}}=8.0$. Fifth, \texttt{W3}'s $\epsilon^2=0.25$ regularization yields residual $\langle R_g^{(3)}\rangle=9.429\times 10^{-3}$ (vanishing strictly as $\epsilon^2\to 0$). Natural follow-up studies in this open series include thermodynamic multi-core self-assembly and resonant photofission, custodial one-loop stabilization of preferred-frame vacuum polarization, and discrete binary subgroup ($\mathbb{B}\mathbb{T},\mathbb{B}\mathbb{O},\mathbb{B}\mathbb{I}\subset SU(2)$) lattice gauge simulations on periodic AKN approximants.
+
+\FloatBarrier
+\section*{AI Collaboration and Transparency Statement}
+
+This study was developed through human-directed AI collaboration. The author conceived the conceptual questions, physical framing, experimental directions, negative-control criteria, and critical review, while formal derivations, numerical implementation, plotting pipelines, and LaTeX manuscript drafting were produced and iterated with AI assistance (large language models paired with an AI-assisted coding environment). The author assumes sole responsibility for releasing the work. Every equation, discrete operator invariant ($d^2=0$, metric patch accuracy, Hermiticity, curved Peierls gauge covariance, Noether continuity, Gauss law, $\nabla\cdot B=0$, Pauli orthogonality, and closed work--energy ledgers), zero-FFT AST check, and quoted numerical value is independently verifiable via \texttt{tests/\allowbreak audit\_repo.py} and \texttt{papers/\allowbreak curved\_gr\_gw\_paper/\allowbreak verify\_\allowbreak manuscript\_\allowbreak numbers.py} in the public archive~\cite{lindenbeck_2026_software}.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

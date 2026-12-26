@@ -1,0 +1,89 @@
+experiment,metric,value,units,status,notes
+calib,L_box,7.206829298588774,len,PASS,Periodic AKN 3/2
+calib,w_vp,0.216916814017485,rad/t,PASS,Polar dimer breathing freq
+calib,w0_polar,0.3289872076311394,rad/t,PASS,Polar dimer 1s->1s* gap
+calib,w_pw_mean12,0.8896708555238965,rad/t,PASS,Lowest 12 transverse cavity modes
+calib,w_pw_min,0.8885143026838938,rad/t,PASS,Lowest cavity eigenfreq
+calib,w_pw_max12,0.890642794932474,rad/t,PASS,12th cavity eigenfreq
+calib,Tp_gw,57.93174987968537,time,PASS,2 polar breathing cycles
+calib,M_kappa_Roche_2A2B,0.148,M*kappa,PASS,Static Roche threshold 2A+2B
+calib,M_kappa_Roche_4A,0.142,M*kappa,PASS,Static Roche threshold 4A
+startup,pole_rel_err,1.5076058718992572e-15,rel_err,PASS,18-pole strained Zolotarev
+startup,gauge_cov_4f,1.7126873857381085e-15,rel_err,PASS,4-fermion 2A+2B gauge covariance
+startup,cont_4f_cn,2.0383000842727483e-16,max_abs,PASS,4-fermion 1-step CN continuity
+startup,hf_4f_A_fd_err,2.6019582323674386e-07,rel_err,PASS,4-fermion HF(A!=0) vs FD
+startup,tet_gap_2A2B,0.3635907907112847,energy,PASS,2A+2B magic closed-shell gap
+startup,tet_gap_4A,0.3977233358380697,energy,PASS,4A magic closed-shell gap
+startup,pz_0_2A2B,0.7274645817520914,dipole,PASS,Initial centered dipole 2A+2B
+startup,pz_0_4A,0.0216402723105431,dipole,PASS,Initial centered dipole 4A
+startup,dip_ratio_2A2B_4A,33.61623972715303,ratio,PASS,|pz(2A+2B)/pz(4A)|
+startup,lap_phi_tidal,0.0,abs,PASS,Ricci-flat Weyl Laplacian
+startup,Q_zz_0,4.440892098500626e-16,len^2,PASS,Regular tetrahedron quadrupole
+startup,q0_gw4b_recovery,5.1514348342607263e-14,max_abs,PASS,Exact q=0 match to GW4B
+startup,chk20_dE_ledger,3.21433051193587e-05,energy,PASS,20-step 2A+2B q=1.5 QED
+startup,chk20_orth_err,5.329070518200752e-14,max_abs,PASS,20-step 2A+2B q=1.5 QED
+startup,chk20_gauss_err,1.0321604682062002e-14,max_abs,PASS,20-step 2A+2B q=1.5 QED
+startup,chk20_div_B,8.673617379884035e-19,max_abs,PASS,20-step 2A+2B q=1.5 QED
+GC2A,larmor_q2_R2,0.9909017907945707,R2,PASS,E_em_max vs q^2
+GC2A,q0_E_em_max,0.0,energy,PASS,Zero charge null
+GC2A,super_q15_E_em_max,0.2002403211870794,energy,PASS,Super-Roche 2A+2B q=1.5
+GC2A,super_q15_E_mag_max,0.0062864060229643,energy,PASS,Super-Roche 2A+2B max E_mag
+GC2A,super_q15_f_mag_energy,0.0402867481335476,ratio,PASS,Energy-avg magnetic share (96% static-rho0 Coulomb)
+GC2A,super_q15_dp_end,5.043385029960583,len,PASS,4->2+2 scission
+GC2A,super_q15_d01_end,2.094789195354104,len,PASS,Upper 2A daughter
+GC2A,super_q15_d23_end,2.122530255138229,len,PASS,Lower 2B daughter
+GC2A,super_q15_pz_end,2.652553014707493,dipole,PASS,Final axial dipole
+GC2A,super_q15_dpz_swing,1.9250884329554017,dipole,PASS,Dipole swing during scission
+GC2A,super_q15_max_dE_ledger,0.0003937399033846,energy,PASS,Closed tidal ledger
+GC2A,super_q15_max_orth_err,3.7148062403957743e-13,max_abs,PASS,4-fermion Pauli orth
+GC2A,super_q15_max_gauss_err,6.02712324493382e-14,max_abs,PASS,Gauss law
+GC2A,super_q15_max_div_B,2.0816681711721685e-17,max_abs,PASS,Exact d2 B = 0
+GC2A,sym_q15_E_em_max,0.2039111649428199,energy,PASS,Symmetric 4A (static-rho0 quadrupole dominated)
+GC2A,sym_q15_E_mag_max,0.0053834420789606,energy,PASS,Symmetric 4A max E_mag
+GC2A,sym_q15_dpz_swing,0.7997146527326631,dipole,PASS,Symmetric 4A dipole swing
+GC2A,polar_over_sym_ratio,0.981997828531018,ratio,INFO,96% longitudinal Coulomb vs fixed static rho0 cancels polarity contrast
+GC2A,polar_over_sym_Emag_ratio,1.167729852157731,ratio,PASS,E_mag_max(2A+2B)/E_mag_max(4A)
+GC2A,polar_over_sym_dpz_ratio,2.407219157955007,ratio,PASS,Peak-to-peak dpz_swing(2A+2B)/dpz_swing(4A)
+GC2A,polar_over_sym_dpz_net_ratio,5.856800446099552,ratio,PASS,Net |pz_end-pz_0|(2A+2B)/|pz_end-pz_0|(4A)
+GC2A,sub_q15_E_em_max,0.0072736448814931,energy,PASS,Sub-Roche bound 2A+2B
+GC2A,sub_q15_dp_end,2.2585164107127023,len,PASS,Sub-Roche stays bound
+GC2A,super_over_sub_ratio,27.529570724103603,ratio,PASS,Scission / bound flash
+GC2A,zero_tidal_E_em_max,0.0041305461163978,energy,INFO,Unrelaxed d0=2.20 2A+2B breathes mechanically at kappa=0
+GC2A,super_over_zeroTidal_ratio,48.47792895766139,ratio,PASS,Super-Roche / zero-tidal relaxation
+GC2B,b1_vib_k_Lbox,1.5632824506177432,dimless,PASS,Band 1 w_vp * L_box
+GC2B,b1_vib_lam_over_L,4.019225895292777,dimless,PASS,Band 1 lambda / L_box
+GC2B,b1_vib_E_em_max,0.0007977977640127,energy,PASS,Band 1 max E_em
+GC2B,b1_vib_f_mag_energy,0.0879584311381491,ratio,PASS,Band 1 energy-avg f_mag
+GC2B,b1_vib_f_mag_active,0.1537226402928562,ratio,PASS,Band 1 active-mean f_mag
+GC2B,b1_vib_f_mag_post,0.1181329082791639,ratio,PASS,Band 1 post-pulse f_mag
+GC2B,b1_vib_E_em_over_W,0.1406049935576961,ratio,PASS,Band 1 E_em_max / |W_gw|
+GC2B,b1_vib_max_dE_ledger,7.986187199549022e-06,energy,PASS,Band 1 GW ledger
+GC2B,b2_elec_k_Lbox,2.370954646817004,dimless,PASS,Band 2 w0 * L_box
+GC2B,b2_elec_lam_over_L,2.6500655824921555,dimless,PASS,Band 2 lambda / L_box
+GC2B,b2_elec_E_em_max,0.0029313349332509,energy,PASS,Band 2 max E_em
+GC2B,b2_elec_f_mag_energy,0.1233345937119754,ratio,PASS,Band 2 energy-avg f_mag
+GC2B,b2_elec_f_mag_active,0.214778010598669,ratio,PASS,Band 2 active-mean f_mag
+GC2B,b2_elec_f_mag_post,0.1145291440828176,ratio,PASS,Band 2 post-pulse f_mag
+GC2B,b2_elec_E_em_over_W,0.1428759452039041,ratio,PASS,Band 2 E_em_max / |W_gw|
+GC2B,b2_elec_max_dE_ledger,8.244366311527251e-06,energy,PASS,Band 2 GW ledger
+GC2B,b3_hp_k_Lbox,6.411705987690158,dimless,PASS,Band 3 w_PW * L_box
+GC2B,b3_hp_lam_over_L,0.9799553066286384,dimless,PASS,Band 3 lambda / L_box
+GC2B,b3_hp_E_em_max,0.0027844900909578,energy,PASS,Band 3 h+ max E_em
+GC2B,b3_hp_E_mag_max,0.0017460716258704,energy,PASS,Band 3 h+ max E_mag
+GC2B,b3_hp_Tkin_max,0.0004260760798928,energy,PASS,Band 3 h+ max core recoil
+GC2B,b3_hp_f_mag_energy,0.4292344045452823,ratio,PASS,Band 3 h+ energy-avg f_mag
+GC2B,b3_hp_f_mag_active,0.3867804917592153,ratio,PASS,Band 3 h+ active-mean f_mag
+GC2B,b3_hp_f_mag_post,0.4538871857416952,ratio,PASS,Band 3 h+ post-pulse f_mag
+GC2B,b3_hp_E_em_over_W,0.0432164184420543,ratio,PASS,Band 3 h+ E_em_max / |W_gw|
+GC2B,b3_hp_max_dE_ledger,1.8181389127569505e-06,energy,PASS,Band 3 h+ GW ledger
+GC2B,b3_hp_max_gauss_err,3.089195566019498e-14,max_abs,PASS,Band 3 h+ Gauss law
+GC2B,b3_hp_max_div_B,1.398620802506301e-17,max_abs,PASS,Band 3 h+ d2 B = 0
+GC2B,b3_hx_E_em_max,0.0043829549348571,energy,PASS,Band 3 hx max E_em
+GC2B,b3_hx_Tkin_max,0.0001739141916161,energy,PASS,Band 3 hx suppressed core recoil
+GC2B,b3_hx_f_mag_energy,0.4790912786671819,ratio,PASS,Band 3 hx energy-avg f_mag
+GC2B,b3_hx_f_mag_post,0.4494771256212851,ratio,PASS,Band 3 hx post-pulse f_mag
+GC2B,b3_hx_max_dE_ledger,4.650230331137983e-06,energy,PASS,Band 3 hx GW ledger
+GC2B,band3_fmag_jump_over_b1,4.879968855641807,ratio,PASS,f_mag(B3) / f_mag(B1)
+GC2B,band3_hplus_over_hcross,0.6352997309675953,ratio,INFO,Direct TT metric shear excites 12 degenerate torus cavity modes above gap
+GC2B,band3_Tkin_hp_over_hx,2.449921285511877,ratio,PASS,Mechanical recoil suppressed under hx even as cavity EM grows
+GC2B,b3_empty_torus_E_em_max,0.0,energy,PASS,Empty-torus vacuum TT shear produces zero EM without dimer seed
