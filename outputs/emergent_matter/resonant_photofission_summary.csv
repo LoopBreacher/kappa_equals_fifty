@@ -1,0 +1,70 @@
+experiment,metric,value,units,status,notes
+startup,L_box,7.206829298588774,len,PASS,Periodic AKN 3/2
+startup,d_eq,2.1948533439949447,len,PASS,3D BFGS zero-torque equilibrium (alpha_C=0)
+startup,grad_norm_eq,0.00016642758725394228,force,PASS,3D equilibrium residual |g|
+startup,E_1s,0.9878472724092257,energy,PASS,Bonding ground state
+startup,E_1s_star,1.2765026332267317,energy,PASS,Antibonding excited state
+startup,w0,0.2886553608175061,freq,PASS,E_1s* - E_1s
+startup,d01_vel,0.8646591151944868,len,PASS,Peierls velocity dipole along e_par
+startup,d01_sym,0.9046120857152247,len,PASS,Position-gauge dipole along e_par
+startup,v01_perp,0.00852567558187433,freq,PASS,Orthogonal e_perp coupling
+startup,harmonic_max_curl,0.0,max_abs,PASS,|d1 h_alpha|
+startup,harmonic_max_div,1.582067810090848e-15,max_abs,PASS,|d0^T M1 h_alpha|
+startup,harmonic_max_norm_err,3.552713678800501e-15,abs,PASS,||h||_M1 - L^1.5
+startup,pulse_dc_integral,3.3306690738754696e-16,abs,PASS,|int E_ext dt|
+startup,pulse_a_end,0.0,abs,PASS,|a_ext(Tp)|
+startup,gauge_cov_err,5.205103030146131e-16,rel_err,PASS,Peierls U(1) covariance
+startup,continuity_err,3.903127820947816e-17,max_abs,PASS,|d_t(q rho)-d0^T J|
+startup,hf_A_fd_err,3.245667818784709e-08,rel_err,PASS,HF force at A_ext!=0 vs FD
+startup,pw_div_E,1.4988010832439613e-15,max_abs,PASS,|d0^T M1 E_pw|
+startup,pw_div_B,4.85722573273506e-17,max_abs,PASS,|d2 B_pw| (E_em=2.0)
+startup,pw_w_pw,0.8938655110318943,freq,PASS,Hodge PW Rayleigh freq
+startup,rabi_20_rel_err,2.0626605421801158e-05,rel_err,PASS,20-step AKN vs 2-level
+startup,silent_d_dev,0.0004334713009961355,len,PASS,Zero-field relaxed dimer drift
+startup,silent_Tkin_max,2.4183511956910637e-08,energy,PASS,Zero-field spurious KE
+startup,silent_rel_dE,1.581669435177716e-11,ratio,PASS,Zero-field rel |dE/E|
+P1,peak_d_w_ratio,0.55,ratio,PASS,Dynamic bond-softening peak
+P1,peak_d_max,9.236517732761289,len,PASS,Max unwrapped separation
+P1,peak_W_w_ratio,0.9000000000000001,ratio,PASS,Peak absorption freq
+P1,peak_W_laser,0.38416603554119677,energy,PASS,Peak absorbed laser work
+P1,w090_d_max,6.797024748213115,len,PASS,Resonant dynamic-softening peak absorption (0.90 w0)
+P1,w100_d_max,3.20142178032706,len,PASS,Static 1.00 w0 red-shift falloff
+P1,w200_d_max,2.21364407519085,len,PASS,Blue cutoff 2.00 w0
+P2,res_1x_d_max,6.797024748213115,len,PASS,"FISSION (1x fluence, 0.90 w0, e_par)"
+P2,blue19_4x_d_max,2.272823866650622,len,PASS,"BOUND (4x fluence, 1.90 w0)"
+P2,blue23_6p25x_d_max,2.289352141086177,len,PASS,"BOUND (6.25x fluence, 2.30 w0)"
+P2,perp_1x_d_max,2.373240087783483,len,PASS,"BOUND (0.90 w0, e_perp; residual W from 2p_perp/f2 band)"
+P2,perp_1x_P1ss_Tp,0.0025415207438416834,prob,PASS,1s->1s* orthogonal extinction (0.90 w0)
+P2,fluence_ratio_blue19,3.8056420474636714,ratio,PASS,Blue 1.90 / Res 0.90
+P2,fluence_ratio_blue23,5.918405944263711,ratio,PASS,Blue 2.30 / Res 0.90
+P2,fvi_recoil_ratio,55.79311017124494,ratio,PASS,Tkin_max(res 0.90w0 1x)/Tkin_max(blue 4x)
+P2,fvi_work_ratio,4.434062585679044,ratio,PASS,W(res 0.90w0 1x)/|W(blue 4x)|
+P2,pol_work_ratio,4.9740720216045835,ratio,PASS,W(e_par)/|W(e_perp)| at 0.90 w0 (residual from 2p_perp/f2)
+P2,pol_recoil_ratio,49.58129627154186,ratio,PASS,Tkin_max(e_par)/Tkin_max(e_perp) at 0.90 w0
+P2,pol_dipole_ratio,123.9051248530818,ratio,PASS,P1*(e_par)/P1*(e_perp) at 0.90 w0
+P3A,theta_crit_pi,0.524102306290746,pi,PASS,Photofission area threshold (0.90 w0)
+P3A,a100_d_max,6.55132801102258,len,PASS,Live 1.00 pi separation (0.90 w0)
+P3A,a200_d_max,7.413001133048721,len,PASS,Live 2.00 pi separation (0.90 w0)
+P3B,hvy_1pi_P0_Tp,0.13704626248738236,prob,PASS,"Heavy-core (M=25000, Tp=240) 1s after 1pi"
+P3B,hvy_1pi_P1ss_Tp,0.5010852350800616,prob,PASS,"Heavy-core (M=25000, Tp=240) 1s* after 1pi"
+P3B,hvy_1pi_d_max,4.018126040783705,len,PASS,"Heavy-core (M=25000, Tp=240) 1pi FISSION"
+P3B,hvy_2pi_P0_Tp,0.5377995086331839,prob,PASS,"Heavy-core (M=25000, Tp=240) 1s coherent return"
+P3B,hvy_2pi_P1ss_Tp,0.07112634480143336,prob,PASS,"Heavy-core (M=25000, Tp=240) 1s* after 2pi"
+P3B,hvy_2pi_d_max,2.5468639794332404,len,PASS,"Heavy-core (M=25000, Tp=240) 2pi suppression (BOUND)"
+P3B,hvy_recoil_suppression,28.337335384521154,ratio,PASS,"Tkin_max(1pi)/Tkin_max(2pi) (M=25000, Tp=240)"
+P4A,res_BA_d_max,6.27783951057291,len,PASS,"Self-consistent fission (0.90 w0, 0.85 pi)"
+P4A,res_BA_W_laser,0.39228597757577593,energy,PASS,Laser work done
+P4A,res_BA_E_em_max,0.01358721323052072,energy,PASS,Induced fragment EM energy
+P4A,res_BA_max_dE_ledger,0.0004470593731440431,energy,PASS,Work-recoil ledger residual
+P4A,res_BA_max_gauss_err,1.5770371120105153e-14,max_abs,PASS,Exact Gauss law
+P4A,res_BA_max_div_B,2.0816681711721685e-17,max_abs,PASS,Exact d2 B = 0
+P4A,res_BA_max_norm_drift,4.296563105299356e-14,max_abs,PASS,Fermion norm drift
+P4A,blue_BA_d_max,2.2673762029894395,len,PASS,Blue 4x self-consistent BOUND
+P4A,blue_BA_max_dE_ledger,0.00019744899166806995,energy,PASS,Blue 4x ledger residual
+P4B,free_pw_E_em_0,2.0000000000000004,energy,PASS,Undriven plane-wave energy
+P4B,free_pw_E_over_Wres,5.098321414289325,ratio,PASS,E_pw / W_res
+P4B,free_pw_w_over_w0,3.0966530761817883,ratio,PASS,Plane-wave detuning
+P4B,free_pw_d_max,2.238659439341426,len,PASS,Undriven dimer stays bound
+P4B,free_pw_max_dE_ledger,0.0005476003382534067,energy,PASS,Closed conservation
+P4B,free_pw_max_gauss_err,6.977057820378718e-15,max_abs,PASS,Exact Gauss law
+P4B,free_pw_max_div_B,7.355227538141662e-16,max_abs,PASS,Exact d2 B = 0

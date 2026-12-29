@@ -1,0 +1,59 @@
+experiment,metric,value,units,status,notes
+startup_OB,pole_rel_err,9.62654316e-16,rel_err,PASS,18-pole Zolotarev
+startup_OB,gauge_cov_err,5.462906203e-16,rel_err,PASS,Peierls U(1) covariance
+startup_OB,continuity_err,2.940898393e-17,max_abs,PASS,|d_t(q rho)-d0^T J|
+startup_OB,noether_fd_err,1.696789987e-07,rel_err,PASS,Adjoint J vs FD
+startup_OB,c_akn,1.131666667,vel,PASS,Flat-ball r*sqrt(uB) crest
+startup_OB,snap_imag_leak,0,norm,PASS,Dipole axis reality
+startup_PER,pole_rel_err,1.487062222e-15,rel_err,PASS,Periodic AKN 3/2
+startup_PER,gauge_cov_err,5.146830175e-16,rel_err,PASS,Periodic U(1)
+startup_PER,continuity_err,5.117434254e-17,max_abs,PASS,|d_t(q rho)-d0^T J|
+startup_PER,hf_A_fd_err,1.280924767e-08,rel_err,PASS,HF force at A!=0 vs FD
+startup_PER,q0_recovery,0,max_abs,PASS,Matches base.run_ehrenfest
+R1A,dw,0.2088130052,freq,PASS,Slow 2-brick d=2.6
+R1A,f_mag_far_mean,0.1277605781,ratio,PASS,t>=5.0 near-field
+R1A,max_gauss_err,2.848415948e-15,max_abs,PASS,Lossless zone
+R1B,dw,0.6555546335,freq,PASS,Optical 1s(+)->2p(+)
+R1B,f_mag_far_mean,0.2764825496,ratio,PASS,t>=3.0 intermediate
+R1B,r2_hertz,0.9551139328,r2,PASS,sin^2(theta) fit
+R1C,dw,1.607003068,freq,PASS,High-freq 1s(+)->1p(-)
+R1C,lambda_snap,3.909877606,len,PASS,Sub-domain < R_phys
+R1C,f_mag_far_mean,0.4791474495,ratio,PASS,t>=3.0 ~50% equipartition
+R1C,v_front,1.019567597,vel,PASS,"Leading crest t in [1.2,3.36]"
+R1C,r2_hertz,0.9162963896,r2,PASS,Hertzian sin^2(theta) fit
+R1C,eq_pole_contrast,3.568396117,ratio,PASS,I(90 deg) / I(0 deg)
+R1C,E_abs_end,0.001236943818,energy,PASS,Absorbed by sponge
+R1C,max_norm_drift,6.161737787e-14,max_abs,PASS,Fermion unitarity
+R1C,max_div_B,2.255140519e-17,max_abs,PASS,Exact d2 B
+R1C,max_gauss_err,2.854921161e-15,max_abs,PASS,Lossless interior
+R1C,max_dE_ledger,9.816078358e-06,max_abs,PASS,Open-system ledger
+R2A_open,E_kd_0,0.3861724245,energy,PASS,Sponge ON r>4.3
+R2A_open,E_kd_end,-0.03689945827,energy,PASS,Irreversible decay
+R2A_open,E_abs_end,0.08901325555,energy,PASS,Escaped photon energy
+R2A_open,max_gauss_err,4.646283358e-14,max_abs,PASS,Lossless interior
+R2A_open,max_dE_ledger,0.0002993206683,max_abs,PASS,Open ledger
+R2B_pec,E_kd_min_early,0.1517206578,energy,PASS,PEC R_cav=2.4
+R2B_pec,revival_amp,0.1561653807,energy,PASS,Cavity Rabi revival
+R2B_pec,E_kd_end,0.2040413875,energy,PASS,Sustained cavity energy
+R2B_pec,max_gauss_err,3.054501096e-14,max_abs,PASS,Interior Gauss
+R2B_pec,max_dE_ledger,0.0002302531638,max_abs,PASS,Closed cavity ledger
+R2C_gs,E_em_max,1.641108077e-26,energy,PASS,Silent ground control
+R2C_gs,E_abs_end,2.611103535e-28,energy,PASS,Zero false decay
+R3A_uncooled,d12_max,3.471254908,len,PASS,q=0 hot vibrating
+R3A_uncooled,sig_d_late,0.4598045876,len,PASS,t>=10.0 asymmetry
+R3A_uncooled,tk_late,0.01028486385,energy,PASS,t>=10.0 mean KE
+R3B_closed,dE_cluster,-0.0108903165,energy,PASS,"q=3.0, gamma=0"
+R3B_closed,sig_d_late,0.1870135269,len,PASS,t>=10.0 asymmetry
+R3B_closed,max_gauss_err,2.924830517e-14,max_abs,PASS,Periodic Gauss
+R3C_cooled,dE_cluster,-0.04394230368,energy,PASS,"q=3.0, gamma=0.8"
+R3C_cooled,E_em_end,0.01067467774,energy,PASS,Remaining EM energy
+R3C_cooled,E_rad_sink_end,0.03300230185,energy,PASS,Radiated sink energy
+R3C_cooled,ledger_imbalance,0.0002653240941,energy,PASS,|dE_cl+E_em+E_sink|
+R3C_cooled,d12_max,2.859460751,len,PASS,Tighter capture
+R3C_cooled,sig_d_late,0.1588719432,len,PASS,Equilateral tightening
+R3C_cooled,sig_tighten_ratio,0.34552057,ratio,PASS,Cooled / uncooled
+R3C_cooled,tk_late,0.008031032823,energy,PASS,Cooled mean KE
+R3C_cooled,max_gauss_err,3.018071904e-14,max_abs,PASS,Periodic Gauss
+R3C_cooled,max_div_B,1.387778781e-17,max_abs,PASS,Exact d2 B
+R3C_cooled,max_norm_drift,1.287858709e-13,max_abs,PASS,Fermion norm
+R3C_cooled,max_dE_ledger,0.0002653240941,max_abs,PASS,Open ledger
