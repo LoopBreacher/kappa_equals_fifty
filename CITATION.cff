@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or benchmark datasets, please cite them using the metadata below."
 type: software
 title: "kappa_equals_fifty: Hybrid-Whitney Discrete Exterior Calculus on the 3D Ammann-Kramer-Neri Quasicrystal"
-version: "1.2.0"
-date-released: "2026-12-25"
+version: "1.3.0"
+date-released: "2026-12-29"
 doi: "10.5281/zenodo.25449300"
 repository-code: "https://github.com/LoopBreacher/kappa_equals_fifty"
 url: "https://github.com/LoopBreacher/kappa_equals_fifty"
@@ -21,6 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25661247"
     description: "Concept DOI for all versions of Paper 3 (Full-GR optics, Weitzenböck spectral topology, and semiclassical GW/tidal matter coupling)"
+  - type: doi
+    value: "10.5281/zenodo.25767072"
+    description: "Concept DOI for all versions of Paper 4 (Emergent chemistry without binding potentials, live fusion-fission, resonant photofission, and radiative multi-core self-assembly)"
 authors:
   - family-names: "Lindenbeck"
     given-names: "Marco"
@@ -45,6 +48,10 @@ keywords:
   - "Bochner-Weitzenböck Laplacian"
   - "gravitational-wave cavity transduction"
   - "vacuum Weyl tidal disruption"
+  - "emergent chemistry"
+  - "resonant photofission"
+  - "radiative self-assembly"
+  - "Zolotarev sign projector"
 abstract: >-
   A modular, zero-FFT, structure-preserving Hybrid-Whitney Discrete Exterior Calculus
   (DEC) computational physics suite on the 6D-to-3D Ammann-Kramer-Neri (AKN) golden
@@ -66,4 +73,10 @@ abstract: >-
   Schwarzschild psi^4 tidal splitting and beta_2=1 zero-mode protection, spin-2
   gravitational-wave Weber-bar resonance, dissociation, and dimer-seeded cavity
   transduction, and zero-Coulomb vacuum Weyl 4->2+2 tidal disruption with live
-  Peierls U(1) near-field electromagnetic transients.
+  Peierls U(1) near-field electromagnetic transients. Release v1.3.0 adds emergent
+  chemistry without binding potentials (M1-M3, C1-C4), live periodic AKN 3/2
+  fusion-fission (F1-F4), semiclassical radiation and bulk-damped cooling (R1-R3),
+  autonomous and undriven (E_ext == 0, n = 3.45) resonant photofission (P1-P4,
+  EC2), radiative multi-core self-assembly, Pauli freeze-out, 20-pole Zolotarev
+  Dirac-sea purity audits, and exploratory heteronuclear 4A+4B sorting (SA1-SA4,
+  EC1).

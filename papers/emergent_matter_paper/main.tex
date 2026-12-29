@@ -1,0 +1,390 @@
+\documentclass[10pt,aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\topfraction}{0.88}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\AKN}{\mathrm{AKN}}
+\newcommand{\KD}{\mathrm{KD}}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\BO}{\mathrm{BO}}
+\newcommand{\JT}{\mathrm{JT}}
+\newcommand{\WC}{\mathrm{WC}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\eq}{\mathrm{eq}}
+\newcommand{\kin}{\mathrm{kin}}
+\newcommand{\magsub}{\mathrm{mag}}
+\newcommand{\PW}{\mathrm{PW}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\led}{\mathrm{led}}
+\newcommand{\sink}{\mathrm{sink}}
+
+\begin{document}
+
+\title{Emergent Chemistry Without Binding Potentials: Live Fusion--Fission, Resonant Photofission, and Radiative Multi-Core Self-Assembly on a 3D Hybrid-Whitney Quasicrystal}
+
+\author{Marco Lindenbeck}
+\email{marcolindenbeck@arrowoftime.de}
+\affiliation{Independent Researcher (ORCID: 0009-0003-8413-6027)}
+
+\date{December 29, 2026}
+
+\begin{abstract}
+We test how far bare signed-mass K\"ahler--Dirac domain-wall defects---without empirical binding potentials, coupled solely to gauge-covariant Peierls $U(1)$ Maxwell fields, analytic Hellmann--Feynman forces, and a purely repulsive short-range steric exclusion wall (zero Coulomb coupling $\alpha_C=0$ except the explicit fission sweep \texttt{F4})---reproduce atomic shells, covalent and polar chemistry, magic clusters, live fusion--fission, semiclassical radiation, resonant photofission, and radiative multi-core self-assembly on a three-dimensional (3D) Hybrid-Whitney Ammann--Kramer--Neri (AKN) quasicrystal with zero fast Fourier transforms (FFTs) and zero artificial core friction. All results are audited against $26$ zero-\texttt{NaN} CSV tables ($13{,}329$ rows, $0$ FFT hits across $99$ Python modules, $24/24$ live engines). On open pruned AKN balls (\texttt{M1}--\texttt{M3}, \texttt{C1}--\texttt{C4}), single defects bind Jackiw--Rebbi $1s$ shells ($90.76\%$ localized; $0.160\%$ taste-triplet and $0.245\%$ orbital $1p$-triplet spreads), pairs form one-fermion molecular-orbital covalent bonds ($-0.1902$, $\xi=0.873$, $6.32\times$ bridge ratio), near-field dipole snaps follow Larmor $q^2$ emission ($R^2=0.99976$), three-core filling drives pseudo-Jahn--Teller bending ($60^\circ\to 75^\circ$, $+38.2\%$), tetrahedral closure opens a $0.3890$ magic gap ($21.2\times$ linear), size-asymmetric dimers show Voronoi real-space charge transfer ($\Delta Q_0=+0.6068$, $p_x=0.9828$), and capture potentials separate exothermic binding ($-0.1143$) from the Pauli wall. On boundary-free periodic $\AKN$~$3/2$ (\texttt{F1}--\texttt{F4}, \texttt{R1}--\texttt{R3}), live Ehrenfest evolution ($8.88\times 10^{-16}$ position reversibility) resolves fusion, Pauli rebound, attraction-free $1s^*$ snap ($3.810$), and Bohr--Wheeler-like $4\to 2+2$ fission ($\alpha_{\crit}=0.289$), alongside Fresnel-crossover equipartition ($f_{\magsub}=0.479$, $v_{\mathrm{front}}=1.020c$), semiclassical radiation-reaction decay vs.\ cavity revivals, and damped radiative cooling ($\Delta E_{\mathrm{cl}}=-0.0439$). Harmonic pulses produce bond-softening photofission ($0.55\,\omega_0$), $55.8\times$ frequency-over-intensity contrast, $123.9\times$ polarization lockout, and $2\pi$ Rabi rescue ($28.3\times$ recoil suppression), while an undriven ($E_{\ext}\equiv 0$, $n=3.45$) standing wave cleaves the dimer ($d_{\max}=5.592$, $P_-=0.026\%$). Radiative self-assembly (\texttt{SA1}--\texttt{SA4}, \texttt{EC1}) achieves $33.9\%$ late cooling ($58.8\%$ at $M_{\mathrm{bulk}}=2.4$), Pauli freeze-out ($-57.6\%/-45.2\%$), $>99.84\%$ positive-band purity via $20$-pole Zolotarev projection, eight-core clustering ($\langle N_b\rangle=6.24$, $2.67\times\text{--}2.91\times$ bursts), and exploratory $4A{+}4B$ sorting ($\bar{\alpha}_{\WC}=-0.333$; finite-cluster $\bar{\alpha}_{\WC,\mathrm{fin}}=-0.166$).
+\end{abstract}
+
+\maketitle
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+Aperiodic icosahedral phases discovered by Shechtman \textit{et al.}~\cite{shechtman_1984} and formulated through quasiperiodic tilings and higher-dimensional cut-and-project constructions~\cite{kramer_neri_1984,levine_steinhardt_1984,duneau_katz_1985,ammann_1992,senechal_1995} provide a non-periodic, nearly isotropic discrete geometry that supports exact discrete exterior calculus (DEC) and finite-element exterior calculus (FEEC) cochain complexes~\cite{whitney_1957,bossavit_1988,hirani_2003,desbrun_2005,arnold_falk_winther_2006,arnold_falk_winther_2010,holst_stern_2012,leopardi_stern_2016}. In earlier papers of this open computational series~\cite{lindenbeck_2026_software}, we built a zero-FFT Hybrid-Whitney K\"ahler--Dirac~\cite{kahler_1962,becher_joos_1982,banks_dothan_horn_1982,rabin_1982,catterall_2018} and Born--Infeld gravity platform on the 3D Ammann--Kramer--Neri (AKN) golden-rhombohedral quasicrystal~\cite{lindenbeck_2026_flagship}, expanded it to symmetry-protected icosahedral defect shells, $\mathrm{C}_{20}$ cage electrodynamics, and synthetic six-dimensional phason-driven transport~\cite{lindenbeck_2026_paper2}, and promoted the electromagnetic and matter sectors into full general-relativistic optics, curved-space Bochner--Weitzenb\"ock topology, gravitational-wave driving, and vacuum Weyl tidal disruption~\cite{lindenbeck_2026_paper3}.
+
+A complementary microscopic question sits at the foundation of Refs.~\cite{lindenbeck_2026_flagship,lindenbeck_2026_paper2,lindenbeck_2026_paper3}: \emph{how much of emergent atomic, molecular, optical, and thermodynamic cluster physics arises strictly from bare signed-mass K\"ahler--Dirac domain-wall defects coupled solely to gauge-covariant Peierls $U(1)$ Maxwell fields and exact Hellmann--Feynman forces, without empirical binding potentials?} Rather than postulating Morse potentials, Lennard--Jones attractions, empirical charge-transfer rules, or Langevin nuclear thermostats, we invert the bulk mass sign inside smooth spherical defect regions~\cite{jackiw_rebbi_1976,kaplan_1992,golterman_1993} and let every attractive bond, pseudo-Jahn--Teller distortion, magic shell gap, Pauli wall, radiative decay curve, photofission resonance, and multi-core condensation trajectory emerge from the coupled field equations balanced only against a short-range repulsive steric wall.
+
+Seven tightly linked benchmark families establish this attraction-free emergent-matter pipeline across $26$ audited, zero-\texttt{NaN} CSV tables ($13{,}329$ rows) in \texttt{outputs/emergent\_matter/}:
+\begin{enumerate}
+  \item \emph{Domain-wall shells, covalent tunneling, near-field dipole radiation, and static multi-core chemistry (Sec.~\ref{sec:mortar_chem}).} Suites \texttt{M1}--\texttt{M3} and \texttt{C1}--\texttt{C4} verify Jackiw--Rebbi shell binding, K\"ahler--Dirac taste splitting versus orbital $1p$ triplets, exponential tunneling bridges, Larmor $q^2$ induction, pseudo-Jahn--Teller bending, tetrahedral magic closure, Voronoi real-space charge transfer, and reactive capture potential-energy surfaces. (Note that \texttt{Exp M4}, the macroscopic horizon-bounce river probe originally prototyped alongside \texttt{M1}--\texttt{M3}, belongs to the separate horizon-physics lineage of Refs.~\cite{lindenbeck_2026_flagship,lindenbeck_2026_paper3} and is intentionally excluded from this study and its archive directory.)
+  \item \emph{Live Ehrenfest fusion--fission and semiclassical radiative cooling (Sec.~\ref{sec:fusion_cooling}).} Suites \texttt{F1}--\texttt{F4} and \texttt{R1}--\texttt{R3} promote static chemistry into time-reversible symplectic-unitary dynamics on periodic $\AKN$~$3/2$, open-ball Fresnel-crossover equipartition versus cavity revivals, and bulk-damped radiative three-core fusion cooling.
+  \item \emph{Autonomous and undriven free-wave resonant photofission (Sec.~\ref{sec:photofission}).} Suites \texttt{P1}--\texttt{P4} and closure probe \texttt{EC2} demonstrate dynamic bond softening, frequency-over-intensity dominance, polarization extinction, heavy-core $2\pi$ Rabi rescue, and bond scission driven by a $100\%$ undriven ($E_{\ext}\equiv 0$, $n=3.45$) resonant cavity standing wave.
+  \item \emph{Radiative multi-core self-assembly, Pauli phases, exact Dirac-sea audit, and chemical sorting (Sec.~\ref{sec:self_assembly}).} Suites \texttt{SA1}--\texttt{SA4} and closure probe \texttt{EC1} track six- and eight-core condensation, Pauli noble-gas freeze-out, exact $20$-pole Zolotarev positive/negative-band projection confirming $>99.84\%$ positive-band purity, monotonic sea-clean cooling at $M_{\mathrm{bulk}}=2.4$, capture-flash bursts, and exploratory heteronuclear $4A{+}4B$ ordering.
+\end{enumerate}
+
+All computations use dimensionless code units with flat-space light speed $c_0=\hbar=1$ and unit rhombohedral edge length $a_{\mathrm{edge}}=1$. Zero FFT libraries or spectral transforms appear anywhere in the $99$ tracked Python modules (\texttt{tests/audit\_repo.py}), and every headline number in prose, tables, and captions is verified directly against CSV ground truth by \texttt{verify\_manuscript\_numbers.py}.
+
+% ==============================================================================
+\section{Hybrid-Whitney K\"ahler--Dirac, Peierls $U(1)$ Maxwell, Ehrenfest, and Zolotarev Methods}
+\label{sec:methods}
+% ==============================================================================
+
+\subsection{Complexes, Real-Symmetric $S$-Frame Transform, Signed-Mass Defect Fields, and Spinless Occupancy}
+
+Open 3D AKN balls are generated by $6\mathrm{D}\to 3\mathrm{D}$ projection~\cite{kramer_neri_1984,duneau_katz_1985,ammann_1992} with canonical shift $\boldsymbol{\delta}=(0.013,0.017,0.019)$ and full orphan pruning at $R_{\mathrm{phys}}=4.2$ (\texttt{M1}--\texttt{M3}), $4.8$ (\texttt{C1}--\texttt{C4}), and $5.5$ (\texttt{R1}--\texttt{R2}), preserving exact coboundary nilpotency $d_1 d_0=0$ and $d_2 d_1=0$. Boundary-free dynamical simulations run on the periodic Fibonacci $3/2$ approximant $\AKN$~$3/2$~\cite{lindenbeck_2026_flagship} with $L_{\mathrm{box}}=7.206829$, cell/cochain counts $(N_0,N_1,N_2,N_3)=(576,1728,1728,576)$, total fermion dimension $N_{\mathrm{tot}}=4{,}608$, Euler characteristic $\chi=0$, and zero boundary faces.
+
+Metric-consistent Whitney mass matrices $M_p$ ($p=0,1,2,3$, with dual-volume lumped $M_0$ on $0$-forms following standard DEC~\cite{hirani_2003,desbrun_2005})~\cite{whitney_1957,bossavit_1988,arnold_falk_winther_2006} define the stable discrete signed-mass Hybrid-Whitney K\"ahler--Dirac Hamiltonian~\cite{kahler_1962,becher_joos_1982,banks_dothan_horn_1982,rabin_1982,leopardi_stern_2016,catterall_2018} on $\Psi\in C^0\oplus C^1\oplus C^2\oplus C^3$:
+\begin{equation}
+  H_M[m] = i\big(M_{\mathrm{flat}} D - D^T M_{\mathrm{flat}}\big) + \Gamma M_{m_c},
+  \label{eq:kd_ham}
+\end{equation}
+where $D$ collects the coboundaries $(d_0,d_1,d_2)$, $\Gamma=\mathrm{diag}(+I_0,-I_1,+I_2,-I_3)$ is the form-degree grading operator, and $M_{m_c}$ weights the cell-local blocks by the piecewise-smooth mass field $m_c$. At zero gauge field ($A=0$), the unitary degree-phase transform $S=\mathrm{diag}(I_0,-iI_1,I_2,-iI_3)$ maps $H_M[m]$ to a strictly real-symmetric operator $H_{\mathrm{real}}=S^\dagger H_M S$ with transformation residual $1.03\times 10^{-15}$ and Hermiticity error $0.00$, enabling exact shift-invert Lanczos eigensolves.
+
+Single-core profiles (\texttt{M1}, \texttt{R1}--\texttt{R2}) invert bulk mass smoothly via $m_c = M_{\mathrm{bulk}}\tanh[(|\mathbf{x}_c|-r_{\mathrm{brick}})/w]$, where $\mathbf{x}_c$ denotes the rhombohedral cell centroid, yielding a sterile gap ($|E|\ge M_{\mathrm{bulk}}=2.000$ with zero mid-gap states) in the absence of a defect. For all multi-core clusters---both open balls (\texttt{M2}--\texttt{M3}, \texttt{C1}--\texttt{C4}) and periodic $\AKN$~$3/2$ (\texttt{F}, \texttt{R3}, \texttt{P}, \texttt{SA}, \texttt{EC1}, \texttt{EC2})---we define spherical core indicators $f_k(\mathbf{x}_c)=\tfrac{1}{2}[1-\tanh((d(\mathbf{x}_c,\mathbf{c}_k)-r_k)/w)]$ (Euclidean distance on open balls, minimum-image torus distance on $\AKN$~$3/2$) and assemble the smooth multiplicative overlap profile
+\begin{equation}
+  m_c(\{\mathbf{c}_k\}) = M_{\mathrm{bulk}}\!\left[2\prod_{k=1}^{K}\Big(1 - f_k(\mathbf{x}_c)\Big) - 1\right],
+  \label{eq:mass_overlap}
+\end{equation}
+which bounds $m_c\in[-M_{\mathrm{bulk}},+M_{\mathrm{bulk}}]$ smoothly and yields $C^\infty$ analytic derivatives $\partial m_c/\partial\mathbf{c}_k$ (verified against central finite differences to $7.20\times 10^{-10}$).
+
+Throughout this study we adopt a \emph{spinless one-fermion-per-eigenstate occupancy convention} with no external spin-$1/2$ doubling: each distinct K\"ahler--Dirac eigenstate holds at most one fermion enforced by $M_A$-orthonormal Slater evolution. Consequently, $N_f=1$ occupies the symmetric bonding orbital (analogous to $\mathrm{H}_2^+$), $N_f=2$ fills both bonding and antibonding dimer levels (closed spinless $\mathrm{He}_2$ analog), and $N_f=4$ closes the four-state tetrahedral $a_1\oplus t_2$ shell (corresponding to doubled $2, 4, 8$ electron counts in spin-$1/2$ chemistry).
+
+\subsection{Peierls $U(1)$ Gauge Dressing, Midpoint Crank--Nicolson, and Zolotarev Projectors}
+
+Gauge coupling introduces cell-anchored Peierls $U(1)$ link phases $U_e=e^{-iqA_e}$~\cite{peierls_1933} parallel-transported along shortest cell-edge paths to canonical corner $0$ of each golden rhombohedron. For every cell $c$ and form degree $p\in\{1,2\}$, the cell-local Whitney mass blocks are gauge-dressed as $M_{p,c}(A)=U_c(A)^\dagger M_{p,c} U_c(A)$ (assembled into global $M_A$ and mass-weighted $M_{m_c}(A)$), while the coboundaries receive matching link phases $D_A$, yielding the Hermitian operator $H_M(A)=i(M_A D_A - D_A^\dagger M_A)+\Gamma M_{m_c}(A)$ and preserving local gauge covariance to $5.15\times 10^{-16}\text{--}7.56\times 10^{-16}$ across all open and periodic complexes.
+
+Working in the $M_A$-orthonormalized state $\tilde{\psi}=M_A^{1/2}\psi$ defines the strictly Hermitian Hamiltonian
+\begin{equation}
+  \tilde{H}(A) \equiv M_A^{-1/2} H_M(A) M_A^{-1/2},
+  \label{eq:htilde_def}
+\end{equation}
+whose fractional matrix powers $M_A^{\pm 1/2}$ are computed via Hale--Higham--Trefethen (HHT) elliptic Zolotarev rational expansions~\cite{hale_higham_trefethen_2008,chiu_hsieh_2002} ($14\text{--}18$ poles, relative accuracy $6.93\times 10^{-16}\text{--}2.27\times 10^{-15}$) evaluated by shifted-seed multishift conjugate gradient (CG)~\cite{jegerlehner_1996,frommer_maass_1999,van_den_eshof_2002}. For time-varying $M_A(t)$, each Crank--Nicolson step uses midpoint orthogonalization,
+\begin{equation}
+  \begin{aligned}
+    \tilde{\psi}^{n+1} ={}& M_{A,\mathrm{mid}}^{1/2}
+    \!\left(M_{A,\mathrm{mid}} + \tfrac{i\Delta t}{2}H_{\mathrm{mid}}\right)^{\!-1} \\
+    &\times\!\left(M_{A,\mathrm{mid}} - \tfrac{i\Delta t}{2}H_{\mathrm{mid}}\right)
+    M_{A,\mathrm{mid}}^{-1/2}\tilde{\psi}^n,
+  \end{aligned}
+  \label{eq:cn_midpoint}
+\end{equation}
+solved via GMRES ($\mathrm{rtol}=10^{-14}$ in \texttt{M3}, \texttt{R1}--\texttt{R3}, \texttt{SA}, \texttt{EC1}, \texttt{EC2}; $10^{-11}\text{--}10^{-12}$ in \texttt{P}), identically preserving $\|\tilde{\psi}\|_2=\|\psi\|_{M_A}=1$. The dielectric displacement is $D_1=\varepsilon_r M_1 E$ ($\varepsilon_r=1$ except $\varepsilon_r=n^2=11.9025$ in \texttt{EC2}), and basepoint-anchored vertex charge collects every cochain $j$ assigned to canonical vertex $b(j)=v$, $q\rho_v = \sum_{j:\,b(j)=v} q|\tilde{\psi}_j|^2$, neutralized against the static initial background $\rho_0=\rho(t=0)$ in Gauss's law $-(d_0^T D_1) - q(\rho-\rho_0)=0$. The exact adjoint Noether current $J_{\mathrm{dual},e}=-\partial\langle\tilde{\psi}|\tilde{H}(A)|\tilde{\psi}\rangle/\partial A_e$ matches finite differences to $9.53\times 10^{-8}$ (\texttt{M3}) / $1.70\times 10^{-7}$ (\texttt{R1}) and obeys discrete continuity $|\dd_t(q\rho)-d_0^T J|\le 5.77\times 10^{-17}$ (\texttt{M3}), $2.94\times 10^{-17}$ (\texttt{R1}), $5.12\times 10^{-17}$ (\texttt{R3}), $3.90\times 10^{-17}$ (\texttt{P}), and $1.04\times 10^{-17}$ instantaneous ($1.02\times 10^{-16}$ one-step Crank--Nicolson) in \texttt{SA}.
+
+For the Dirac-sea closure audits (\texttt{EC1}, \texttt{EC2}, and our post-audit check of \texttt{R2A}), we evaluate the exact spectral sign projector~\cite{neuberger_1998_overlap,neuberger_1998,chiu_hsieh_2002}
+\begin{equation}
+  \begin{aligned}
+    \Pi_\pm &= \tfrac{1}{2}\!\left[I \pm \tilde{H}\big(\tilde{H}^2\big)^{-1/2}\right], \\
+    P_- &= \frac{1}{N_f}\sum_{n=1}^{N_f}\|\Pi_-\tilde{\psi}_n\|_2^2,
+  \end{aligned}
+  \label{eq:zolotarev_proj}
+\end{equation}
+using $20$ HHT Zolotarev poles spanning $|E|\in[0.08,11.0]$ solved in the $M_A$ inner product via multishift CG ($\mathrm{tol}=10^{-13}$). On the \texttt{EC1} startup audit, the scalar rational error over $[0.08,11.0]$ is $1.13\times 10^{-13}$, a pure positive-band $A=0$ eigenstate gives $P_-=1.34\times 10^{-27}$, and a nonzero-$A$ multi-fermion state obeys partition-of-unity residual $4.44\times 10^{-16}$, cross-band orthogonality $3.43\times 10^{-16}$, and Hamiltonian energy-split error $2.66\times 10^{-15}$.
+
+\subsection{Ehrenfest Dynamics, Steric Exclusion, Radiation Sinks, and Bianchi Decoupling}
+
+Live nuclear trajectories evolve under mean-field Ehrenfest dynamics~\cite{born_oppenheimer_1927,ehrenfest_1927,hellmann_1937,feynman_1939,tully_1998} using symmetric Strang--Midpoint splitting~\cite{strang_1968}. The force on core $k$ sums the exact analytic Hellmann--Feynman force (FD-verified to $6.91\times 10^{-8}$ at $A=0$, $1.28\times 10^{-8}$ at $A\neq 0$ in \texttt{R3}, $3.25\times 10^{-8}$ in \texttt{P}, and $7.12\times 10^{-9}$ in \texttt{SA}) with a purely repulsive, short-range steric exclusion wall preventing core collapse,
+\begin{equation}
+  V_{\mathrm{steric}}(d_{ij}) = A_{\mathrm{rep}}\exp\!\left(-\frac{d_{ij}-d_{\mathrm{rep},ij}}{\lambda_{\mathrm{rep}}}\right),
+  \label{eq:steric}
+\end{equation}
+with $A_{\mathrm{rep}}=0.06$ and $\lambda_{\mathrm{rep}}=0.26$ everywhere and minimum-image distance $d_{ij}$ on periodic $\AKN$~$3/2$. For reproducibility, Suites \texttt{F1}--\texttt{F4}, \texttt{R3}, \texttt{P1}--\texttt{P4}, and \texttt{EC2} fix $d_{\mathrm{rep}}=1.95$ at homonuclear $r_{\mathrm{core}}=1.08$, whereas the multi-species self-assembly engines (\texttt{SA1}--\texttt{SA4}, \texttt{EC1}) scale $d_{\mathrm{rep},ij}=(1.90/2.16)(r_i+r_j)$ so homonuclear $r=1.08$ recovers $1.90$ (shifting the steric wall amplitude by $\exp(0.05/0.26)-1=21.2\%$ relative to $1.95$) while heteronuclear pairs ($r_A=1.12,r_B=0.88$) scale proportionally with radius. \emph{Zero} attractive inter-core potential appears anywhere, and $\alpha_C=0$ in every suite except the explicit fission sweep \texttt{F4}, which adds the $C^\infty$ periodic 3-torus softened Coulomb repulsion
+\begin{equation}
+  V_C = \sum_{i<j}\frac{\alpha_C}{\sqrt{\sum_{\mu=1}^{3}\!\left[\frac{L_{\mathrm{box}}}{\pi}\sin\!\left(\frac{\pi\Delta x_{ij,\mu}}{L_{\mathrm{box}}}\right)\right]^2 + \epsilon_c^2}},
+  \label{eq:torus_coulomb}
+\end{equation}
+with $\epsilon_c=1.0$ and minimum-image coordinate separation $\Delta x_{ij,\mu}$.
+
+Electromagnetic energy is removed exclusively through Maxwell degrees of freedom with \emph{strictly zero artificial core friction}:
+\begin{itemize}
+  \item In open-ball \texttt{R1}--\texttt{R2}, a cell-weighted SPD exterior absorbing Maxwell sponge ($r>4.3$, analogous to conductive absorbing layers~\cite{kosloff_kosloff_1986}) damps outgoing waves while keeping Gauss's law exact in the lossless interior ($r\le 4.3$).
+  \item On periodic $\AKN$~$3/2$ (\texttt{R3}, \texttt{SA1}--\texttt{SA4}, \texttt{EC1}), the Faraday update applies a transverse magnetic damping term $\dot{B}=-d_1 E-\gamma_{\rad}B$ that identically preserves both Gauss's law ($d_0^T D_1 + q(\rho-\rho_0)=0$) and $d_2 B=0$, logging dissipated energy $E_{\sink}=\int 2\gamma_{\rad} E_{\magsub}\,\dd t$. Because the fundamental $n=1$ torus mode has $\omega_{\mathrm{fund}}=0.894$, $\gamma_{\rad}=0.8\text{--}0.9$ corresponds to cavity quality factor $Q=\omega_{\mathrm{fund}}/\gamma_{\rad}=1.12\text{--}0.99$, so this operator acts strictly as a \emph{Gauss-preserving bulk magnetic damper} rather than open-space radiation. Crucially, evolving temporal-gauge $\dot{A}=-E$ alongside damped $\dot{B}=-d_1 E-\gamma_{\rad}B$ integrates $\dd_t(d_1 A - B)=\gamma_{\rad}B$ into an accumulated synthetic gauge curl $B_{\mathrm{gauge}}=d_1 A\neq B$: audited at $t_{\mathrm{end}}$, $\max|d_1 A-B|_\infty = 0.147$ ($\tfrac{1}{2}\Delta B^T M_2\Delta B = 0.0872$ vs.\ physical $E_B=0.00176$) in \texttt{R3C} ($t=21.6$), $0.475$ ($2.097$ vs.\ $E_B=0.00929$) in \texttt{SA1C} ($t=60$), and $0.763$ ($2.710$ vs.\ $E_B=0.00786$) in \texttt{SA2A} $N_f=1$ ($t=60$). We return to the spectral imprint of this gauge curl in Sec.~\ref{sec:self_assembly} and Sec.~\ref{sec:scope}.
+\end{itemize}
+
+Active bond counts in \texttt{SA1}--\texttt{SA4} and \texttt{EC1} use the hard radius-scaled cutoff $d_{\mathrm{cut},ij}=1.25(r_i+r_j)$. Late-stage ensemble averages are taken over $t\ge 10$ (\texttt{R3C}), $t\ge 35$ (\texttt{SA1}, \texttt{SA2}, \texttt{EC1}), and $t\ge 40$ (\texttt{SA3}, \texttt{SA4}). Governing parameters across suites are: \texttt{M1}--\texttt{M3} ($R_{\mathrm{phys}}=4.2, M_{\mathrm{bulk}}=2.0$ [\texttt{M1}] / $1.6$ [\texttt{M2}--\texttt{M3}], $w=0.30, r_{\mathrm{brick}}=1.6$); \texttt{C1}--\texttt{C4} ($R_{\mathrm{phys}}=4.8, M_{\mathrm{bulk}}=1.6, w=0.30, r_0=1.12$); \texttt{F1}--\texttt{F4} ($\AKN$~$3/2, M_{\mathrm{bulk}}=1.6, w=0.40, r_{\mathrm{core}}=1.08, d_{\mathrm{rep}}=1.95, M_{\mathrm{core}}=1.0$ [\texttt{F1}--\texttt{F3}] / $6.0$ [\texttt{F4}]); \texttt{R1}--\texttt{R2} ($R_{\mathrm{phys}}=5.5, M_{\mathrm{bulk}}=2.6$ [\texttt{R1B/C}, \texttt{R2}] / $1.6$ [\texttt{R1A}], $r_{\mathrm{cav}}=2.4, r_{\mathrm{sponge}}=4.3$); \texttt{R3} ($\AKN$~$3/2, M_{\mathrm{bulk}}=1.6, M_{\mathrm{core}}=1.0, q_{\rad}=3.0, \gamma_{\rad}=0.8$); \texttt{P1}--\texttt{P4} ($\AKN$~$3/2, M_{\mathrm{bulk}}=1.6, M_{\mathrm{core}}=12.0$ [\texttt{P1}--\texttt{P4} std] / $25{,}000$ [\texttt{P3B} heavy]); \texttt{EC2} ($\AKN$~$3/2, n=3.45, \varepsilon_r=11.9025, M_{\mathrm{bulk}}=1.6, M_{\mathrm{core}}=1.0, q=2.0, E_{\ext}\equiv 0$); \texttt{SA1}--\texttt{SA4} ($\AKN$~$3/2, M_{\mathrm{bulk}}=1.6, M_{\mathrm{core}}=2.5, r_k=1.05$ [$K{=}4$], $1.00$ [$K{=}6$], $0.95$ [$K{=}8$], $1.12/0.88$ [$4A{+}4B$], $q_{\eff}=3/\sqrt{N_f}, \gamma_{\rad}=0.9$); and \texttt{EC1} ($\AKN$~$3/2, M_{\mathrm{bulk}}\in\{1.6,2.4\}, M_{\mathrm{core}}=2.5$ in \texttt{EC1B}, $\gamma_{\rad}=0.9$ for $q_{\rad}>0$).
+
+% ==============================================================================
+\section{Domain-Wall Shells, Covalent Tunneling, Near-Field Dipole Radiation, and Emergent Chemistry (\texttt{M1}--\texttt{M3}, \texttt{C1}--\texttt{C4})}
+\label{sec:mortar_chem}
+% ==============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig1_brick_mortar_and_emergent_chemistry.png}
+  \caption{Microscopic signed-mass domain-wall shells, covalent tunneling, near-field dipole radiation, and static multi-core emergent chemistry on open pruned 3D Hybrid-Whitney AKN balls (\texttt{M1}--\texttt{M3}, \texttt{C1}--\texttt{C4}). (a) Two-brick binding curves for $N_f=1$ bonding ($\Delta E_1$) and $N_f=2$ filled ($\Delta E_2$) states showing attraction strictly from overlapping mid-gap wavefunctions, with inset semilog tunnel splitting $\Delta\omega(d)=E_{\mathrm{anti}}-E_{\mathrm{bond}}$ ($\xi=0.873$, $R^2=0.9996$) and \texttt{M1} shell, taste-triplet ($0.16\%$), orbital $1p$-triplet ($0.25\%$), and bridge annotations. (b) Live cell-anchored Peierls $U(1)$ Maxwell radiation $E_{\EM}(t)$ following a near-field dipole tether snap across $q\in[0,0.75]$ versus the silent ground control ($1.60\times 10^{-28}$), with inset Larmor $q^2$ fit ($R^2=0.99976$). (c) Three-core bond-angle curve showing $D_{3h}$ ($60^\circ$) equilibrium at $N_f=1$ versus pseudo-Jahn--Teller bending to $75^\circ$ ($+38.2\%$ gain) at $N_f=2$, with inset four-core isomer HOMO--LUMO gaps highlighting the tetrahedral $T_d$ magic shell ($21.2\times$ over linear). (d) Three-core reactive capture potential $V_{\mathrm{react}}(h)$ contrasting exothermic $N_f=1$ approach ($-0.114$ at $D_{3h}$) against $N_f=2$ screening and the $N_f=3$ Pauli repulsion wall, with inset Voronoi real-space charge transfer $\Delta Q_0$ and dipole moment $p_x$ versus size mismatch $\Delta r$.}
+  \label{fig:mortar_chem}
+\end{figure*}
+
+\subsection{Jackiw--Rebbi Shell Binding, Taste Splitting vs.\ Orbital $1p$, Tunneling Bridge, and Larmor Tether Snap (\texttt{M1}--\texttt{M3})}
+
+On the pruned $R_{\mathrm{phys}}=4.2$ AKN ball (\texttt{M1}, Fig.~\ref{fig:mortar_chem}(a)), a sterile uniform bulk mass $m_c=+2.0$ leaves zero states inside $|E|<2.000$. Introducing a single spherical sign-inversion defect ($r_{\mathrm{brick}}=1.6, w=0.30$) binds Jackiw--Rebbi surface shells~\cite{jackiw_rebbi_1976}. Because the continuum 3D K\"ahler--Dirac operator carries a four-fold taste multiplicity ($H_{\KD}\simeq I_2\otimes H_{\mathrm{Dirac}}$, decomposing a spherical $1s$ shell as $1\oplus 3$ under spatial form rotations~\cite{becher_joos_1982,banks_dothan_horn_1982}), auditing the lowest eight positive eigenvalues distinguishes lattice taste splitting from true orbital angular momentum cleanly:
+\begin{itemize}
+  \item \emph{Mode $\#0$ ($1s$ singlet):} $E=0.6326$, form weights $(f_0,f_1,f_2,f_3)=(0.628,0.367,0.005,0.000)$, $90.76\%$ localized within $|r-1.6|<0.75$, and $|\langle 0|\mathbf{r}|0\rangle_0|=0.0036$.
+  \item \emph{Modes $\#1\text{--}\#3$ (taste-split $1s$ triplet):} $E=0.7314, 0.7321, 0.7325$ (mean $0.7320$, fractional spread $0.160\%$), shifted by $\Delta E_{\mathrm{taste}}=0.0994$ (broken by finite edge length $a_{\mathrm{edge}}=1$ and lumped $M_0$ vs.\ consistent $M_{1,2}$), with vanishing $0$-form weight $f_0=0.0002$, $(f_1,f_2,f_3)\approx(0.315,0.578,0.107)$, $95.2\%$ shell localization, and dipole-dark 0-form overlaps $|\langle 0|\mathbf{r}|i\rangle_0|=0.0011\text{--}0.0023$.
+  \item \emph{Modes $\#4\text{--}\#6$ (true dipole-active orbital $1p$ triplet):} $E=1.2641, 1.2664, 1.2672$ (mean $1.2659$, fractional spread $0.245\%$), substantial $0$-form character $f_0=0.466\text{--}0.475$, $(f_1,f_2,f_3)\approx(0.325,0.203,0.002)$, $87.5\%\text{--}88.0\%$ shell localization, and strong dipole matrix elements $|\langle 0|\mathbf{r}|i\rangle_0|=0.509\text{--}0.515$ (full-cochain $0.741\text{--}0.746$).
+  \item \emph{Mode $\#7$ (first taste partner of $1p$):} $E=1.3632$, $f_0=0.0024$, $(f_1,f_2,f_3)=(0.246,0.637,0.114)$, dipole-dark ($0.029$).
+\end{itemize}
+Sweeping $r_{\mathrm{brick}}\in[1.0,2.2]$ follows the curvature confinement scaling $E_0\approx a/r_{\mathrm{brick}}+b$ with discrete slope $a=2.494$ ($R^2=0.978$), steeper than the continuum radial Dirac slope ($\approx 1.142$) because of discrete Whitney stiffness and finite-width cell averaging at $a_{\mathrm{edge}}=1$.
+
+Placing two defects at separation $d\in[1.8,4.2]$ (\texttt{M2}, Fig.~\ref{fig:mortar_chem}(a)) generates one-fermion molecular-orbital covalent bonding ($\mathrm{H}_2^+$/Hund--Mulliken analog~\cite{hund_1927}) purely from kinetic overlap of their mid-gap shells: occupying the symmetric bonding state yields $\Delta E_{\mathrm{bind}}=-0.1902$ at $d=1.8$, whereas filling both bonding and antibonding levels ($N_f=2$, spinless $\mathrm{He}_2$ analog) suppresses net binding sharply to $-0.0502$. Across $d\ge 2.3$, the bonding--antibonding tunnel splitting decays exponentially as $\exp(-d/\xi)$ with localization length $\xi=0.873$ ($R^2=0.9996$). At $d=2.4$ ($\Delta\omega=0.1974$), the symmetric state concentrates $6.32\times$ higher probability density on the inter-core mid-plane than the nodal antibonding state---a direct geometric covalent bridge.
+
+Promoting the two-brick complex into live coupled Maxwell--K\"ahler--Dirac dynamics (\texttt{M3}, Fig.~\ref{fig:mortar_chem}(b)) probes the deeply near-field inductive regime ($R_{\mathrm{phys}}/\lambda_0=0.132$ at $\Delta\omega=0.1974$, $\lambda_0=31.83$). An excited coherent superposition oscillates at the spectral gap frequency ($0.267\%$ deviation from $\Delta\omega$ via zero-FFT cosine/sine least-squares fitting) and radiates electromagnetic energy obeying Larmor $q^2$ scaling~\cite{larmor_1897} ($R^2=0.99976$ across $q\in\{0,0.25,0.50,0.75\}$). At $q=0.50$, $E_{\EM}(12)=8.434\times 10^{-3}$ with $31.0\%$ entering the exterior shell $r>2.4$, while the stationary ground-state control remains silent at $E_{\EM}=1.60\times 10^{-28}$. At peak coupling $q=0.75$, Gauss's law holds to $7.76\times 10^{-15}$, $|d_2 B|\le 4.16\times 10^{-17}$, $M_A$-norm drift to $7.08\times 10^{-14}$, and total energy drift to $4.78\times 10^{-5}$.
+
+\subsection{Pseudo-Jahn--Teller Bending, Tetrahedral Magic Shell, Polar Transfer, and Capture PES (\texttt{C1}--\texttt{C4})}
+
+Extending the open-ball complex to $R_{\mathrm{phys}}=4.8$ tests multi-core chemistry directly without empirical binding potentials (Fig.~\ref{fig:mortar_chem}(c)--(d)):
+\begin{itemize}
+  \item \emph{Three-core lattice-perturbed / pseudo-Jahn--Teller bending and saturation (\texttt{C1}).} At $N_f=1$, the equilateral $D_{3h}$ triangle ($\theta=60^\circ$) minimizes energy, with the aperiodic quasicrystal splitting the degenerate $e'$ doublet by $8.35\times 10^{-3}$. Adding a second fermion ($N_f=2$) drives lattice-perturbed / pseudo-Jahn--Teller bending~\cite{jahn_teller_1937,bersuker_2006} to $\theta=75^\circ$, deepening binding from $-0.1805$ to $-0.2494$ (gain $0.0689$, $+38.2\%$---an $8.3\times$ larger stabilization than the $8.35\times 10^{-3}$ lattice split), while linear geometry ($\theta=180^\circ$) yields a $1{+}1{+}1$ ladder (splitting $0.1751$). Comparing equilateral trimer binding against three isolated pairs quantifies non-additive three-body saturation: the ratio drops to $0.556$ ($d=2.1$), $0.606$ ($d=2.4$, repulsive gap $\Delta E_{3\mathrm{b}}=+0.1960$), and $0.691$ ($d=3.3$).
+  \item \emph{Four-core tetrahedral magic shell (\texttt{C2}).} Across four $4$-core isomers at $N_f=4$, the regular tetrahedron ($T_d$) sits deepest at $\Delta E_4=-1.2911$, ahead of rhombus ($D_{2h}$, $-1.2310$), square ($D_{4h}$, $-1.0855$), and linear chain ($D_{\infty h}$, $-0.4931$). Closure of the tetrahedral $a_1\oplus t_2$ shell---the discrete analog of electronic shell closure in metal clusters~\cite{knight_1984,ekardt_1984,baletto_ferrando_2005}---opens a $0.3890$ HOMO--LUMO gap ($21.2\times$ wider than the linear chain's $0.0184$, with $1.66\%$ $t_2$ triplet spread).
+  \item \emph{Heteronuclear Voronoi real-space charge transfer (\texttt{C3}).} Breaking size symmetry ($r_A=r_0+\Delta r/2, r_B=r_0-\Delta r/2, \Delta r\in[0,0.64]$) drives continuous real-space Voronoi charge transfer~\cite{fonseca_guerra_2004} from the smaller to the larger core due to its deeper $1/r$ confinement well (distinct from LCAO-MO Mulliken partitioning). At $(r_A,r_B)=(1.44,0.80)$, the bonding state transfers $\Delta Q_0=+0.6068$ (antibonding $\Delta Q_1=-0.6130$), induces dipole moment $p_x=0.9828$, and shifts binding from covalent ($-0.1575$ at $\Delta r=0$, $\Delta Q_0=-0.0139$) toward the ionic localization limit ($-0.0337$).
+  \item \emph{Three-core reactive capture PES (\texttt{C4}).} Bringing a third core perpendicularly toward a dimer produces an exothermic $N_f=1$ capture channel ($V_1=-8.92\times 10^{-3}$ at $h=3.60$, $-0.1143$ at the $D_{3h}$ equilibrium $h=2.08$, and $-0.1583$ at $h=1.20$). At $N_f=2$, Pauli exclusion nearly flattens the $D_{3h}$ approach ($V_2=-5.76\times 10^{-4}$), and at $N_f=3$ it erects a repulsive core wall peaking at $V_3=+0.0179$.
+\end{itemize}
+
+% ==============================================================================
+\section{Live Ehrenfest Fusion--Fission and Semiclassical Radiative Cooling (\texttt{F1}--\texttt{F4}, \texttt{R1}--\texttt{R3})}
+\label{sec:fusion_cooling}
+% ==============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig2_live_fusion_fission_and_farfield_cooling.png}
+  \caption{Live Ehrenfest fusion--fission dynamics on periodic $\AKN$~$3/2$ and open-ball/periodic semiclassical radiative cooling (\texttt{F1}--\texttt{F4}, \texttt{R1}--\texttt{R3}). (a) Three-core bisector trajectories contrasting exothermic $N_f=1$ capture ($h_{\min}=1.31$), $N_f=2$ Pauli rebound ($\Delta h=0.85$), and $N_f=3$ target-dimer dissociation (dashed, $d_{12}^{\max}=3.60$), with inset \texttt{F1} dimer breathing ($T=7.92$). (b) Attraction-free $1s^*$ antibonding photofission snap (\texttt{F3B}, $\alpha_C=0$) and four-core $4\to 2+2$ tetrahedral fission across $\alpha_C\in\{0.0,0.7,1.3\}$ (\texttt{F4}, Pauli orth.\ $1.04\times 10^{-14}$), with inset static fission barrier $\Delta E(s)$. (c) Open-ball upper-level population $P_{\mathrm{high}}(t)$ comparing irreversible semiclassical sponge decay (\texttt{R2A}, $r>4.3$), PEC cavity Rabi revivals (\texttt{R2B}, $r_{\mathrm{cav}}=2.4$), and silent ground control (\texttt{R2C}), with inset far-zone magnetic energy share $f_{\magsub}$ progressing from near-field (\texttt{R1A}) to Fresnel-crossover equipartition (\texttt{R1C}, $0.479$). (d) Bulk-damped gauge-covariant radiative three-core fusion cooling on $\AKN$~$3/2$ (\texttt{R3C}, $\Delta E_{\mathrm{cl}}=-0.0439$, $E_{\sink}=0.0330$, Gauss $3.0\times 10^{-14}$, zero core friction) versus uncooled (\texttt{R3A}) and closed-cavity (\texttt{R3B}) controls, with inset triangle asymmetry damping $\sigma_d(t)$ ($0.346\times$).}
+  \label{fig:fusion_cooling}
+\end{figure*}
+
+\subsection{Boundary-Free Fusion, Pauli Rebound, and Bohr--Wheeler-Like $4\to 2+2$ Fission (\texttt{F1}--\texttt{F4})}
+
+Eliminating open boundaries on periodic $\AKN$~$3/2$ validates reversible symplectic-unitary Ehrenfest mechanics prior to any reaction: $20{+}20$ forward-backward steps recover positions to $8.88\times 10^{-16}$, velocities to $2.18\times 10^{-10}$, spinors to $8.31\times 10^{-15}$, and norm orthogonality to $1.33\times 10^{-15}$; four separated torus octants agree in $1s$ energy within $0.126\%$ spread ($0.051\%$ RMS); and the 1D dimer force-balance root sits at $d_{\eq}=2.203$.
+
+Released from $d(0)=2.75$, a single-fermion dimer (\texttt{F1}, Fig.~\ref{fig:fusion_cooling}(a) inset) executes coherent breathing across $d\in[2.043,2.750]$ with period $T_{\mathrm{vib}}=7.92$ ($2.65$ cycles over $t=21.0$), relative energy drift $6.33\times 10^{-5}$, norm error $1.35\times 10^{-14}$, and minimum Born--Oppenheimer fidelity $0.944$. Launching a third core toward an equilibrated dimer (\texttt{F2}, Fig.~\ref{fig:fusion_cooling}(a)) splits three reaction channels strictly by fermion filling: $N_f=1$ fuses exothermically into a vibrating triangle ($h_{\min}=1.309$, final bonds $2.280/2.461$, fidelity $0.871$); $N_f=2$ hits a repulsive Pauli turning point at $h_{\min}=2.319$ and rebounds outward by $\Delta h=0.854$ (to $3.173$) while keeping the target dimer bound ($d_{12}^{\max}=2.533$); and $N_f=3$ collapses the third core ($h_{\min}=0.524$) while dissociating the target dimer to $d_{12}^{\max}=3.599$ (Pauli orthogonality $1.31\times 10^{-13}$).
+
+Instantaneously promoting a bound dimer from $1s$ to antibonding $1s^*$ ($\Delta E_{\mathrm{exc}}=0.2757$, $\alpha_C=0$; \texttt{F3}, Fig.~\ref{fig:fusion_cooling}(b)) snaps the cores apart solely by kinetic-node pressure to unwrapped $d_{\mathrm{end}}=3.810$ (slightly beyond the half-box length $L_{\mathrm{box}}/2=3.603$, so periodic-image wrapping enters at late time; peak recoil KE $0.0441$, energy drift $6.40\times 10^{-5}$, norm error $7.44\times 10^{-15}$), while the $1s$ control remains locked within $0.0153$ of $d_{\eq}$. Finally, turning on the softened torus Coulomb coupling $\alpha_C$ [Eq.~\eqref{eq:torus_coulomb}] on the $N_f=4$ closed-shell tetrahedron (magic gap $0.3956, M_{\mathrm{core}}=6.0$, quadrupole kick $T_{\kin}(0)=0.5292$; \texttt{F4}, Fig.~\ref{fig:fusion_cooling}(b)) realizes a discrete Bohr--Wheeler-like charged-cluster fission threshold~\cite{bohr_wheeler_1939,saunders_1990}: defining elongation coordinate $s$ as the symmetric pair-separation stretch and $d_{\mathrm{pair}}$ as the daughter-dimer center-of-mass separation, the static barrier equals $T_{\kin}(0)$ at $\alpha_{\crit,\mathrm{dyn}}=0.2894$ (barrier vanishes at $\alpha_{\crit,\mathrm{stat}}=2.380$). Live evolution yields bound oscillation at $\alpha_C=0.0$ ($d_{\mathrm{pair,end}}=1.667$), saddle dwell at $\alpha_C=0.7$ ($3.297$), and clean $4\to 2+2$ binary scission at $\alpha_C=1.3$ ($d_{\mathrm{pair,end}}=4.817$, again past $L_{\mathrm{box}}/2=3.603$ under periodic wrapping), leaving both daughter dimers intact ($d_{01}=2.203, d_{23}=2.378$) with four-fermion Pauli orthogonality $1.04\times 10^{-14}$, minimum Born--Oppenheimer fidelity $0.790$, and energy drift $2.80\times 10^{-5}$.
+
+\subsection{Fresnel-Crossover Equipartition, Semiclassical Cavity Control, and Damped Cooling (\texttt{R1}--\texttt{R3})}
+
+On the larger pruned open ball $R_{\mathrm{phys}}=5.5$ ($c_{\AKN}=1.132$, exterior conductive sponge $r>4.3$~\cite{kosloff_kosloff_1986}), \texttt{R1} (Fig.~\ref{fig:fusion_cooling}(c) inset) tracks the transition from reactive near-field induction to radiating dipole fields across three frequencies: slow two-brick oscillation (\texttt{R1A}, $\Delta\omega=0.209$) remains electric-dominated ($f_{\magsub}=0.128$), intermediate optical excitation (\texttt{R1B}, $\Delta\omega=0.656$) reaches $f_{\magsub}=0.276$ ($R^2=0.955$ Hertzian $\sin^2\theta$), and the high-frequency cross-gap snap (\texttt{R1C}, $\Delta\omega=1.607$) climbs to $f_{\magsub}=0.479$, front speed $v_{\mathrm{front}}=1.020c$, Hertzian fit $R^2=0.916$ ($3.57\times$ equator-to-pole contrast), $E_{\mathrm{abs}}=1.24\times 10^{-3}$, Gauss error $2.85\times 10^{-15}$, and $|d_2 B|\le 2.26\times 10^{-17}$. Distinguishing vacuum wavelength $\lambda_0=2\pi/\Delta\omega=3.910$ from the discrete lattice wavelength $\lambda_{\AKN}=2\pi c_{\AKN}/\Delta\omega=4.425$ gives $r_{\mathrm{sponge}}/\lambda_{\AKN}=0.972$, framing \texttt{R1C} accurately as the \emph{near-to-radiative-zone (Fresnel) crossover} with discrete dispersion at $\sim 4.4$ edges per wavelength.
+
+Replacing the open sponge by a spherical PEC mirror at $r_{\mathrm{cav}}=2.4$ (\texttt{R2}, Fig.~\ref{fig:fusion_cooling}(c)) demonstrates semiclassical Maxwell--Dirac radiation-reaction and classical-LDOS cavity control~\cite{crisp_jaynes_1969,jaynes_cummings_1963,chen_2019_ehrenfest_r} (the quantized-field counterparts are cavity-QED Purcell enhancement and suppression~\cite{purcell_1946,haroche_kleppner_1989}). Specifically, \texttt{R2} initializes the cross-gap mid-gap dipole superposition $\psi(0)=\sqrt{0.75}|1s(+)\rangle+\sqrt{0.25}|1p(-)\rangle$ between $1s(+)$ ($E=+0.7879$) and the bound negative-energy mid-gap partner $1p(-)$ ($E=-0.8191$, $\Delta\omega=1.6070<2M_{\mathrm{bulk}}=5.2$), so raw $\langle H_M\rangle$ begins at $E_{\KD}(0)=0.75(+0.7879)+0.25(-0.8191)=+0.3862$. In open-ball \texttt{R2A} ($t_{\mathrm{end}}=13.8$), raw $E_{\KD}$ decays irreversibly from $+0.3862$ to $-0.0369$ ($\Delta E_{\KD}=-0.4231$), transferring energy into remaining interior EM fields still transiting or quasi-trapped inside $r\le 4.3$ ($E_{\EM,\mathrm{int}}=0.3338$: $E_{\mathrm{elec,int}}=0.1367, E_{\mathrm{mag,int}}=0.1971$) and sponge absorption ($E_{\mathrm{abs}}=0.0890$), closing the ledger $-0.0369+0.3338+0.0890=+0.3859$ vs.\ $+0.3862$ ($|\Delta E_{\led}|=2.99\times 10^{-4}$). An exact $20$-pole Zolotarev sign projection plus dressed eigendecomposition on \texttt{R2A}'s final state ($\min|E|=0.763, \max|E|=7.35$) shows $P_-$ rising from $0.250$ to $0.551$ ($E_{\KD,+}=+0.440, E_{\KD,-}=-0.482$, split residual $4.83\times 10^{-14}$), with $96.2\%$ ($0.530/0.551$) occupying the bound negative-energy mid-gap quartet ($E\approx -0.77$ to $-0.87$) and only $2.1\%$ across higher/bulk negative modes---confirming physical cross-gap decay toward the $-0.8191$ lower state rather than continuum sea runaway. In contrast, PEC-enclosed \texttt{R2B} traps the field ($E_{\EM,\mathrm{int}}=0.1821$: $E_{\mathrm{elec}}=0.0908, E_{\mathrm{mag}}=0.0913, E_{\mathrm{abs}}=0$) and sustains coherent Rabi revivals (amplitude $0.156, E_{\KD,\mathrm{end}}=+0.2040$), while the pure $|1p(-)\rangle$ ground control \texttt{R2C} ($E_{\KD}=-0.8191$) emits only $E_{\EM,\max}=1.64\times 10^{-26}$ ($E_{\mathrm{abs}}=2.61\times 10^{-28}$).
+
+On periodic $\AKN$~$3/2$ (\texttt{R3}, Fig.~\ref{fig:fusion_cooling}(d)), switching on Peierls $U(1)$ coupling ($q_{\rad}=3.0$) and the Gauss-preserving bulk magnetic damper ($\gamma_{\rad}=0.8, Q=1.12$) irreversibly cools the vibrating three-core fusion product ($\Delta E_{\mathrm{cl}}=-0.0439, E_{\sink}=0.0330, E_{\EM,\mathrm{end}}=0.0107$, ledger imbalance $2.65\times 10^{-4}$), cutting peak $d_{12}$ from $3.471$ (\texttt{R3A}) to $2.859$, reducing late core KE from $0.0103$ to $0.00803$, and damping triangle asymmetry $\sigma_d\equiv\mathrm{std}(d_{12},d_{13},d_{23})$ to $0.346\times$ the uncooled control (Gauss $3.02\times 10^{-14}, |d_2 B|\le 1.39\times 10^{-17}$, zero core friction).
+
+\begin{table*}[t]
+  \caption{Consolidated summary of open-ball domain-wall shells, emergent chemistry, live Ehrenfest fusion--fission, and semiclassical radiative cooling (\texttt{M1}--\texttt{M3}, \texttt{C1}--\texttt{C4}, \texttt{F1}--\texttt{F4}, \texttt{R1}--\texttt{R3}; audited from \texttt{outputs/emergent\_matter/*.csv}). \texttt{Exp M4} is excluded as part of the separate horizon-physics lineage.}
+  \label{tab:static_optics}
+  \begin{ruledtabular}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{0.95}
+  \begin{tabular}{@{}p{0.088\textwidth}p{0.282\textwidth}p{0.305\textwidth}p{0.275\textwidth}@{}}
+    Suite & Metric / Observable & Audited Value & Note / Invariant \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(a) Domain-wall shells, covalent tunneling, and near-field dipole radiation on open AKN ball ($R_{\mathrm{phys}}=4.2$, \texttt{M1}--\texttt{M3})}} \\
+    \midrule
+    \texttt{M1} & $1s$ $E_0$, loc.; taste-3 / $1p$ spreads & $0.6326$; $90.76\%$; $0.160\%$ / $0.245\%$ & $\Delta E_{\mathrm{taste}}=0.0994$; $S$-resid.\ \mbox{$1.03\times 10^{-15}$} \\
+    \texttt{M1} & Jackiw--Rebbi $a/r_{\mathrm{brick}}+b$ fit & $a=2.494$, $R^2=0.978$ & Continuum $\approx 1.142$; $r_{\mathrm{brick}}\in[1.0,2.2]$ \\
+    \texttt{M2} & $\Delta E_{\mathrm{bind}}$ ($N_f{=}1$ / $N_f{=}2$ at $d=1.8$) & $-0.1902 / -0.0502$ & 1-fermion MO ($\mathrm{H}_2^+$/spinless $\mathrm{He}_2$) \\
+    \texttt{M2} & Tunneling $\xi$; bridge ratio ($d=2.4$) & $\xi=0.873$ ($R^2=0.9996$); $6.32\times$ & $\Delta\omega=0.1974$ \\
+    \texttt{M3} & Larmor $q^2$ $R^2$; $\omega$ err.; silent ctrl & $0.99976$; $0.267\%$; \mbox{$1.60\times 10^{-28}$} & $R_{\mathrm{phys}}/\lambda_0=0.132$; Gauss \mbox{$7.76\times 10^{-15}$} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(b) Static multi-core emergent chemistry on open AKN ball ($R_{\mathrm{phys}}=4.8$, \texttt{C1}--\texttt{C4})}} \\
+    \midrule
+    \texttt{C1} & pseudo-JT ($N_f{=}2$: $60^\circ\to 75^\circ$); 3-body sat. & $+38.2\%$ ($-0.1805\to -0.2494$); $0.606$ & $e'$ split \mbox{$8.35\times 10^{-3}$}; $\Delta E_{3\mathrm{b}}=+0.1960$ \\
+    \texttt{C2} & $T_d$ magic gap / linear gap; $t_2$ spread & $0.3890 / 0.0184$ ($21.2\times$); $1.66\%$ & $\Delta E_4=-1.2911$ deepest isomer \\
+    \texttt{C3} & Voronoi $\Delta Q_0$, $\Delta Q_1$, $p_x$ at $(1.44,0.80)$ & $+0.6068, -0.6130, 0.9828$ & Covalent $-0.1575\to$ ionic $-0.0337$ \\
+    \texttt{C4} & Capture $V_1(2.08)$, $V_2(2.08)$, $V_3^{\max}$ & $-0.1143$, \mbox{$-5.76\times 10^{-4}$}, $+0.0179$ & Exothermic vs.\ Pauli wall \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(c) Live Ehrenfest fusion--fission on boundary-free periodic $\AKN$~$3/2$ ($L_{\mathrm{box}}=7.206829$, $\chi=0$, \texttt{F1}--\texttt{F4})}} \\
+    \midrule
+    \texttt{F-init} & 20+20 rev.\ ($x,v,\psi$); octant spread & \mbox{$8.88\times 10^{-16}$}, \mbox{$2.18\times 10^{-10}$}, \mbox{$8.31\times 10^{-15}$} & $0.126\%$ spread; $d_{\eq}=2.203$ \\
+    \texttt{F1} & Dimer breathing period; drift; BO fid. & $T=7.92$; \mbox{$6.33\times 10^{-5}$}; $0.944$ & $d\in[2.043,2.750]$ \\
+    \texttt{F2} & $N_f{=}1$ $h_{\min}$; $N_f{=}2$ $\Delta h$; $N_f{=}3$ $d_{12}^{\max}$ & $1.309$; $0.854$; $3.599$ & Pauli orth $\le$\mbox{$1.31\times 10^{-13}$} \\
+    \texttt{F3} & $1s^*$ snap $d_{\mathrm{end}}$ ($\alpha_C=0$); ctrl dev. & $3.810$; $0.0153$ & $\Delta E_{\mathrm{exc}}=0.2757$; orth \mbox{$7.44\times 10^{-15}$} \\
+    \texttt{F4} & $4\to 2{+}2$ $\alpha_{\crit}$; $\alpha_C{=}1.3$ $d_{\mathrm{end}}$; daughters & $0.289$; $4.817$; $2.203/2.378$ & Pauli orth \mbox{$1.04\times 10^{-14}$}; fid.\ $0.790$ \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(d) Fresnel-crossover equipartition, semiclassical cavity decay, and damped fusion cooling (\texttt{R1}--\texttt{R3})}} \\
+    \midrule
+    \texttt{R1} & Far-zone $f_{\magsub}$ (\texttt{R1A}$\to$\texttt{R1B}$\to$\texttt{R1C}) & $0.128\to 0.276\to 0.479$ & $v_{\mathrm{front}}=1.020c$; Hertz $R^2=0.916$ ($3.57\times$) \\
+    \texttt{R2} & Open $E_{\mathrm{abs}}$ / $E_{\EM,\mathrm{int}}$; PEC rev.; ctrl & $0.0890$ / $0.3338$; $0.156$; \mbox{$1.64\times 10^{-26}$} & $P_-:0.250\to 0.551$ ($96.2\%$ mid-gap) \\
+    \texttt{R3C} & $\Delta E_{\mathrm{cl}}$, $E_{\sink}$, $\sigma_d$ ratio, late $T_{\kin}$ & $-0.0439$, $0.0330$, $0.346$, $0.00803$ & Gauss \mbox{$3.02\times 10^{-14}$}; $Q=1.12$ damper \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+% ==============================================================================
+\section{Autonomous Resonant Photofission and Undriven Free-Wave Dissociation (\texttt{P1}--\texttt{P4}, \texttt{EC2})}
+\label{sec:photofission}
+% ==============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig3_autonomous_and_freewave_photofission.png}
+  \caption{Autonomous laser-driven and $100\%$ undriven free-wave resonant photofission on periodic $\AKN$~$3/2$ (\texttt{P1}--\texttt{P4}, \texttt{EC2}). (a) Action spectrum showing peak separation $d_{\mathrm{unw}}^{\max}$ vs.\ $\omega_L/\omega_0$ at $1\times$ fluence along $\mathbf{e}_\parallel$ (bond-softening peak $9.24$ at $0.55\,\omega_0$, static $1.00\,\omega_0$ falloff, blue cutoff $2.21$), overlaid with high-fluence blue controls ($3.81\times$ and $5.92\times$) and orthogonal $\mathbf{e}_\perp$ ($123.9\times$ dipole lockout). (b) Pulse-area threshold curve ($\Theta_{\crit}=0.524\pi$, $M_{\mathrm{core}}=12.0$) with inset heavy-core ($M_{\mathrm{core}}=25{,}000$) coherent $2\pi$ Rabi rescue suppressing recoil by $28.3\times$ ($1\pi$ fission $4.02$ vs.\ $2\pi$ bound $2.55$). (c) Strictly undriven ($E_{\ext}\equiv 0$, $n=3.45$, $q=2.0$) free-wave scattering: resonant $\mathbf{e}_\parallel$ (\texttt{EC2A}, $5.59$) dissociates the dimer, whereas $2\times$-energy off-resonant (\texttt{EC2B}, $2.32$), orthogonal (\texttt{EC2C}, $2.49$), and silent (\texttt{EC2D}, $2.195$) controls stay bound. (d) Closed energy-transfer ledger for undriven \texttt{EC2A} ($\Delta E_{\EM}=-0.1618$ mirroring $\Delta E_{\mathrm{matter}}=+0.1619$, $|\Delta E_{\led}|=1.40\times 10^{-4}$, $P_-=0.026\%$, Gauss $8.0\times 10^{-14}$), with inset self-consistent driven \texttt{P4A} ledger ($|\Delta E_{\led}|=4.47\times 10^{-4}$).}
+  \label{fig:photofission}
+\end{figure*}
+
+\subsection{Dynamic Bond Softening, Frequency-Over-Intensity, and Coherent $2\pi$ Rabi Rescue (\texttt{P1}--\texttt{P4})}
+
+To test photofission without static fields or artificial kicks, we BFGS-relax the periodic $\AKN$~$3/2$ dimer ($\alpha_C=0$) in 3D to zero torque at $d_{\eq}=2.1949$ (a $0.37\%$ shift from the 1D root $2.203$ in \texttt{F-init}; gradient residual $1.66\times 10^{-4}$, $E_{1s}=0.9878, E_{1s^*}=1.2765, \omega_0=0.2887$, Peierls velocity dipole $d_{01,\mathrm{vel}}=0.8647$). External pulses enter strictly through zero-DC torus harmonic $1$-forms $h_\alpha = \dd r_e\cdot\mathbf{e}_\alpha$ ($|d_1 h|=0.00$, $|d_0^T M_1 h|=1.58\times 10^{-15}$, $\|h\|_{M_1}$ error $3.55\times 10^{-15}$) with smooth $\sin^2$-enveloped vector potential $a_{\ext}(t)=-(E_0/\omega_L)\sin^2(\pi t/T_p)\cos(\omega_L t)$, electric field $E_{\ext}=-\dot{a}_{\ext}$, and midpoint Noether work $W_{\mathrm{laser}}=\int_0^{T_p}(J_{\mathrm{dual}}\cdot h_{\mathrm{pol}})E_{\ext}\,\dd t$ (DC integral $3.33\times 10^{-16}$, $|a_{\ext}(T_p)|=0.00$), reproducing two-level Rabi dynamics to $2.06\times 10^{-5}$ with silent-dimer drift $4.33\times 10^{-4}$ ($T_{\kin,\max}=2.42\times 10^{-8}$).
+
+Sweeping $\omega_L/\omega_0\in[0.35,2.00]$ at fixed pulse area $0.85\pi$ and $M_{\mathrm{core}}=12.0$ (\texttt{P1}, Fig.~\ref{fig:photofission}(a)) produces classic bond softening~\cite{bucksbaum_1990,giusti_suzor_1995}: because $\omega_0(d)$ narrows as the dimer stretches, dissociation peaks at $0.55\,\omega_0$ ($d_{\max}=9.237$, wrapping around the torus past $L_{\mathrm{box}}/2=3.603$), while absorbed work peaks at $0.90\,\omega_0$ ($W_{\mathrm{laser}}=0.3842, d_{\max}=6.797$). At static resonance $1.00\,\omega_0$, separation drops to $3.201$ and closes to a blue cutoff ($2.214$ at $2.00\,\omega_0$). Controls (\texttt{P2}) prove frequency beats intensity: $1\times$-fluence $0.90\,\omega_0$ yields $55.8\times$ larger peak recoil than $3.81\times$-fluence blue ($1.90\,\omega_0, d_{\max}=2.273$, $4.43\times$ work ratio) and $61.5\times$ larger recoil than $5.92\times$-fluence blue ($2.30\,\omega_0, d_{\max}=2.289$). Rotating polarization orthogonally ($\mathbf{e}_\perp$) extinguishes $1s\to 1s^*$ population transfer by $123.9\times$ ($P_{1s^*}=2.54\times 10^{-3}$), suppresses recoil by $49.6\times$, and leaves the dimer bound ($d_{\max}=2.373$; residual work $4.97\times$ below $\mathbf{e}_\parallel$ arises from weak off-axis $2p_\perp/f_2$ couplings).
+
+Scanning pulse area at $0.90\,\omega_0$ (\texttt{P3A}, Fig.~\ref{fig:photofission}(b)) reveals a sharp mean-field switching threshold $\Theta_{\crit}=0.524\pi$. In the heavy-core regime ($M_{\mathrm{core}}=25{,}000, T_p=240$; \texttt{P3B}, Fig.~\ref{fig:photofission}(b) inset), a $1\pi$ pulse excites $P_{1s^*}=0.501$ and breaks the dimer ($d_{\max}=4.018$), whereas a $2\pi$ pulse coherently returns population toward $1s$~\cite{rabi_1937} ($P_{1s}=0.538, P_{1s^*}=0.0711$), arresting fission ($d_{\max}=2.547$) and suppressing recoil KE by $28.3\times$; candidly, $39.1\%$ of norm leaks into adjacent $2p/f_2$ bands at $T_p=240$ under the strong $2\pi$ pulse ($36.2\%$ for $1\pi$). Enabling self-consistent Maxwell back-action (\texttt{P4A}, Fig.~\ref{fig:photofission}(d) inset) preserves photofission ($d_{\max}=6.278$, wrapping past $L_{\mathrm{box}}/2=3.603$; $W_{\mathrm{laser}}=0.3923$, induced $E_{\EM,\max}=0.0136$, ledger residual $4.47\times 10^{-4}$, Gauss $1.58\times 10^{-14}$, $|d_2 B|\le 2.08\times 10^{-17}$, norm drift $4.30\times 10^{-14}$), while the $4\times$ blue control stays bound ($2.267$). By contrast, a free vacuum plane wave ($n=1, E_{\EM}(0)=2.00=5.10\,W_{\mathrm{res}}$; \texttt{P4B}) sits far above the gap ($\omega_{\PW}=3.10\,\omega_0$) and leaves the dimer bound ($d_{\max}=2.239$, ledger $5.48\times 10^{-4}$).
+
+\subsection{Strictly Undriven Resonant Free-Wave Photofission (\texttt{EC2})}
+
+To remove all external drives ($E_{\ext}\equiv 0$) while tuning a free torus standing wave onto the dimer resonance ($\omega_{\mathrm{res}}=0.898\,\omega_0$), \texttt{EC2} sets a uniform dielectric index $n=3.45$ ($\varepsilon_r=n^2=11.9025, \mu_r=1$), lowering the $\mathbf{k}=(1,0,0)$ mode from $\omega_{\PW}=0.894$ to $\omega_{\mathrm{free}}=0.2592$ (Bianchi-exact $B=d_1 A$, $|d_0^T(\varepsilon_r M_1 E)|\le 8.74\times 10^{-16}$, $|d_2 B|\le 5.55\times 10^{-17}$, startup vacuum magnetic share $92.2\%$, reaching $99.9\%$ during live $E\leftrightarrow B$ oscillation in \texttt{EC2A}; $\mathbf{e}_\parallel\cdot\hat{\mathbf{d}}=0.950$, $\mathbf{e}_\perp\cdot\hat{\mathbf{d}}=5.55\times 10^{-17}$, $\mathbf{e}_\parallel\cdot\mathbf{k}=0.00$). Five physical disclosures contextualize this cavity closure: (i) the dimer is centered at the standing-wave $E$-field antinode $\mathbf{x}_{\mathrm{ctr}}=(L/2,L/2,L/2)$ ($\cos[\mathbf{k}_{\mathrm{res}}\cdot(\mathbf{c}_k-\mathbf{x}_{\mathrm{ctr}})]=0.956$); (ii) live matrix-element coupling sits in the ultrastrong regime ($\Omega_R/\omega_0=V_{01}/\omega_0=0.180$, $\Omega_R/\omega_{\mathrm{free}}=0.201$), transferring energy within $1.50$ optical cycles ($t=36.25$; $1.86$ cycles over $T=45$); (iii) at fixed total field energy, dielectric scaling boosts peak $|E|$ by $\sqrt{n}=1.86\times$ (intensity $n=3.45\times$) and applies $n^2=11.9\times$ dielectric Coulomb screening relative to an enlarged $n=1$ box of side $3.45 L_{\mathrm{box}}$; (iv) the off-resonant $\mathbf{k}=(2,1,0)$ mode shows $+13.2\%$ lattice blue dispersion relative to continuum $c_0/n$ ($+10.4\%$ relative to $\sqrt{5}\omega_{\mathrm{res}}$); and (v) \texttt{EC2A} wraps periodically past $L_{\mathrm{box}}/2=3.603$. All four runs evolve at $q=2.0, M_{\mathrm{core}}=1.0, \alpha_C=0$, and $E_{\ext}\equiv 0$ (Fig.~\ref{fig:photofission}(c)--(d)):
+\begin{itemize}
+  \item \emph{Resonant parallel (\texttt{EC2A}, $E_{\EM}(0)=1.60$).} The free wave breaks the bond to $d_{\max}=5.592$ ($\Delta d=3.398, T_{\kin,\max}=0.0216$), transferring $\Delta E_{\EM}=-0.1618$ into $\Delta E_{\mathrm{matter}}=+0.1619$ ($|\Delta E_{\led}|=1.40\times 10^{-4}$, relative $5.37\times 10^{-5}$), with $20$-pole $\max P_-=0.026\%$ ($99.974\%$ positive-band purity), Gauss $8.03\times 10^{-14}$, and $|d_2 B|\le 8.33\times 10^{-17}$.
+  \item \emph{Double-energy off-resonant (\texttt{EC2B}, $\mathbf{k}=(2,1,0), 2.22\,\omega_0, E_{\EM}(0)=3.20$).} Despite $2\times$ field energy, the dimer stays tightly bound ($d_{\max}=2.317$, $27.9\times$ less stretch, $3.78\times$ less peak recoil), while energy flows into persistent positive-band electronic excitation rather than reversible virtual polarization ($E_{\KD}:0.9878\to 1.2890$, $\Delta E_{\EM}=-0.3051$, $P_-=0.014\%$).
+  \item \emph{Resonant orthogonal (\texttt{EC2C}, $0.899\,\omega_0, \mathbf{e}_\perp, E_{\EM}(0)=1.60$).} Polarization mismatch locks the dimer ($d_{\max}=2.492$, $11.4\times$ less stretch, $13.7\times$ less peak recoil, $P_-=0.016\%$).
+  \item \emph{Silent control (\texttt{EC2D}, $E_{\EM}(0)=0.0$).} The dimer remains stationary within $|\Delta d|=3.70\times 10^{-4}$ ($T_{\kin,\max}=1.27\times 10^{-8}, P_-=2.95\times 10^{-11}$).
+\end{itemize}
+
+% ==============================================================================
+\section{Radiative Self-Assembly, Pauli Phase Hierarchy, Dirac-Sea Audit, and Chemical Sorting (\texttt{SA1}--\texttt{SA4}, \texttt{EC1})}
+\label{sec:self_assembly}
+% ==============================================================================
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig4_radiative_self_assembly_and_pauli_phases.png}
+  \caption{Radiative multi-core self-assembly, Pauli-controlled phase hierarchy, and exact $20$-pole Zolotarev Dirac-sea audit on periodic $\AKN$~$3/2$ (\texttt{SA1}--\texttt{SA2}, \texttt{EC1}). (a) Six-core kinetic energy $T_{\kin}(t)$ comparing uncooled (\texttt{SA1A}, $q=0$), closed-cavity (\texttt{SA1B}, $q=3,\gamma=0$), and bulk-damped (\texttt{SA1C}, $q=3,\gamma=0.9$, zero core friction: $-33.9\%$ late $T_{\kin}$, $-66.1\%$ at $t=60$), with inset ledger ($E_{\sink}=0.268$). (b) Late-stage mean bond count $\langle N_{\mathrm{bonds}}\rangle$ across $(K,N_f)$ showing Pauli noble-gas freeze-out ($K=4$: $-57.6\%$; $K=6$: $-45.2\%$), with inset $K=6$ static morphology energies relative to isolated monomers. (c) Exact $20$-pole Zolotarev negative-band leakage $\max P_-$ (\%) across baseline \texttt{EC1A} ($M_{\mathrm{bulk}}=1.6$, $\le 0.151\%$) and sea-clean \texttt{EC1B} ($M_{\mathrm{bulk}}=2.4$, $\le 0.139\%$) trajectories, ruling out Dirac-sea runaway. (d) Monotonic sea-clean \texttt{SA1} cooling versus $q_{\rad}$ ($M_{\mathrm{bulk}}=1.6$: $-40.6\%$; $M_{\mathrm{bulk}}=2.4$: $-58.8\%$, $\max P_-\le 0.033\%$), with inset positive-band margin $E_{\KD}(t)-E_{1s,\min}>0$ across $K=4$ fillings.}
+  \label{fig:self_assembly_sea}
+\end{figure*}
+
+\subsection{Radiative Condensation vs.\ Virial Bounce and Pauli Freeze-Out (\texttt{SA1}--\texttt{SA2})}
+
+Suites \texttt{SA1}--\texttt{SA4} normalize $q_{\eff}=3/\sqrt{N_f}$ so that $N_f q_{\eff}^2=9.0$ holds the \emph{incoherent} collective coupling constant across fillings while diluting per-fermion $q_{\eff}^2$ by $4\times\text{--}6\times$ (note this is \emph{not} coherent $N_f^2$ superradiant scaling, and total dumped energy $E_{\sink}$ varies non-trivially across fillings). Starting from a disordered six-core gas ($K=6, N_f=1, r_k=1.00$; \texttt{SA1}, Fig.~\ref{fig:self_assembly_sea}(a)), enabling Peierls $U(1)$ coupling and the Gauss-preserving bulk magnetic damper ($\gamma_{\rad}=0.9, Q=0.99$, \texttt{SA1C}) dissipates $E_{\sink}=0.2680$ ($\Delta E_{\mathrm{cl}}=-0.3194$, ledger $1.61\times 10^{-4}$, Gauss $3.72\times 10^{-14}$, $|d_2 B|\le 3.47\times 10^{-17}$), cutting late $T_{\kin,\mathrm{late}}$ ($t\ge 35$) by $33.9\%$ relative to uncooled \texttt{SA1A} ($0.0520$ vs.\ $0.0787$; $66.1\%$ drop at $t=60$: $0.0369$ vs.\ $0.1089$) and raising late mean bonds by $+31.2\%$ above closed-cavity \texttt{SA1B} ($4.448$ vs.\ $3.390$, where trapped field energy reheats the cores).
+
+Static $K=4$ and $K=6$ morphology scans (\texttt{SA2}, Fig.~\ref{fig:self_assembly_sea}(b) inset) show closed-shell polyhedra as global minima ($K=4,N_f=4$: $\mathrm{Tet}-\mathrm{Mon}=-0.2229$; $K=6,N_f=6$: $\mathrm{Oct}-\mathrm{Mon}=-0.0778$) separated from monomers by deep intermediate barriers ($\mathrm{Mon}-2\mathrm{D}=-0.0679$ at $K=4$; $\mathrm{Mon}-3\mathrm{D}=-0.3070$ at $K=6$). Under live cooling, \texttt{SA2A} ($K=4$) collapses monotonically from $3.076$ ($N_f=1, E_{\sink}=0.3350$) to $2.457$ ($N_f=2, E_{\sink}=0.2980$) to $1.305$ ($N_f=4, E_{\sink}=0.2027$, $-57.6\%$ suppression), while \texttt{SA2B} ($K=6$) drops from $4.448$ ($N_f=1, E_{\sink}=0.2680$) through $3.495$ ($N_f=2, E_{\sink}=0.1893$) and $4.019$ ($N_f=3, E_{\sink}=0.1984$) to $2.438$ ($N_f=6, E_{\sink}=0.2897$, $-45.2\%$ suppression). Because $K=6, N_f=6$ dumps slightly more energy ($0.2897$) than $N_f=1$ ($0.2680$) despite per-fermion dilution, its $45.2\%$ bond drop reflects genuine Pauli barrier freeze-out; conversely, in $K=4$ where $E_{\sink}$ decreases from $0.3350$ to $0.2027$, part of the slower condensation may couple with reduced per-fermion radiative damping.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{figures/fig5_8core_primordial_and_chemical_sorting.png}
+  \caption{Eight-core primordial condensation, radiative capture-flash bursts, and exploratory heteronuclear $4A{+}4B$ chemical sorting on periodic $\AKN$~$3/2$ (\texttt{SA3}--\texttt{SA4}). (a) Bond-count evolution across three cooled $N_f=2$ seeds (\texttt{s31}--\texttt{s33}, thin sky curves; bold mean $\langle N_b\rangle=6.24$, $S_{\max}=5.89$, $N_{\mathrm{tri}}=0.42$) versus cooled $N_f=4$ (\texttt{seed 31}) and uncooled $q=0$ controls. (b) Radiative power $P_{\rad}(t)\times 10^3$ overlaid with live bond count $N_{\mathrm{bonds}}(t)$ for seed \texttt{s31}, highlighting $2.67\times\text{--}2.91\times$ burst ratios across the three seeds. (c) Heteronuclear $4A{+}4B$ pair-bond counts (2-seed mean: heterophilic $N_{AB}$ exceeds $N_{AA}$ and $N_{BB}$), with inset late Voronoi real-space charges ($Q_A=2.33, Q_B=1.67$) and both infinite-lattice ($\bar{\alpha}_{\WC}=-0.33$) and exact finite-cluster ($\bar{\alpha}_{\mathrm{fin}}=-0.17$, $p_{\mathrm{rand}}=4/7$) Warren--Cowley parameters. (d) Final unwrapped 2D PCA bond-network projections for \texttt{SA3} \texttt{s31} (8-core) and \texttt{SA4} \texttt{s41} ($4A{+}4B$, circles $=A$, squares $=B$), colored by Voronoi real-space charge $Q_k$.}
+  \label{fig:primordial_sorting}
+\end{figure*}
+
+\subsection{Exact 20-Pole Zolotarev Dirac-Sea Closure and Spectral Bounds (\texttt{EC1})}
+
+Direct eigensolves at $t_{\mathrm{end}}$ confirm that $\tilde{H}(A)$ remains comfortably inside the $20$-pole Zolotarev approximation interval $[0.08,11.0]$ across every strong-coupling run: $\min|E|=0.771, \max|E|=6.37$ (\texttt{R3C}, $t=21.6$), $\min|E|=0.534, \max|E|=6.43$ (\texttt{EC1A\_SA1C}, $t=60$), and $\min|E|=0.501, \max|E|=6.49$ (\texttt{EC1A\_SA2A\_Nf1}, $t=60$). Evaluating Eq.~\eqref{eq:zolotarev_proj} across all five baseline runs (\texttt{EC1A}, Fig.~\ref{fig:self_assembly_sea}(c)) rules out Dirac-sea runaway decisively: every trajectory keeps $>99.84\%$ positive-band purity ($\max P_-=0.073\%$ for \texttt{R3C}, $0.070\%$ for \texttt{SA1C}, $0.151\%$ for \texttt{SA2A} $N_f=1$, $0.026\%$ for $N_f=2$, and $0.012\%$ for $N_f=4$; Gauss $\le 4.92\times 10^{-14}$). The downward drift of $E_{\KD}(t)$ below static $A=0$ polyhedral minima in strongly damped runs is driven by the accumulated synthetic gauge curl $d_1 A\neq B$ noted in Sec.~\ref{sec:methods} ($\max|d_1 A-B|_\infty=0.475$ in \texttt{SA1C}, $0.763$ in \texttt{SA2A} $N_f=1$) dressing the positive-band $1s$ manifold, without crossing $E=0$.
+
+Widening the bulk mass gap to $M_{\mathrm{bulk}}=2.4$ ($M_{\mathrm{core}}=2.5$; \texttt{EC1B}, Fig.~\ref{fig:self_assembly_sea}(c)--(d)) further confirms clean cooling: late $T_{\kin}$ falls monotonically with $q_{\rad}\in\{0,1.0,1.5,2.0\}$ both at $M_{\mathrm{bulk}}=1.6$ ($0.0790\to 0.0469$, $-40.6\%$) and at $M_{\mathrm{bulk}}=2.4$ ($0.0762\to 0.0589\to 0.0483\to 0.0314$, $-58.8\%$, $E_{\sink}=0.2601, \max P_-\in[0.024\%,0.033\%]$). Note two minor comparison details: the slight offset between uncooled \texttt{SA1A} ($0.0787$, $105$ frames at $\Delta t_{\mathrm{rec}}=0.24$) and \texttt{EC1B} ($0.0790$, $42$ frames at $\Delta t_{\mathrm{rec}}=0.60$) reflects recording stride on the identical trajectory, while $q=2.0$ ($0.0469$) is transiently cooler than $q=3.0$ ($0.0520$) over $t\in[35,60]$ because tighter $q=3.0$ condensation converts extra binding energy ($\Delta E_{\mathrm{cl}}=-0.3194, E_{\sink}=0.2680$) into core recoil. At $M_{\mathrm{bulk}}=2.4$ and $q_{\mathrm{safe}}=2.0$, $E_{\KD}(t)$ stays strictly above all static $1s$ floors on every frame (Fig.~\ref{fig:self_assembly_sea}(d) inset, $\max P_-=0.139\%/0.029\%/0.016\%$ for $N_f=1/2/4$, sum err.\ $\le 9.44\times 10^{-14}$), while transient $K=4$ late bond count is non-monotonic between $N_f=2$ ($2.405$) and $N_f=4$ ($2.976$) due to a single long-lived dimer-pair collision in the periodic box.
+
+\subsection{Eight-Core Primordial Condensation and Exploratory $4A{+}4B$ Chemical Sorting (\texttt{SA3}--\texttt{SA4})}
+
+Scaling to eight homonuclear cores ($K=8, r_k=0.95$; \texttt{SA3}, Fig.~\ref{fig:primordial_sorting}(a)--(b)), three cooled $N_f=2$ seeds (\texttt{s31}--\texttt{s33}) condense reproducibly with late averages ($t\ge 40$) $\langle N_b\rangle=6.24$ ($6.84/5.86/6.03$), largest connected cluster $S_{\max}=5.89$, and triangular motif count $N_{\mathrm{tri}}=0.42$ ($E_{\sink}=0.246/0.234/0.165$, Gauss $\le 3.80\times 10^{-14}$, $|d_2 B|\le 2.08\times 10^{-17}$, ledger $\le 2.19\times 10^{-4}$). Radiated power $P_{\rad}(t)$ exhibits bursts reaching $2.67\times\text{--}2.91\times$ its mean; because energy drains over broad magnetic damping swells while discrete bond counts step across a hard cutoff, instantaneous bond correlations remain weak ($r_{\mathrm{bond}}\in[-0.082,-0.037]$, peak-lag $0.007\text{--}0.034$), and $K=8, N_f=4$ holds slightly more bonds ($6.89$) than the $N_f=2$ mean over $t\le 66$.
+
+As an exploratory 2-seed demonstration of heteronuclear differentiation ($4\times r_A=1.12$ plus $4\times r_B=0.88, N_f=4$; \texttt{SA4}, Fig.~\ref{fig:primordial_sorting}(c)--(d)), the deeper $1/r$ wells of species $A$ concentrate Voronoi real-space charge~\cite{fonseca_guerra_2004} ($Q_A=2.368/2.299$, mean $2.333$) relative to species $B$ ($Q_B=1.632/1.701$, mean $1.667$), while electrostatic and Pauli balance favors heterophilic pairing ($N_{AB}=5.75, N_{AA}=1.48, N_{BB}=0.57$ in \texttt{s41}; $N_{AB}=3.22, N_{AA}=2.29, N_{BB}=0.00$ in \texttt{s42}). Under the standard infinite-lattice Warren--Cowley definition~\cite{cowley_1950,warren_1969} ($p_{\mathrm{rand}}=1/2$), this gives $\alpha_{\WC}=-0.501$ (\texttt{s41}) and $-0.164$ (\texttt{s42}), mean $\bar{\alpha}_{\WC}=-0.333$. Correcting explicitly for without-replacement sampling in a finite $4A{+}4B$ cluster ($p_{\mathrm{rand}}=16/28=4/7$), the exact finite-cluster order parameter $\alpha_{\WC,\mathrm{fin}}=1-f_{AB}/(4/7)$ yields frame-averaged $-0.314$ (\texttt{s41}) and $-0.018$ (\texttt{s42}) (2-seed mean $\bar{\alpha}_{\WC,\mathrm{fin}}=-0.166$; ratio-of-means $-0.291$ and $-0.022$, mean $-0.156$), confirming modest heterophilic preference whose statistical robustness merits larger multi-seed ensembles.
+
+% ==============================================================================
+\FloatBarrier
+\section{Scope, Limitations, and Outlook}
+\label{sec:scope}
+% ==============================================================================
+
+\begin{table*}[t]
+  \caption{Master summary of autonomous and undriven resonant photofission, radiative self-assembly, Pauli freeze-out, exact $20$-pole Zolotarev Dirac-sea audits, primordial clustering, exploratory chemical sorting, and repository verification (\texttt{P1}--\texttt{P4}, \texttt{EC2}, \texttt{SA1}--\texttt{SA4}, \texttt{EC1}; $26$ CSVs, $13{,}329$ rows, $0$ \texttt{NaN}/\texttt{Inf}, $0$ FFT hits across $99$ Python modules, $24/24$ live engines).}
+  \label{tab:dynamic_master}
+  \begin{ruledtabular}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{0.94}
+  \begin{tabular}{@{}p{0.088\textwidth}p{0.282\textwidth}p{0.305\textwidth}p{0.275\textwidth}@{}}
+    Suite & Metric / Observable & Audited Value & Note / Invariant \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(a) Autonomous laser-driven and $100\%$ undriven free-wave photofission (\texttt{P1}--\texttt{P4}, \texttt{EC2})}} \\
+    \midrule
+    \texttt{P1} & $0.55\,\omega_0$ peak; $0.90\,\omega_0$; $2.0\,\omega_0$ cutoff & $9.237$; $6.797$ ($W{=}0.3842$); $2.214$ & $d_{\eq}{=}2.1949$; $|d_1 h|{=}0$; DC \mbox{$3.33\times 10^{-16}$} \\
+    \texttt{P2} & FVI recoil ratio vs.\ blue $3.81\times / 5.92\times$ & $55.8\times / 61.5\times$ & Blue $d_{\max}=2.273 / 2.289$ \\
+    \texttt{P2} & Orth.\ $\mathbf{e}_\perp$ lockout ($P_{1s^*}$ / recoil) & $123.9\times / 49.6\times$ & $d_{\max}{=}2.373$; $P_{1s^*}$=\mbox{$2.54\times 10^{-3}$} \\
+    \texttt{P3} & $\Theta_{\crit}$; heavy $2\pi$ rescue ($M{=}25{,}000$) & $0.524\pi$; $28.3\times$ recoil supp. & $1\pi$: $4.018$ vs.\ $2\pi$: $2.547$ ($39.1\%$ leak) \\
+    \texttt{P4A/B} & Driven BA $d_{\max}$ / ledger; free $n{=}1$ PW & $6.278$ / \mbox{$4.47\times 10^{-4}$}; $2.239$ & Gauss \mbox{$1.58\times 10^{-14}$}; $5.10\times W_{\mathrm{res}}$ \\
+    \texttt{EC2A} & Undriven $n{=}3.45$ res.\ $\mathbf{e}_\parallel$ ($E_{\ext}\equiv 0$) & $d_{\max}{=}5.592$; $\Delta E_{\EM}{=}-0.1618$ & ledger \mbox{$1.40\times 10^{-4}$}; $P_-{=}0.026\%$ \\
+    \texttt{EC2B}--\texttt{D} & Off-res.\ $2{\times}E$; $\mathbf{e}_\perp$; silent ctrl & $2.317$; $2.492$; $|\Delta d|$=\mbox{$3.70\times 10^{-4}$} & $27.9\times / 11.4\times$ less stretch; $E_{\KD}\to 1.2890$ \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(b) Radiative self-assembly, Pauli phases, Dirac-sea audit, and chemical sorting (\texttt{SA1}--\texttt{SA4}, \texttt{EC1})}} \\
+    \midrule
+    \texttt{SA1C} & $K{=}6$ cooling ($\gamma{=}0.9$); $E_{\sink}$; vs.\ \texttt{1B} & $-33.9\%$ late ($-66.1\%$ $t{=}60$); $0.2680$ & $+31.2\%$ bonds; Gauss \mbox{$3.72\times 10^{-14}$} \\
+    \texttt{SA2} & Live Pauli freeze-out ($K{=}4$ / $K{=}6$) & $3.076{\to}1.305$ ($-57.6\%$); $4.448{\to}2.438$ ($-45.2\%$) & \mbox{$\mathrm{Tet}{-}\mathrm{Mon}{=}-0.2229$;} \mbox{$\mathrm{Oct}{-}\mathrm{Mon}{=}-0.0778$} \\
+    \texttt{EC1A} & Baseline $20$-pole Zolotarev $\max P_-$ & $0.012\%\text{--}0.151\%$ ($>99.84\%$ pos.) & $|E|\in[0.501,6.49]$; $|d_1A{-}B|\le 0.763$ \\
+    \texttt{EC1B} & $M_{\mathrm{bulk}}{=}2.4$ sweep ($q{=}0\to 2.0$) & $0.0762\to 0.0314$ ($-58.8\%$) & $\max P_-\le 0.033\%$; $K{=}4$ $\le 0.139\%$ \\
+    \texttt{SA3} & 8-core 3-seed $\langle N_b\rangle, S_{\max}, N_{\mathrm{tri}}$; bursts & $6.24, 5.89, 0.42$; $2.67\times\text{--}2.91\times$ & \mbox{Gauss $\le 3.80\times 10^{-14}$;} \mbox{ledger $\le 2.19\times 10^{-4}$} \\
+    \texttt{SA4} & $4A{+}4B$ $Q_A/Q_B$; $\bar{\alpha}_{\WC}$ / $\bar{\alpha}_{\WC,\mathrm{fin}}$ & $2.333 / 1.667$; $-0.333$ / $-0.166$ & 2-seed; ratio-avg $\bar{\alpha}_{\WC,\mathrm{fin}}=-0.156$ \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{(c) Repository-wide discrete operator invariants and zero-FFT audit}} \\
+    \midrule
+    Operators & Gauge cov.; Zolotarev; Noether; HF FD & \mbox{$5.15\text{--}7.56\times 10^{-16}$}; \mbox{$6.93\times 10^{-16}\text{--}2.27\times 10^{-15}$} & \mbox{Cont.\ $\le 5.77\times 10^{-17}$;} \mbox{HF $7.12\times 10^{-9}\text{--}6.91\times 10^{-8}$} \\
+    Archive & Gauss; $|d_2 B|$; AST; CSV audit & \mbox{$\le 8.03\times 10^{-14}$}; \mbox{$\le 8.33\times 10^{-17}$}; $0$ FFT & $26$ CSVs ($13{,}329$ rows, $0$ \texttt{NaN}), $24/24$ eng. \\
+  \end{tabular}
+  \end{ruledtabular}
+\end{table*}
+
+Tables~\ref{tab:static_optics} and~\ref{tab:dynamic_master} synthesize every primary observable and discrete invariant audited across Suites \texttt{M1}--\texttt{M3}, \texttt{C1}--\texttt{C4}, \texttt{F1}--\texttt{F4}, \texttt{R1}--\texttt{R3}, \texttt{P1}--\texttt{P4}, \texttt{SA1}--\texttt{SA4}, and \texttt{EC1}--\texttt{EC2}. Five candid physical limitations bound the conclusions:
+\begin{enumerate}
+  \item \emph{Mean-field Ehrenfest nuclear dynamics.} Classical trajectories driven by average Hellmann--Feynman forces omit nuclear zero-point motion, tunneling, and wavepacket branching~\cite{ehrenfest_1927,tully_1998}, producing \texttt{P3A}'s sharp $0.524\pi$ switching threshold, violating canonical detailed balance in long-time thermal equilibrium~\cite{parandekar_tully_2006}, and allowing $39.1\%$ higher-band leakage during \texttt{P3B}'s strong $2\pi$ pulse.
+  \item \emph{Semiclassical radiation reaction vs.\ quantized spontaneous emission.} The classical Maxwell field in \texttt{M3}, \texttt{R1}--\texttt{R2}, and \texttt{EC2} captures radiation reaction and classical-LDOS cavity control~\cite{crisp_jaynes_1969,jaynes_cummings_1963}, not vacuum-fluctuation spontaneous emission from pure stationary excited states (as addressed in Ehrenfest+R and related methods~\cite{chen_2019_ehrenfest_r}).
+  \item \emph{Bulk magnetic damper Bianchi decoupling.} On periodic $\AKN$~$3/2$ (\texttt{R3}, \texttt{SA1}--\texttt{SA4}, \texttt{EC1}), damping $\dot{B}=-d_1 E-\gamma_{\rad}B$ ($Q\approx 0.99\text{--}1.12$) while evolving $\dot{A}=-E$ preserves Gauss's law and $d_2 B=0$ identically, yet accumulates synthetic gauge curl $d_1 A\neq B$ ($\max|d_1 A-B|_\infty=0.147\text{--}0.763$) that dresses $E_{\KD}(t)$ downward without inducing sea runaway.
+  \item \emph{Finite-torus wrapping and dielectric cavity scaling.} Periodic $\AKN$~$3/2$ ($L_{\mathrm{box}}=7.206829$) introduces periodic-image wrapping past $L_{\mathrm{box}}/2=3.603$ in \texttt{F3B}, \texttt{F4}, \texttt{P1}--\texttt{P4A}, and \texttt{EC2A}, occasional long-lived collisions (\texttt{EC1B} $K=4$), and a static neutralizing background $\rho_0$. In \texttt{EC2}, $n=3.45$ lowers the cavity mode at the expense of $\sqrt{n}=1.86\times$ peak-$E$ / $n=3.45\times$ intensity enhancement and $n^2=11.9\times$ dielectric screening relative to a $3.45\times$ larger $n=1$ box.
+  \item \emph{Spinless occupancy and discrete taste splitting.} Our model assigns one fermion per eigenstate (no external spin-$1/2$ doubling), retains a $\Delta E_{\mathrm{taste}}=0.0994$ splitting of the continuum $1s$ K\"ahler--Dirac quartet at $a_{\mathrm{edge}}=1$ (\texttt{M1}), and offers only 2-seed exploratory statistics for \texttt{SA4} sorting.
+\end{enumerate}
+
+Two distinct follow-up tracks emerge naturally. On the immediate atomic, molecular, and condensed-matter side, moving to the larger periodic approximant $\AKN$~$5/3$, embedding multi-core self-assembly inside open absorbing-sponge balls to eliminate bulk magnetic damping and Bianchi decoupling, incorporating multi-seed statistics for heteronuclear sorting, and testing surface-hopping or Ehrenfest+R extensions~\cite{tully_1998,chen_2019_ehrenfest_r} address all five limitations directly. On the broader companion-series track~\cite{lindenbeck_2026_flagship,lindenbeck_2026_paper2,lindenbeck_2026_paper3}, these exact zero-FFT Hybrid-Whitney operators connect directly to custodial one-loop vacuum-polarization studies, discrete binary subgroup ($\mathbb{B}\mathbb{T},\mathbb{B}\mathbb{O},\mathbb{B}\mathbb{I}\subset SU(2)$) lattice gauge simulations, and pure regular-dodecahedral $S^3/\mathcal{I}^*$ geometry.
+
+\FloatBarrier
+\section*{AI Collaboration and Transparency Statement}
+
+This study was developed through human-directed AI collaboration. The author conceived the conceptual questions, physical framing, experimental directions, negative-control criteria, and critical review, while formal derivations, numerical implementation, plotting pipelines, and LaTeX manuscript drafting were produced and iterated with AI assistance (large language models paired with an AI-assisted coding environment). The author assumes sole responsibility for releasing the work. Every equation, discrete operator invariant ($d^2=0$, Hermiticity, Peierls gauge covariance, Noether continuity, Gauss law, $\nabla\cdot B=0$, Zolotarev band purity, Pauli orthogonality, and closed work--energy ledgers), zero-FFT AST check, and quoted numerical value is independently verifiable via \texttt{tests/\allowbreak audit\_repo.py} and \texttt{papers/\allowbreak emergent\_matter\_paper/\allowbreak verify\_\allowbreak manuscript\_\allowbreak numbers.py} in the public archive~\cite{lindenbeck_2026_software}.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

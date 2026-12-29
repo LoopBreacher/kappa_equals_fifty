@@ -1,0 +1,31 @@
+experiment,metric,value,units,status,notes
+startup,imag_resid,0,max_abs,PASS,S^dag H_c S - H_real
+startup,herm_err,0,max_abs,PASS,Complex H_M Hermiticity
+startup,spec_resid,4.422677502e-15,max_abs,PASS,Lowest 6 modes residual
+C1A,d3h_e_prime_split_60,0.008351731719,energy,PASS,1+2 doublet at 60 deg
+C1A,opt_theta_Nf1,60,deg,PASS,Equilateral triangle
+C1A,opt_theta_Nf2_JT,75,deg,PASS,Jahn-Teller distorted
+C1A,dE_bind_Nf2_60,-0.1804647068,energy,PASS,Undistorted D3h
+C1A,dE_bind_Nf2_75,-0.2494167546,energy,PASS,Jahn-Teller bent
+C1A,jt_gain_pct,38.20805132,percent,PASS,75 deg vs 60 deg gain
+C1A,linear_split_180,0.1751352656,energy,PASS,1+1+1 ladder
+C1B,sat_ratio_d2.1,0.5564785485,ratio,PASS,1s 3-body saturation
+C1B,sat_ratio_d2.4,0.6058178054,ratio,PASS,1s 3-body saturation
+C1B,sat_ratio_d3.3,0.6913720727,ratio,PASS,1s 3-body saturation
+C1B,dE_3body_d2.4,0.1959759456,energy,PASS,Repulsive saturation gap
+C2,tetra_gap_Nf4,0.3890494104,energy,PASS,a1 + t2 magic closed shell
+C2,linear_gap_Nf4,0.01836013443,energy,PASS,Open-shell chain
+C2,tetra_vs_linear_gap_ratio,21.18989989,ratio,PASS,Magic gap enhancement (>10x)
+C2,tetra_dE_bind_4,-1.291143551,energy,PASS,Deepest 4-core isomer
+C2,tetra_t2_spread_pct,1.656563131,percent,PASS,AKN tetrahedral isotropy
+C3,dQ0_nonpolar,-0.01393424501,charge,PASS,dr=0 symmetric baseline
+C3,dQ0_max_asym,0.6067507011,charge,PASS,"(1.44, 0.80) polar transfer"
+C3,dQ1_max_asym,-0.6130178107,charge,PASS,Mirror antibonding polarization
+C3,dipole_px_max,0.9828143579,e*len,PASS,Electric dipole moment
+C3,dE_cov_nonpolar,-0.1574826078,energy,PASS,Strongest covalent bond
+C3,dE_cov_max_asym,-0.03366901196,energy,PASS,Ionic localization limit
+C4,V1_far_h3.60,-0.008921055708,energy,PASS,Asymptotic separation
+C4,V1_eq_h2.08,-0.1142983741,energy,PASS,Exothermic capture at D3h
+C4,V1_comp_h1.20,-0.1582983758,energy,PASS,Deepest Nf=1 capture
+C4,V2_eq_h2.08,-0.0005757517197,energy,PASS,Pauli suppression at D3h
+C4,V3_max_comp,0.0178759008,energy,PASS,Pauli core repulsion wall

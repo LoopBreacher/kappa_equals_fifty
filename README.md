@@ -4,6 +4,7 @@
 [![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449387.svg)](https://doi.org/10.5281/zenodo.25449387)
 [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25631272.svg)](https://doi.org/10.5281/zenodo.25631272)
 [![Paper 3 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661247.svg)](https://doi.org/10.5281/zenodo.25661247)
+[![Paper 4 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767072.svg)](https://doi.org/10.5281/zenodo.25767072)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449300.svg)](https://doi.org/10.5281/zenodo.25449300)
 
 
@@ -12,8 +13,8 @@
 This repository provides a self-contained, bare-metal Python suite for studying discrete exterior calculus, metric-consistent Hodge duals, coupled semiclassical gravity–matter dynamics, non-Abelian $\mathcal{I}^* \subset SU(2)$ lattice gauge theory, finite-dimensional horizon scrambling, preferred-frame 1-loop renormalization, elastic-metric strain waves, and regular black-hole lasing vs. fermionic Pauli quenching—strictly without FFTs or periodic cubic grids (except in explicit matched cubic controls).
 
 - **Exact discrete topology:** Nilpotent coboundaries ($d_1 d_0 = 0$, $d_2 d_1 = 0$), orphan-free pruned golden rhombohedra, and exact rational Fibonacci $F_{n+1}/F_n$ periodic 3-tori (`0%` boundary faces, $\chi = 0$).
-- **Zero-FFT compliance:** Verified by AST scan across every `.py` module in `core/`, `engines/`, `benchmarks/`, and `tests/`.
-- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Paper 2 icosahedral/phason diagnostics (`16` CSVs, `7` white-background figures) live in `outputs/icosahedral_phason/`. Paper 3 curved-GR, Weitzenböck, and GW/tidal diagnostics (`17` CSVs, `5,101` rows, `5` diagnostic figures) live in `outputs/curved_gr_gw/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
+- **Zero-FFT compliance:** Verified by AST scan across all `99` tracked `.py` modules (`24/24` live engines, `0` FFTs, `0` stale sandbox refs) in `core/`, `engines/`, `benchmarks/`, and `tests/`.
+- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Paper 2 icosahedral/phason diagnostics (`16` CSVs, `7` white-background figures) live in `outputs/icosahedral_phason/`. Paper 3 curved-GR, Weitzenböck, and GW/tidal diagnostics (`17` CSVs, `5,101` rows, `5` diagnostic figures) live in `outputs/curved_gr_gw/`. Paper 4 emergent-matter, photofission, and radiative self-assembly diagnostics (`26` CSVs, `13,329` rows, `11` diagnostic PNGs) live in `outputs/emergent_matter/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
 
 ---
 
@@ -24,6 +25,7 @@ This repository provides a self-contained, bare-metal Python suite for studying 
 | **Paper 1 (Flagship, `v1.0.1`)** — Hybrid-Whitney DEC on the 3D AKN Quasicrystal (Pillars 1–7) | **Published** (Paper DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387)) | [`benchmarks/whitney/`](benchmarks/whitney/) & [`outputs/whitney/`](outputs/whitney/) (`30` CSVs, `9` PNGs) — all `v1.0.1` code, CSVs, and `verify_manuscript_numbers.py` (`36/36`) remain completely unmodified | [`papers/flagship_paper/`](papers/flagship_paper/) |
 | **Paper 2 (Companion, `v1.1.0`)** — *Symmetry-Protected Icosahedral Defect Shells, Semiclassical Electrodynamics of Dodecahedral $C_{20}$ Cages, and Synthetic Six-Dimensional Phason-Modulated Dynamics on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 2 DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272)) | [`benchmarks/icosahedral_phason/`](benchmarks/icosahedral_phason/) (Suites `I`, `D`, `PD`, `Ph`) & [`outputs/icosahedral_phason/`](outputs/icosahedral_phason/) (`16` CSVs, `7` PNGs) | [`papers/icosahedral_phason_paper/`](papers/icosahedral_phason_paper/) |
 | **Paper 3 (Companion, `v1.2.0`)** — *Full General-Relativistic Optics, Curved-Space Weitzenböck Spectral Topology, and Semiclassical Gravitational-Wave and Tidal Matter Coupling on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 3 DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247)) | [`benchmarks/curved_gr_gw/`](benchmarks/curved_gr_gw/) (Suites `W1–W4`, `GC1`, `B1–B3`, `GW1–GW4`, `GC2`) & [`outputs/curved_gr_gw/`](outputs/curved_gr_gw/) (`17` CSVs, `5,101` rows, `5` PNGs) | [`papers/curved_gr_gw_paper/`](papers/curved_gr_gw_paper/) (`50/50` verifier checks, `58` verified references, `5` figures) |
+| **Paper 4 (Companion, `v1.3.0`)** — *Emergent Chemistry Without Binding Potentials: Live Fusion–Fission, Resonant Photofission, and Radiative Multi-Core Self-Assembly on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 4 DOI [`10.5281/zenodo.25767072`](https://doi.org/10.5281/zenodo.25767072)) | [`benchmarks/emergent_matter/`](benchmarks/emergent_matter/) (Suites `M1–M3`, `C1–C4`, `F1–F4`, `R1–R3`, `P1–P4`, `SA1–SA4`, `EC1–EC2`) & [`outputs/emergent_matter/`](outputs/emergent_matter/) (`26` CSVs, `13,329` rows, `11` PNGs) | [`papers/emergent_matter_paper/`](papers/emergent_matter_paper/) (`77/77` verifier checks, `62` verified references, `5` figures, `14` pages) |
 
 ---
 
@@ -79,6 +81,19 @@ All numbers below are bound verbatim to the audited CSV datasets in [`outputs/cu
 
 ---
 
+## Verified Results — Paper 4: Emergent Chemistry Without Binding Potentials, Photofission & Radiative Self-Assembly (`outputs/emergent_matter/`)
+
+All numbers below are bound verbatim to the audited CSV datasets in [`outputs/emergent_matter/`](outputs/emergent_matter/) (`26` CSVs, `13,329` rows, `0` `NaN`, `0` `Inf`).
+
+| Suite | Engine (`engines/`) | Headline Verified Results | Key Audited CSV |
+| :--- | :--- | :--- | :--- |
+| **Suites `M1–M3` & `C1–C4`** — Domain-Wall Shells, Covalent Tunneling, Larmor Induction & Static Chemistry | [`frustrated_mortar_m1_m3_engine.py`](engines/frustrated_mortar_m1_m3_engine.py), [`emergent_chemistry_engine.py`](engines/emergent_chemistry_engine.py) | `M1` $1s$ shell `E0 = 0.6326` (`90.76%` loc.), taste-3 spread **`0.160%`** (`ΔE_taste = 0.0994`) vs. dipole-active $1p$ spread **`0.245%`**, `M2` 1-fermion MO binding `-0.1902 / -0.0502` ($\xi = 0.873$, $R^2 = 0.9996$, `6.32×` bridge), `M3` near-field Larmor $q^2$ $R^2 = 0.99976$ (Gauss `7.76e-15`, ctrl `1.60e-28`), `C1` pseudo-JT bending $60^\circ\to 75^\circ$ (`+38.2%`), `C2` $T_d$ magic gap `0.3890` (**`21.2×`** linear), `C3` Voronoi real-space transfer `ΔQ_0 = +0.6068`, `p_x = 0.9828`, `C4` capture `V_1 = -0.1143` vs. `V_3^max = +0.0179` | [`mortar_detonator_summary.csv`](outputs/emergent_matter/mortar_detonator_summary.csv), [`emergent_chemistry_summary.csv`](outputs/emergent_matter/emergent_chemistry_summary.csv) |
+| **Suites `F1–F4` & `R1–R3`** — Live Fusion–Fission & Semiclassical Cooling | [`akn_peierls_ehrenfest_core.py`](engines/akn_peierls_ehrenfest_core.py), [`farfield_photon_cooling_engine.py`](engines/farfield_photon_cooling_engine.py) | `20+20` rev `8.88e-16` ($x$), `F1` breathing `T = 7.92` (`d ∈ [2.043, 2.750]`), `F2` $N_f=1$ capture (`1.309`) / $N_f=2$ rebound (`0.854`) / $N_f=3$ dissoc (`3.599`), `F3` attraction-free $1s^*$ snap `3.810`, `F4` Bohr–Wheeler-like $4\to 2+2$ (`α_crit = 0.289`, `d_end = 4.817`, orth `1.04e-14`), `R1C` Fresnel-crossover $f_{\mathrm{mag}} = 0.479$ ($v_{\mathrm{front}} = 1.020c$, Hertz $R^2 = 0.916$), `R2A` open decay (`E_abs = 0.0890`, `E_em,int = 0.3338`, `P_- = 0.551`) vs. PEC revival `0.156`, `R3C` bulk-damped cooling (`ΔE_cl = -0.0439`, `E_sink = 0.0330`, `σ_d` ratio `0.346`) | [`fusion_fission_summary.csv`](outputs/emergent_matter/fusion_fission_summary.csv), [`farfield_cooling_summary.csv`](outputs/emergent_matter/farfield_cooling_summary.csv) |
+| **Suites `P1–P4` & `EC2`** — Autonomous & Undriven Free-Wave Photofission | [`resonant_photofission_engine.py`](engines/resonant_photofission_engine.py), [`paper4_closure_engine.py`](engines/paper4_closure_engine.py) | `P1` bond softening peaks at `0.55 ω_0` (`d_max = 9.237`, `0.90 ω_0: 6.797`), `P2` **`55.8× / 61.5×`** frequency-over-intensity & **`123.9×`** polarization lockout, `P3` `Θ_crit = 0.524π` & heavy `2π` Rabi rescue (**`28.3×`** recoil suppression; `39.1%` higher-band leakage), `P4A` back-action `d_max = 6.278` (ledger `4.47e-4`), `EC2A` undriven ($E_{\mathrm{ext}} \equiv 0$, $n = 3.45$) `d_max = 5.592` (`ΔE_EM = -0.1618`, ledger `1.40e-4`, `P_- = 0.026%`, Gauss `8.03e-14`) vs. `EC2B` `2.317` (`E_KD → 1.2890`) & `EC2C` `2.492` | [`resonant_photofission_summary.csv`](outputs/emergent_matter/resonant_photofission_summary.csv), [`paper4_closure_summary.csv`](outputs/emergent_matter/paper4_closure_summary.csv) |
+| **Suites `SA1–SA4` & `EC1`** — Radiative Self-Assembly, Pauli Freeze-Out & 20-Pole Dirac-Sea Audit | [`self_assembly_engine.py`](engines/self_assembly_engine.py), [`paper4_closure_engine.py`](engines/paper4_closure_engine.py) | `SA1C` (`γ = 0.9`, `E_sink = 0.2680`): **`-33.9%`** late `T_kin` (`-66.1%` at `t=60`), `+31.2%` bonds vs. closed `SA1B`; `SA2` Pauli freeze-out `K=4` (`3.076 → 1.305`, **`-57.6%`**) & `K=6` (`4.448 → 2.438`, **`-45.2%`**); `EC1A` 20-pole Zolotarev `max P_- ∈ [0.012%, 0.151%]` (`>99.84%` positive, `|E| ∈ [0.501, 6.49]`); `EC1B` (`M_bulk = 2.4`): **`-58.8%`** cooling (`max P_- ≤ 0.033%`); `SA3` 8-core 3-seed mean `⟨N_b⟩ = 6.24`, `S_max = 5.89`, `2.67×–2.91×` bursts; `SA4` exploratory 2-seed `4A+4B` Voronoi `Q_A/Q_B = 2.333 / 1.667`, `α_WC = -0.333` (finite-cluster **`α_WC,fin = -0.166`**) | [`self_assembly_summary.csv`](outputs/emergent_matter/self_assembly_summary.csv), [`paper4_closure_summary.csv`](outputs/emergent_matter/paper4_closure_summary.csv) |
+
+---
+
 ## Visual Highlights
 
 ### Pillar 7 — 3D Regular BH Lasing vs. Pauli Quenching & Local 3+1D `PG + λφ⁴` Back-Reaction
@@ -104,6 +119,7 @@ This repository reports bare-metal numerical experiments and deliberately surfac
 - **Semiclassical & finite-volume scope (Pillars 4 & 7):** Pillar 4 uses an Ehrenfest coupling between a classical Hybrid-Whitney 3D bulk shell and a 12-qubit quantum horizon scrambler rather than full quantized bulk gravity. Pillar 7 evaluates free-fermion unitary Dirac-sea occupations and a classical local `PG + λφ⁴` PDE on finite waveguides with absorbing outer sponges.
 - **Finite-torus & phason-strain effects (Pillars 3 & 5):** Periodic rational Fibonacci approximants eliminate open-ball boundary wetting (`19.98% -> 0%`), while preserving small rational-approximant rank-2 phason-strain offsets relative to the infinite quasicrystal.
 - **Prescribed metrics, strong-strain acceleration & periodic near-field scope (Paper 3):** Suites `W1–W4`, `GC1`, `GW1–GW4`, and `GC2` evolve semiclassical Ehrenfest trajectories on prescribed background metrics (isotropic PPN, $S^3/H^3$, regularized isotropic Schwarzschild $\psi^4 I_3$ with $\epsilon^2 = 0.25$ yielding residual $\langle R_g^{(3)}\rangle = 9.429\times 10^{-3}$, homogeneous $k_{\mathrm{GW}} = 0$ TT bursts, or Ricci-flat Weyl tidal potentials) without dynamical metric back-reaction on $g_{ij}$; `GW1–GW3` use accelerated strains ($h_0 \in [0.04, 0.30]$), and periodic `AKN 3/2` ($L_{\mathrm{box}} = 7.206829$, half-box $3.603$ crossed at $t_{\mathrm{half}} = 52.43 / 16.32 / 15.86\text{–}16.12$) retains a fixed $t=0$ neutralizing charge background $\rho_0$ responsible for the `~96%` longitudinal Coulomb quadrupole in `GC2A`.
+- **Emergent-matter, semiclassical radiation & bulk-damper limits (Paper 4):** Mean-field Ehrenfest trajectories omit nuclear zero-point energy, tunneling, branching, and canonical detailed balance (`P3A` sharp `0.524π` threshold; `P3B` `39.1%` higher-band leakage); classical Maxwell evolution captures radiation reaction and classical-LDOS cavity control rather than vacuum-fluctuation spontaneous emission; periodic `AKN 3/2` magnetic damping ($\dot{B}=-d_1 E-\gamma_{\mathrm{rad}}B$, $Q\approx 0.99\text{--}1.12$) with temporal-gauge $\dot{A}=-E$ preserves Gauss/$d_2 B=0$ identically while accumulating synthetic gauge curl $d_1 A \neq B$ (`0.147–0.763`); `EC2` dielectric scaling ($n=3.45$) adds $\sqrt{n}=1.86\times$ peak-$E$ / $11.9\times$ screening vs. an enlarged $n=1$ torus; `M1` carries $\Delta E_{\mathrm{taste}} = 0.0994$ splitting at $a_{\mathrm{edge}} = 1$ under spinless 1-fermion-per-level occupancy; and `SA4` reports exploratory 2-seed sorting (`α_WC = -0.333`, finite-cluster `α_WC,fin = -0.166`).
 
 ---
 
@@ -112,21 +128,24 @@ This repository reports bare-metal numerical experiments and deliberately surfac
 ```text
 kappa_equals_fifty/
 ├── core/                        # 120-cell topology, 6D->3D AKN cut-and-project & cochain builders
-├── engines/                     # 8 flagship + 5 Paper 2 + 5 Paper 3 engines + baseline engines
+├── engines/                     # 8 flagship + 5 Paper 2 + 5 Paper 3 + 6 Paper 4 engines + baseline engines
 ├── benchmarks/
 │   ├── whitney/                 # Paper 1 (flagship): 9 Hybrid-Whitney pillar benchmarks (test_pillar*.py)
 │   ├── icosahedral_phason/      # Paper 2 (v1.1.0): 4 Suites I, D, PD, Ph runners
 │   ├── curved_gr_gw/            # Paper 3 (v1.2.0): 5 Suites W, GC1, B, GW, GC2 runners
+│   ├── emergent_matter/         # Paper 4 (v1.3.0): 7 Suites M1-M3, C, F, R, P, SA, EC1-EC2 runners
 │   └── baseline_dec/            # 18 archived diagonal-DEC & automaton verification scripts
 ├── outputs/
 │   ├── whitney/                 # Paper 1: 30 strictly rectangular zero-NaN CSVs & 9 PNG figures
 │   ├── icosahedral_phason/      # Paper 2: 16 strictly rectangular zero-NaN CSVs & 7 PNG figures
 │   ├── curved_gr_gw/            # Paper 3: 17 strictly rectangular zero-NaN CSVs (5,101 rows) & 5 PNG figures
+│   ├── emergent_matter/         # Paper 4: 26 strictly rectangular zero-NaN CSVs (13,329 rows) & 11 PNG figures
 │   └── baseline_dec/            # 114 archived baseline CSVs & diagnostic PNG figures
 ├── papers/
 │   ├── flagship_paper/          # Paper 1 PRD manuscript source, figures, bib & number verifier
 │   ├── icosahedral_phason_paper/# Paper 2 PRB manuscript source, figures, bib & number verifier
-│   └── curved_gr_gw_paper/      # Paper 3 PRD manuscript source, figures, bib & number verifier
+│   ├── curved_gr_gw_paper/      # Paper 3 PRD manuscript source, figures, bib & number verifier
+│   └── emergent_matter_paper/   # Paper 4 PRD manuscript source, figures, bib & number verifier
 ├── tests/
 │   └── audit_repo.py            # One-command syntax, zero-FFT AST, import & CSV/PNG audit
 ├── CITATION.cff
@@ -143,6 +162,7 @@ kappa_equals_fifty/
 - **Paper 1 compiled preprint PDF:** Hosted on Zenodo under Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
 - **Paper 2 (Companion, `v1.1.0`) manuscript source & verifier:** [`papers/icosahedral_phason_paper/main.tex`](papers/icosahedral_phason_paper/main.tex) (`revtex4-2`, two-column Physical Review B layout), [`papers/icosahedral_phason_paper/references.bib`](papers/icosahedral_phason_paper/references.bib) (`49` cited entries), [`papers/icosahedral_phason_paper/build_paper_figures.py`](papers/icosahedral_phason_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/icosahedral_phason/*.csv`), and `python papers/icosahedral_phason_paper/verify_manuscript_numbers.py` (`42/42` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
 - **Paper 3 (Companion, `v1.2.0`) manuscript source & verifier:** [`papers/curved_gr_gw_paper/main.tex`](papers/curved_gr_gw_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout), [`papers/curved_gr_gw_paper/references.bib`](papers/curved_gr_gw_paper/references.bib) (`58` cited entries), [`papers/curved_gr_gw_paper/build_paper_figures.py`](papers/curved_gr_gw_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/curved_gr_gw/*.csv`), and `python papers/curved_gr_gw_paper/verify_manuscript_numbers.py` (`50/50` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247) (excluded from Git via `.gitignore`; rebuilds cleanly in `13` pages with `pdflatex` + `bibtex`).
+- **Paper 4 (Companion, `v1.3.0`) manuscript source & verifier:** [`papers/emergent_matter_paper/main.tex`](papers/emergent_matter_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout), [`papers/emergent_matter_paper/references.bib`](papers/emergent_matter_paper/references.bib) (`62` cited entries, `0` uncited), [`papers/emergent_matter_paper/build_paper_figures.py`](papers/emergent_matter_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/emergent_matter/*.csv`), and `python papers/emergent_matter_paper/verify_manuscript_numbers.py` (`77/77` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25767072`](https://doi.org/10.5281/zenodo.25767072) (excluded from Git via `.gitignore`; rebuilds cleanly in `14` pages with `pdflatex` + `bibtex`).
 
 ---
 
@@ -171,6 +191,15 @@ python benchmarks/curved_gr_gw/test_curved_optics_clocks.py
 python benchmarks/curved_gr_gw/test_gw_tidal_fission.py
 python benchmarks/curved_gr_gw/test_tidal_qed_bridge.py
 
+# Paper 4 (v1.3.0): reproduce emergent chemistry, fusion-fission, photofission & self-assembly
+python benchmarks/emergent_matter/test_brick_mortar_m1_m3.py
+python benchmarks/emergent_matter/test_emergent_chemistry.py
+python benchmarks/emergent_matter/test_fusion_fission.py
+python benchmarks/emergent_matter/test_farfield_photon_cooling.py
+python benchmarks/emergent_matter/test_resonant_photofission.py
+python benchmarks/emergent_matter/test_self_assembly.py
+python benchmarks/emergent_matter/test_paper4_closure.py
+
 # Earlier diagonal-DEC / automaton baseline benchmarks remain runnable
 python benchmarks/baseline_dec/verify_phase1_120cell.py
 ```
@@ -179,4 +208,4 @@ python benchmarks/baseline_dec/verify_phase1_120cell.py
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.2.0`, released `2026-12-25`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), Paper 1 Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387), Paper 2 Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272), Paper 3 Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247)). Releases `v1.0.1` and `v1.1.0` remain archived under the same software Concept DOI.
+See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.3.0`, released `2026-12-29`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), Paper 1 Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387), Paper 2 Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272), Paper 3 Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247), Paper 4 Concept DOI [`10.5281/zenodo.25767072`](https://doi.org/10.5281/zenodo.25767072)). Releases `v1.0.1`, `v1.1.0`, and `v1.2.0` remain archived under the same software Concept DOI.

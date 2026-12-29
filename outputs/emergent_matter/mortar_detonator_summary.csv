@@ -1,0 +1,42 @@
+experiment,metric,value,units,status,notes
+startup,mortar_herm_sterile,0,max_abs,PASS,Uniform m=+2.0
+startup,mortar_herm_frustrated,0,max_abs,PASS,Brick r=1.6
+startup,mortar_sterile_min_abs_E,2,energy,PASS,0 mid-gap states
+startup,mortar_transform_resid,1.026956298e-15,max_abs,PASS,Complex vs real S-transform
+M1,s_mode_E0_r1.6,0.6325877238,energy,PASS,1-fold ground shell
+M1,s_mode_shell_frac_r1.6,0.9076182568,fraction,PASS,|r-1.6|<0.75 (>85%)
+M1,p_triplet_spread_pct,0.1595256481,percent,PASS,AKN isotropy spread
+M1,jackiw_rebbi_slope,2.494167564,energy*len,PASS,a in a/r_brick + b
+M1,jackiw_rebbi_R2,0.9778117742,R2,PASS,"r_brick in [1.0, 2.2]"
+M2,dE_bind_d1.8,-0.190216139,energy,PASS,1-mortar attraction
+M2,dE_2ferm_d1.8,-0.05024668553,energy,PASS,2-mortar curve
+M2,tunnel_xi,0.8733126994,length,PASS,d>=2.3 exp(-d/xi)
+M2,tunnel_R2,0.999555681,R2,PASS,Exponential fit
+M2,bridge_ratio_d2.4,6.322053238,ratio,PASS,Bond vs anti mid-plane
+M2,d_omega_d2.4,0.1973886381,energy,PASS,E_anti - E_bond at d=2.4
+startup,qed_pole_rel_err,2.268617755e-15,rel_err,PASS,18-pole Zolotarev
+startup,qed_gauge_cov_err,6.47585406e-16,rel_err,PASS,Cell-anchored Peierls
+startup,qed_noether_fd_err,9.527800249e-08,rel_err,PASS,Adjoint vs central FD
+startup,qed_continuity_err,5.767955558e-17,max_abs,PASS,d_t(q rho) - d0^T J
+M3,larmor_q2_R2,0.9997563083,R2,PASS,"q in [0, 0.25, 0.50, 0.75]"
+M3,ground_ctrl_E_em,1.596733738e-28,energy,PASS,Stationary ctrl q=0.50
+M3,exc_q0.50_E_em,0.008433921951,energy,PASS,End of t=12.0
+M3,exc_q0.50_f_ext,0.3095350708,fraction,PASS,Exterior r>2.4
+M3,dipole_omega_err_pct,0.2665485653,percent,PASS,Zero-FFT fit vs d_omega
+M3,max_gauss_err_q0.75,7.757683385e-15,max_abs,PASS,Exact Gauss law
+M3,max_norm_drift_q0.75,7.083222897e-14,max_abs,PASS,M_flat unitarity
+M3,max_div_B_q0.75,4.163336342e-17,max_abs,PASS,Exact d2 B = 0
+M3,max_dE_q0.75,4.778931141e-05,max_abs,PASS,Total energy drift
+startup,river_c_AKN,0.9832838581,speed,PASS,Lumped flat bar speed
+startup,river_boson_rev_err,8.913952394e-15,rel_err,PASS,40+40 CN steps v=0.42c
+M4A,boson_f_esc_0.42c,0.5789346985,fraction,PASS,Clean escape (>0.50)
+M4A,boson_f_esc_1.00c,0.08967433689,fraction,PASS,Apparent horizon stall
+M4A,boson_f_esc_1.25c,0.02017908814,fraction,PASS,Deadlock trap (<0.05)
+M4A,kd_f_esc_0.42c,0.6587100881,fraction,PASS,Clean escape (>0.50)
+M4A,kd_f_esc_1.25c,0.2260851895,fraction,PASS,Suppressed escape (<0.30)
+M4A,kd_max_norm_drift,7.747136266e-13,max_abs,PASS,Unitary CN (<1e-12)
+M4B,bounce_E_ext_0.42c,0.8331882123,energy,PASS,Supernova detonation
+M4B,bounce_E_ext_1.15c,0.4087498627,energy,PASS,Trapped behind horizon
+M4B,bounce_ext_ratio,2.038381632,ratio,PASS,0.42c / 1.15c (>1.8x)
+M4B,bounce_core_ratio,2.058358426,ratio,PASS,1.15c / 0.42c (>1.7x)
+M4B,bounce_max_abs_phi_1.15c,0.8134906079,amp,PASS,Regular finite ceiling

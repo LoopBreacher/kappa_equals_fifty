@@ -1,0 +1,62 @@
+experiment,metric,value,units,status,notes
+startup,nnz_d1d0,0,count,PASS,Periodic AKN 3/2 q=0
+startup,nnz_d2d1,0,count,PASS,Periodic AKN 3/2 q=0
+startup,vol_err,0,len^3,PASS,|sum(V_c) - L_box^3|
+startup,imag_resid,0,max_abs,PASS,S^dag H_c S - H_real
+startup,herm_err,0,max_abs,PASS,H_c - H_c^dag
+startup,spec_resid,3.219646771e-15,max_abs,PASS,Lowest 6 modes
+startup,coul_fd_err,7.200526673e-10,rel_err,PASS,C^inf torus Coulomb
+startup,chirality_rel_err,0,rel_err,PASS,s_c(Psi) identity
+startup,hf_fd_rel_err,6.905537381e-08,rel_err,PASS,Dimer d=2.4 1s core0
+startup,oct_spread_pct,0.1260189736,percent,PASS,4 octant torus sites
+startup,oct_rms_pct,0.05148038834,percent,PASS,4 octant torus sites
+startup,d_eq_1s,2.203114427,len,PASS,Root of F_in_tot = 0
+startup,pos_rev_err,8.881784197e-16,max_abs,PASS,20+20 Ehrenfest
+startup,vel_rev_err,2.175768825e-10,max_abs,PASS,20+20 Ehrenfest
+startup,psi_rev_err,8.309542061e-15,max_abs,PASS,20+20 Ehrenfest
+startup,rev_orth_err,1.33226763e-15,max_abs,PASS,20+20 Ehrenfest
+F1,d_min,2.043475824,len,PASS,Stretched dimer d(0)=2.75
+F1,d_max,2.75,len,PASS,Stretched dimer d(0)=2.75
+F1,T_vib,7.92,time,PASS,Estimated breathing period
+F1,n_cycles,2.651515152,cycles,PASS,t_end=21.0
+F1,T_kin_max,0.02345591089,energy,PASS,Peak vibrational KE
+F1,rel_E_drift,6.325489014e-05,ratio,PASS,|dE_tot/E_tot|
+F1,max_orth_err,1.35447209e-14,max_abs,PASS,Norm conservation
+F1,fid_min,0.9441254506,ratio,PASS,BO fidelity
+F2A,h_min,1.309109298,len,PASS,Nf=1 1s exothermic capture
+F2A,h_end,1.615697305,len,PASS,Bound vibrating triangle
+F2A,d13_end,2.280324395,len,PASS,Final bond 1-3
+F2A,d23_end,2.461159773,len,PASS,Final bond 2-3
+F2A,rel_E_drift,6.227223943e-05,ratio,PASS,|dE_tot/E_tot|
+F2A,max_orth_err,7.10544091e-15,max_abs,PASS,Norm error
+F2A,fid_min,0.8705356623,ratio,PASS,LZ BO fidelity
+F2B,h_min,2.318714365,len,PASS,Nf=2 Pauli turning point
+F2B,h_end,3.172914861,len,PASS,Clean outward rebound
+F2B,rebound_dh,0.8542004964,len,PASS,h_end - h_min > 0.50
+F2B,d12_max,2.533292823,len,PASS,Target dimer stayed bound
+F2B,max_orth_err,9.764340782e-14,max_abs,PASS,2-fermion Pauli orth
+F2B,fid_min,0.8603752403,ratio,PASS,LZ BO fidelity
+F2C,d12_max,3.598858071,len,PASS,Nf=3 target dimer dissociated
+F2C,h_min,0.5241924739,len,PASS,Nf=3 saturated collapse
+F2C,max_orth_err,1.31284163e-13,max_abs,PASS,3-fermion Pauli orth
+F3,dE_exc_1s_star,0.2757111701,energy,PASS,E(1s*) - E(1s) at d_eq
+F3A,max_dev_deq,0.01533782404,len,PASS,Bound control
+F3B,d_max_mi,3.596112502,len,PASS,Antibonding snap (alpha_C=0)
+F3B,d_end_unw,3.80951342,len,PASS,Unwrapped separation
+F3B,T_kin_max,0.04409963204,energy,PASS,Kinetic recoil release
+F3B,rel_E_drift,6.399376895e-05,ratio,PASS,|dE_tot/E_tot|
+F3B,max_orth_err,7.438523393e-15,max_abs,PASS,Norm conservation
+F4,tetra_shell_gap,0.3956497301,energy,PASS,a1+t2 magic gap at s=0
+F4,T_kin_kick,0.5292,energy,PASS,"M_core=6.0, v_quad=0.21"
+F4,alpha_crit_dyn,0.2893687826,coupling,PASS,Barrier == T_kin(0)
+F4,alpha_crit_static,2.38,coupling,PASS,Barrier vanishes
+F4_sub,d_pair_max,2.57505608,len,PASS,ac=0.0 bound
+F4_sub,d_pair_end,1.667094829,len,PASS,ac=0.0 turned back
+F4_mid,d_pair_end,3.297193823,len,PASS,ac=0.7 saddle dwell
+F4_sup,d_pair_end_unw,4.817056442,len,PASS,ac=1.3 4->2+2
+F4_sup,d01_end,2.203018275,len,PASS,Daughter dimer 0-1 intact
+F4_sup,d23_end,2.377884937,len,PASS,Daughter dimer 2-3 intact
+F4_sup,T_kin_end,0.3328281752,energy,PASS,Post-saddle KE
+F4_sup,rel_E_drift,2.803305676e-05,ratio,PASS,|dE_tot/E_tot|
+F4_sup,max_orth_err,1.037388419e-14,max_abs,PASS,4-fermion Pauli orth
+F4_sup,fid_min,0.7902430208,ratio,PASS,BO fidelity

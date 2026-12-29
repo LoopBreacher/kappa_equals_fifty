@@ -1,0 +1,259 @@
+experiment,metric,value,units,status,notes
+startup,pole_rel_err,6.926425402180553e-16,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,gauge_cov_err,7.555678206691921e-16,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,cont_inst_err,1.0408340855860843e-17,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,cont_cn_err,1.0175237388776459e-16,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,hf_A_fd_err,7.124745985328782e-09,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,live20_gauss_err,5.837127656227459e-15,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,live20_div_B,1.4094628242311558e-18,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,live20_orth_err,9.43689570931383e-15,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,live20_dE_ledger,7.242375875016194e-06,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,live20_E_rad_sink,0.00017943642647350361,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,q0_recovery_err,1.6653345369377348e-15,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+startup,q0_K6_Nf3_dE_ledger,2.9794563074503344e-06,abs/rel,PASS,"K=6,Nf=3 multi-fermion startup audit"
+SA1A,N_bonds_late,4.580952380952381,nat,INFO,SA1A_K6_q0
+SA1A,S_max_late,4.723809523809524,nat,INFO,SA1A_K6_q0
+SA1A,d_pair_late,3.380176861982727,nat,INFO,SA1A_K6_q0
+SA1A,R_g_late,2.0345600102340438,nat,INFO,SA1A_K6_q0
+SA1A,T_kin_late,0.07869123497614262,nat,INFO,SA1A_K6_q0
+SA1A,E_rad_sink_end,0.0,nat,INFO,SA1A_K6_q0
+SA1A,dE_cluster_end,-3.4425240513336064e-05,nat,INFO,SA1A_K6_q0
+SA1A,N_tri_late,0.7238095238095238,nat,INFO,SA1A_K6_q0
+SA1A,N_tet_late,0.0,nat,INFO,SA1A_K6_q0
+SA1A,max_gauss_err,0.0,err,PASS,SA1A_K6_q0
+SA1A,max_div_B,0.0,err,PASS,SA1A_K6_q0
+SA1A,max_orth_err,5.735412145213559e-13,err,PASS,SA1A_K6_q0
+SA1A,max_dE_ledger,3.4425240513336064e-05,err,PASS,SA1A_K6_q0
+SA1B,N_bonds_late,3.3904761904761904,nat,INFO,SA1B_K6_closed
+SA1B,S_max_late,3.961904761904762,nat,INFO,SA1B_K6_closed
+SA1B,d_pair_late,3.43170476709755,nat,INFO,SA1B_K6_closed
+SA1B,R_g_late,1.7430810808035406,nat,INFO,SA1B_K6_closed
+SA1B,T_kin_late,0.047898092452572164,nat,INFO,SA1B_K6_closed
+SA1B,E_rad_sink_end,0.0,nat,INFO,SA1B_K6_closed
+SA1B,dE_cluster_end,-0.03539001477545001,nat,INFO,SA1B_K6_closed
+SA1B,N_tri_late,0.42857142857142855,nat,INFO,SA1B_K6_closed
+SA1B,N_tet_late,0.0,nat,INFO,SA1B_K6_closed
+SA1B,max_gauss_err,1.8110513089197866e-14,err,PASS,SA1B_K6_closed
+SA1B,max_div_B,4.640385298237959e-17,err,PASS,SA1B_K6_closed
+SA1B,max_orth_err,5.0182080713057076e-14,err,PASS,SA1B_K6_closed
+SA1B,max_dE_ledger,3.665943324193677e-05,err,PASS,SA1B_K6_closed
+SA1C,N_bonds_late,4.447619047619048,nat,PASS,SA1C_K6_cool
+SA1C,S_max_late,4.6,nat,PASS,SA1C_K6_cool
+SA1C,d_pair_late,3.378176318539198,nat,PASS,SA1C_K6_cool
+SA1C,R_g_late,2.0263505434897024,nat,PASS,SA1C_K6_cool
+SA1C,T_kin_late,0.051986432246448985,nat,PASS,SA1C_K6_cool
+SA1C,E_rad_sink_end,0.2679877237587007,nat,PASS,SA1C_K6_cool
+SA1C,dE_cluster_end,-0.31943606435519967,nat,PASS,SA1C_K6_cool
+SA1C,N_tri_late,0.22857142857142856,nat,PASS,SA1C_K6_cool
+SA1C,N_tet_late,0.0,nat,PASS,SA1C_K6_cool
+SA1C,max_gauss_err,3.715777685542321e-14,err,PASS,SA1C_K6_cool
+SA1C,max_div_B,3.469446951953614e-17,err,PASS,SA1C_K6_cool
+SA1C,max_orth_err,4.8405723873656825e-14,err,PASS,SA1C_K6_cool
+SA1C,max_dE_ledger,0.00016096626225614585,err,PASS,SA1C_K6_cool
+SA2_Static,K4_Nf1_OctTet_minus_Gas,-0.18628226447605278,energy,PASS,K=4 Nf=1 Tet vs Gas
+SA2_Static,K4_Nf4_Mon_minus_2D,-0.06794529489802237,energy,PASS,K=4 Nf=4 Pauli unbound
+SA2_Static,K6_Nf1_Oct_minus_Gas,-0.16867621705101532,energy,PASS,K=6 Nf=1 Oct vs Gas
+SA2_Static,K6_Nf2_2Tri_minus_Oct,-0.04717068060083962,energy,PASS,K=6 Nf=2 favors 2x triangles over oct
+SA2_Static,K4_Nf4_Tet_minus_Mon,-0.22286873555223785,energy,INFO,K=4 Nf=4 a1+t2 magic shell vs monomers
+SA2_Static,K6_Nf3_3D_minus_Oct,0.058158527838243934,energy,INFO,K=6 Nf=3 placed 3x dimers vs oct
+SA2_Static,K6_Nf6_Mon_minus_3D,-0.30700635510474417,energy,PASS,K=6 Nf=6 2-body Pauli barrier (Mon < 3D)
+SA2_Static,K6_Nf6_Oct_minus_Mon,-0.07775662240599956,energy,INFO,K=6 Nf=6 a1g+t1u+eg magic shell vs monomers
+SA2A_Nf1,N_bonds_late,3.0761904761904764,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,S_max_late,3.580952380952381,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,n_dimers_late,0.20952380952380953,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,N_tri_late,0.3904761904761905,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,N_tet_late,0.0,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,d_pair_late,2.762805471200166,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,T_kin_late,0.04648566887152302,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,E_rad_sink_end,0.3349521177146746,nat,PASS,SA2A_K4_Nf1
+SA2A_Nf1,max_gauss_err,4.971717482149529e-14,err,PASS,SA2A_K4_Nf1
+SA2A_Nf1,max_div_B,3.469446951953614e-17,err,PASS,SA2A_K4_Nf1
+SA2A_Nf1,max_orth_err,6.417089082333405e-14,err,PASS,SA2A_K4_Nf1
+SA2A_Nf1,max_dE_ledger,0.000243760122313752,err,PASS,SA2A_K4_Nf1
+SA2A_Nf2,N_bonds_late,2.4571428571428573,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,S_max_late,2.914285714285714,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,n_dimers_late,1.0857142857142856,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,N_tri_late,0.0,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,N_tet_late,0.0,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,d_pair_late,3.143277584603904,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,T_kin_late,0.03225173075631575,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,E_rad_sink_end,0.29795206931506246,nat,PASS,SA2A_K4_Nf2
+SA2A_Nf2,max_gauss_err,3.5416114485542494e-14,err,PASS,SA2A_K4_Nf2
+SA2A_Nf2,max_div_B,3.469446951953614e-17,err,PASS,SA2A_K4_Nf2
+SA2A_Nf2,max_orth_err,6.372680161348399e-14,err,PASS,SA2A_K4_Nf2
+SA2A_Nf2,max_dE_ledger,0.0001648271543257529,err,PASS,SA2A_K4_Nf2
+SA2A_Nf4,N_bonds_late,1.3047619047619048,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,S_max_late,1.9047619047619047,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,n_dimers_late,1.3047619047619048,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,N_tri_late,0.0,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,N_tet_late,0.0,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,d_pair_late,3.6314232849425747,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,T_kin_late,0.015847306335551568,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,E_rad_sink_end,0.20267950402772056,nat,PASS,SA2A_K4_Nf4
+SA2A_Nf4,max_gauss_err,4.810041254188491e-14,err,PASS,SA2A_K4_Nf4
+SA2A_Nf4,max_div_B,2.0816681711721685e-17,err,PASS,SA2A_K4_Nf4
+SA2A_Nf4,max_orth_err,1.0591527654923993e-13,err,PASS,SA2A_K4_Nf4
+SA2A_Nf4,max_dE_ledger,6.976688450155422e-05,err,PASS,SA2A_K4_Nf4
+SA2B_Nf2,N_bonds_late,3.4952380952380953,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,S_max_late,4.0,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,n_dimers_late,0.38095238095238093,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,N_tri_late,0.14285714285714285,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,N_tet_late,0.0,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,d_pair_late,3.484927054031931,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,T_kin_late,0.06048558842049824,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,E_rad_sink_end,0.18928572061081927,nat,PASS,SA2B_K6_Nf2
+SA2B_Nf2,max_gauss_err,2.1094237467877974e-14,err,PASS,SA2B_K6_Nf2
+SA2B_Nf2,max_div_B,1.5612511283791264e-17,err,PASS,SA2B_K6_Nf2
+SA2B_Nf2,max_orth_err,7.738254481637341e-14,err,PASS,SA2B_K6_Nf2
+SA2B_Nf2,max_dE_ledger,0.00015158648196234026,err,PASS,SA2B_K6_Nf2
+SA2B_Nf3,N_bonds_late,4.019047619047619,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,S_max_late,4.752380952380952,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,n_dimers_late,0.3523809523809524,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,N_tri_late,0.0,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,N_tet_late,0.0,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,d_pair_late,3.4609408375217465,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,T_kin_late,0.042094588164672514,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,E_rad_sink_end,0.1983787024082231,nat,PASS,SA2B_K6_Nf3
+SA2B_Nf3,max_gauss_err,4.3194614551822497e-14,err,PASS,SA2B_K6_Nf3
+SA2B_Nf3,max_div_B,1.474514954580286e-17,err,PASS,SA2B_K6_Nf3
+SA2B_Nf3,max_orth_err,7.442794711147328e-14,err,PASS,SA2B_K6_Nf3
+SA2B_Nf3,max_dE_ledger,0.0001645920034545334,err,PASS,SA2B_K6_Nf3
+SA2B_Nf6,N_bonds_late,2.4380952380952383,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,S_max_late,3.2476190476190476,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,n_dimers_late,0.4,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,N_tri_late,0.0,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,N_tet_late,0.0,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,d_pair_late,3.5224974814848196,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,T_kin_late,0.01782308030848718,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,E_rad_sink_end,0.28972656598290414,nat,PASS,SA2B_K6_Nf6
+SA2B_Nf6,max_gauss_err,4.2243986086987206e-14,err,PASS,SA2B_K6_Nf6
+SA2B_Nf6,max_div_B,1.734723475976807e-17,err,PASS,SA2B_K6_Nf6
+SA2B_Nf6,max_orth_err,1.3389289676979388e-13,err,PASS,SA2B_K6_Nf6
+SA2B_Nf6,max_dE_ledger,0.00027988912229481855,err,PASS,SA2B_K6_Nf6
+SA2A_freeze,Nb_ratio_Nf4_over_Nf1,0.4241486068111455,ratio,PASS,Pauli noble-gas suppression K=4
+SA2B_freeze,Nb_ratio_Nf6_over_Nf1,0.5481798715203426,ratio,PASS,Pauli noble-gas suppression K=6
+SA3_Nf2_s31,N_bonds_late,6.844036697247707,nat,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,S_max_late,6.091743119266055,nat,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,N_tri_late,0.5596330275229358,nat,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,N_tet_late,0.0,nat,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,d_pair_late,3.183336423365268,nat,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,T_kin_late,0.056266691334413275,nat,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,E_rad_sink_end,0.2462149553317897,nat,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,max_gauss_err,2.749189764728044e-14,err,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,max_div_B,2.0816681711721685e-17,err,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,max_orth_err,6.672440377997191e-14,err,PASS,SA3_Nf2_s31
+SA3_Nf2_s31,max_dE_ledger,0.00015105802412973546,err,PASS,SA3_Nf2_s31
+SA3_Nf2_s32,N_bonds_late,5.862385321100917,nat,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,S_max_late,5.706422018348624,nat,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,N_tri_late,0.3577981651376147,nat,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,N_tet_late,0.0,nat,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,d_pair_late,3.335498357521051,nat,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,T_kin_late,0.05932759288782851,nat,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,E_rad_sink_end,0.23434885323125282,nat,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,max_gauss_err,3.8039016381219426e-14,err,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,max_div_B,1.496198998029996e-17,err,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,max_orth_err,4.884981308350689e-14,err,PASS,SA3_Nf2_s32
+SA3_Nf2_s32,max_dE_ledger,0.00019948761673038717,err,PASS,SA3_Nf2_s32
+SA3_Nf2_s33,N_bonds_late,6.027522935779817,nat,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,S_max_late,5.871559633027523,nat,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,N_tri_late,0.3486238532110092,nat,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,N_tet_late,0.0,nat,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,d_pair_late,3.143616941082777,nat,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,T_kin_late,0.0728292425109866,nat,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,E_rad_sink_end,0.16490030750872003,nat,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,max_gauss_err,3.208197596471507e-14,err,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,max_div_B,1.9081958235744878e-17,err,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,max_orth_err,6.283862319378386e-14,err,PASS,SA3_Nf2_s33
+SA3_Nf2_s33,max_dE_ledger,0.00021872549002344144,err,PASS,SA3_Nf2_s33
+SA3_Nf4_s31,N_bonds_late,6.889908256880734,nat,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,S_max_late,7.10091743119266,nat,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,N_tri_late,0.3211009174311927,nat,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,N_tet_late,0.0,nat,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,d_pair_late,3.4457007438923646,nat,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,T_kin_late,0.05599919610876241,nat,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,E_rad_sink_end,0.28837303517861995,nat,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,max_gauss_err,2.9656832545299494e-14,err,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,max_div_B,1.9081958235744878e-17,err,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,max_orth_err,9.969802761133906e-14,err,PASS,SA3_Nf4_s31
+SA3_Nf4_s31,max_dE_ledger,0.0001997558354762674,err,PASS,SA3_Nf4_s31
+SA3_Nf2_q0,N_bonds_late,6.18348623853211,nat,INFO,SA3_Nf2_q0
+SA3_Nf2_q0,S_max_late,4.926605504587156,nat,INFO,SA3_Nf2_q0
+SA3_Nf2_q0,N_tri_late,0.8807339449541285,nat,INFO,SA3_Nf2_q0
+SA3_Nf2_q0,N_tet_late,0.0,nat,INFO,SA3_Nf2_q0
+SA3_Nf2_q0,d_pair_late,3.1677632401937665,nat,INFO,SA3_Nf2_q0
+SA3_Nf2_q0,T_kin_late,0.08646951967003001,nat,INFO,SA3_Nf2_q0
+SA3_Nf2_q0,E_rad_sink_end,0.0,nat,INFO,SA3_Nf2_q0
+SA3_Nf2_q0,max_gauss_err,0.0,err,PASS,SA3_Nf2_q0
+SA3_Nf2_q0,max_div_B,0.0,err,PASS,SA3_Nf2_q0
+SA3_Nf2_q0,max_orth_err,5.482281295599023e-13,err,PASS,SA3_Nf2_q0
+SA3_Nf2_q0,max_dE_ledger,7.661497397659645e-05,err,PASS,SA3_Nf2_q0
+SA3_Nf2_ens,N_bonds_late_mean,6.244648318042813,bonds,PASS,3-seed cooled Nf=2 mean
+SA3_Nf2_ens,S_max_late_mean,5.889908256880734,cores,PASS,3-seed cooled Nf=2 mean
+SA3_Nf2_ens,N_tri_late_mean,0.4220183486238532,cliques,PASS,3-seed cooled Nf=2 mean
+SA3_Nf2_ens,N_tet_late_mean,0.0,cliques,INFO,3-seed cooled Nf=2 mean
+SA3_Nf2_ens,E_rad_sink_mean,0.21515470535725414,energy,PASS,3-seed cooled Nf=2 mean
+SA3_flash_s31,r_comp_zero_lag,-0.6427238065632747,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,r_comp_peak_lag,-0.4604364989272317,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,lag_comp_peak_t,2.88,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,r_bond_zero_lag,-0.03672692190501864,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,r_bond_peak_lag,-0.03441172800618485,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,lag_bond_peak_t,0.96,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,P_rad_mean,0.003726431194628609,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,P_rad_max,0.009954097113643935,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,burst_ratio,2.671214519670207,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s31,t_flash_peak,64.8,corr/ratio,INFO,Capture flash stats SA3_Nf2_s31
+SA3_flash_s32,r_comp_zero_lag,0.043401953202951156,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,r_comp_peak_lag,0.0728976749349188,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,lag_comp_peak_t,2.88,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,r_bond_zero_lag,-0.0648055473863335,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,r_bond_peak_lag,0.007499118599563273,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,lag_bond_peak_t,2.88,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,P_rad_mean,0.0035492604925541267,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,P_rad_max,0.01034176332394512,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,burst_ratio,2.9137797424676926,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s32,t_flash_peak,66.0,corr/ratio,INFO,Capture flash stats SA3_Nf2_s32
+SA3_flash_s33,r_comp_zero_lag,0.08145005479356554,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,r_comp_peak_lag,0.10086104507258091,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,lag_comp_peak_t,0.96,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,r_bond_zero_lag,-0.0818374642765209,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,r_bond_peak_lag,0.034332187877995586,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,lag_bond_peak_t,2.88,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,P_rad_mean,0.002496396644800477,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,P_rad_max,0.006702578247123955,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,burst_ratio,2.684901159871433,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA3_flash_s33,t_flash_peak,65.75999999999999,corr/ratio,INFO,Capture flash stats SA3_Nf2_s33
+SA4_4A4B_s41,N_bonds_late,7.798165137614679,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,S_max_late,7.201834862385321,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,N_AA_late,1.4770642201834863,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,N_AB_late,5.752293577981652,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,N_BB_late,0.5688073394495413,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,alpha_WC_late,-0.5014999271880007,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,d_AA_nn_late,2.8507826694442326,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,d_AB_nn_late,2.2076876880450946,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,d_BB_nn_late,2.647286110214919,nat,INFO,SA4_4A4B_s41
+SA4_4A4B_s41,Q_A_late,2.3676915069101176,nat,PASS,SA4_4A4B_s41
+SA4_4A4B_s41,Q_B_late,1.6323084930897045,nat,PASS,SA4_4A4B_s41
+SA4_4A4B_s41,E_rad_sink_end,0.3588510486013458,nat,PASS,SA4_4A4B_s41
+SA4_4A4B_s41,max_gauss_err,2.861599845971341e-14,err,PASS,SA4_4A4B_s41
+SA4_4A4B_s41,max_div_B,3.469446951953614e-17,err,PASS,SA4_4A4B_s41
+SA4_4A4B_s41,max_orth_err,1.0058620603103918e-13,err,PASS,SA4_4A4B_s41
+SA4_4A4B_s41,max_dE_ledger,0.00026268277539109874,err,PASS,SA4_4A4B_s41
+SA4_4A4B_s42,N_bonds_late,5.513761467889908,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,S_max_late,5.587155963302752,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,N_AA_late,2.293577981651376,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,N_AB_late,3.220183486238532,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,N_BB_late,0.0,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,alpha_WC_late,-0.1637396242900829,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,d_AA_nn_late,2.5628640425088522,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,d_AB_nn_late,2.5332983477978117,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,d_BB_nn_late,2.9060819736029804,nat,INFO,SA4_4A4B_s42
+SA4_4A4B_s42,Q_A_late,2.2988924916774436,nat,PASS,SA4_4A4B_s42
+SA4_4A4B_s42,Q_B_late,1.7011075083223348,nat,PASS,SA4_4A4B_s42
+SA4_4A4B_s42,E_rad_sink_end,0.25828684245911987,nat,PASS,SA4_4A4B_s42
+SA4_4A4B_s42,max_gauss_err,3.7914116290949096e-14,err,PASS,SA4_4A4B_s42
+SA4_4A4B_s42,max_div_B,1.5612511283791264e-17,err,PASS,SA4_4A4B_s42
+SA4_4A4B_s42,max_orth_err,1.56097357262297e-13,err,PASS,SA4_4A4B_s42
+SA4_4A4B_s42,max_dE_ledger,0.00013897855216704613,err,PASS,SA4_4A4B_s42
+SA4_mean,alpha_WC_late_mean,-0.33261977573904183,wc,INFO,2-seed WC order
+SA4_mean,Q_A_late_mean,2.3332919992937806,charge,PASS,2-seed large-A Mulliken charge
+SA4_mean,Q_B_late_mean,1.6667080007060195,charge,PASS,2-seed small-B Mulliken charge
