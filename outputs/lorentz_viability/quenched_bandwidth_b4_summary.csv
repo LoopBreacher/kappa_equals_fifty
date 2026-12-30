@@ -1,0 +1,8 @@
+experiment,metric,value,target_or_ref,status
+B4_static_baseline,dc2_q001_sigma0,-0.002059495211634145,-0.002060,PASS
+B4_static_baseline,kappa_tr_q001_sigma0,9.442912913718626e-05,9.44e-05,PASS
+B4_jitter_sigma030,kappa_tr_iso_mean,8.280013728969015e-05,vs_9.434e-05,INFO
+B4_jitter_invariants,max_herm_err,4.603356087866003e-16,<1e-13,PASS
+B4_jitter_invariants,max_bloch_err,6.03073146976385e-13,<1e-12,PASS
+B4_tree_frosted_glass,c_tree_F2_sigma0,0.9997807251395168,1.000,INFO
+B4_tree_frosted_glass,c_tree_F2_sigma030,0.7165459969811214,vs_sigma0=0.99978,INFO
