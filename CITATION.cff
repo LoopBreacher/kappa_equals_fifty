@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or benchmark datasets, please cite them using the metadata below."
 type: software
 title: "kappa_equals_fifty: Hybrid-Whitney Discrete Exterior Calculus on the 3D Ammann-Kramer-Neri Quasicrystal"
-version: "1.3.0"
-date-released: "2026-12-29"
+version: "1.4.0"
+date-released: "2026-12-30"
 doi: "10.5281/zenodo.25449300"
 repository-code: "https://github.com/LoopBreacher/kappa_equals_fifty"
 url: "https://github.com/LoopBreacher/kappa_equals_fifty"
@@ -24,6 +24,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25767072"
     description: "Concept DOI for all versions of Paper 4 (Emergent chemistry without binding potentials, live fusion-fission, resonant photofission, and radiative multi-core self-assembly)"
+  - type: doi
+    value: "10.5281/zenodo.25800535"
+    description: "Concept DOI for all versions of Paper 5 (Can a discrete quasicrystal preserve Lorentz invariance? One-loop custodial obstructions, spacetime quasicrystals, and the observational viability gate map)"
 authors:
   - family-names: "Lindenbeck"
     given-names: "Marco"
@@ -52,6 +55,13 @@ keywords:
   - "resonant photofission"
   - "radiative self-assembly"
   - "Zolotarev sign projector"
+  - "Lorentz invariance violation"
+  - "Standard-Model Extension"
+  - "cochain-complex supersymmetry"
+  - "Chadha-Nielsen renormalization group"
+  - "causal set theory"
+  - "spacetime quasicrystals"
+  - "GW170817"
 abstract: >-
   A modular, zero-FFT, structure-preserving Hybrid-Whitney Discrete Exterior Calculus
   (DEC) computational physics suite on the 6D-to-3D Ammann-Kramer-Neri (AKN) golden
@@ -79,4 +89,15 @@ abstract: >-
   autonomous and undriven (E_ext == 0, n = 3.45) resonant photofission (P1-P4,
   EC2), radiative multi-core self-assembly, Pauli freeze-out, 20-pole Zolotarev
   Dirac-sea purity audits, and exploratory heteronuclear 4A+4B sorting (SA1-SA4,
-  EC1).
+  EC1). Release v1.4.0 adds a comprehensive flat-spacetime Lorentz-viability
+  and observational gate-map study (C1-C4, B4, D1A-B, D2A-B, D3, D4A, F1A-C,
+  G3A-C, LV1A-C): 1-loop custodial N=1 SQED, exact cochain-complex SUSY
+  (E_vac == 0 yet 8.18x photon-speed amplification), Pauli-Villars twins,
+  mass-lumping theta tuning, Feynman-gauge Yang-Mills 7/(480 pi^2) limit,
+  quenched spatial disorder vs. temporal white-noise dephasing, 6D phason-shift
+  averaging and signed finite-torus birefringence across AKN 2/1 -> 3/2,
+  covariant O(4) vs. sharp 3D cutoffs, perturbative Chadha-Nielsen RG failure
+  vs. strong IR CFT anomalous-dimension gates, 24-seed 3+1D Poisson causal sets
+  vs. deterministic golden SL(2, Z[phi]) and (2,4,5) Coxeter H^2 spacetime
+  quasicrystals, smeared B^(2)_eps rescue tests, and a uniform e^2-dressed
+  SME/GW170817 confrontation ledger (papers/lorentz_viability_paper/).

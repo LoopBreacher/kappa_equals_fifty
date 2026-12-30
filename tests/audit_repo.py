@@ -70,8 +70,15 @@ _PAPER4_ENGINES: tuple[str, ...] = (
     "engines.self_assembly_engine",
     "engines.paper4_closure_engine",
 )
+_PAPER5_ENGINES: tuple[str, ...] = (
+    "engines.custodial_1loop_engine",
+    "engines.quenched_bandwidth_1loop_engine",
+    "engines.lorentz_doors_engine",
+    "engines.spacetime_quasicrystal_engine",
+    "engines.lorentz_viability_closure_engine",
+)
 _ALL_LIVE_ENGINES: tuple[str, ...] = (
-    _WHITNEY_ENGINES + _PAPER2_ENGINES + _PAPER3_ENGINES + _PAPER4_ENGINES
+    _WHITNEY_ENGINES + _PAPER2_ENGINES + _PAPER3_ENGINES + _PAPER4_ENGINES + _PAPER5_ENGINES
 )
 
 
@@ -126,6 +133,7 @@ def _check_no_stale_sandbox_refs(py_files: list[Path]) -> tuple[bool, str]:
         "v2" + "_lab",
         "lab" + ".",
         "lab" + "_frustrated_mortar",
+        "lab" + "_paper7",
         "lab" + "/",
     )
     targets = list(py_files)
@@ -155,7 +163,8 @@ def _check_engine_imports() -> tuple[bool, str]:
     detail = (
         f"{len(_ALL_LIVE_ENGINES)}/{len(_ALL_LIVE_ENGINES)} live engines imported "
         f"({len(_WHITNEY_ENGINES)} flagship + {len(_PAPER2_ENGINES)} Paper 2 + "
-        f"{len(_PAPER3_ENGINES)} Paper 3 + {len(_PAPER4_ENGINES)} Paper 4)"
+        f"{len(_PAPER3_ENGINES)} Paper 3 + {len(_PAPER4_ENGINES)} Paper 4 + "
+        f"{len(_PAPER5_ENGINES)} Paper 5)"
         if ok
         else f"Failed: {failed}"
     )
@@ -227,6 +236,21 @@ def _check_emergent_matter_outputs() -> tuple[bool, str]:
     )
 
 
+def _check_lorentz_viability_outputs() -> tuple[bool, str]:
+    ok, detail = _audit_output_dir(
+        REPO_ROOT / "outputs" / "lorentz_viability",
+        expected_csvs=15,
+        expected_pngs=0,
+    )
+    fig_dir = REPO_ROOT / "papers" / "lorentz_viability_paper" / "figures"
+    pngs = sorted(fig_dir.glob("*.png")) if fig_dir.is_dir() else []
+    empty_pngs = [p.name for p in pngs if p.stat().st_size == 0]
+    fig_ok = len(pngs) == 5 and not empty_pngs
+    if ok and fig_ok:
+        return True, f"{detail}, {len(pngs)} paper figures"
+    return False, f"{detail}; paper_figs={len(pngs)} (empty={empty_pngs})"
+
+
 def main() -> None:
     t0 = time.perf_counter()
     py_files = _collect_py_files()
@@ -239,6 +263,7 @@ def main() -> None:
         ("Icosahedral-Phason CSV & Figs", _check_icosahedral_phason_outputs()),
         ("Curved-GR / GW / Tidal Outputs", _check_curved_gr_gw_outputs()),
         ("Emergent matter outputs", _check_emergent_matter_outputs()),
+        ("Lorentz-Viability Outputs", _check_lorentz_viability_outputs()),
     ]
 
     print("=" * 78)

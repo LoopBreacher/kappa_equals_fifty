@@ -1,0 +1,16 @@
+experiment,metric,value,target_or_ref,status
+Startup_continuum_QED,err_vs_1_over_30pi2,6.595400675029478e-07,<1e-6,PASS
+Startup_continuum_SQED,err_vs_1_over_24pi2,9.892714643829417e-07,<1.5e-6,PASS
+Startup_continuum_YM,Z4_antiscreening_and_dc2_pos,0.0014779288903810084,Z4=-0.0885<0,PASS
+Startup_Cubic5_sQED,theta0_and_theta1,-0.0011413843543146066,-0.0011414 (th1=+0.0008245),PASS
+Startup_AKN21_KD,kappa_tr_theta0_q001,9.44294100814487e-05,9.44e-05,PASS
+C1_AKN21_N1_SQED,dc2_sqed_1f_theta0,-0.005550930196977315,vs_1D=-0.001030,INFO
+C1_AKN21_N1_SQED,dc2_sqed_1f_theta1,0.009038545039990813,vs_1D=+0.004448,INFO
+C2_cochain_SUSY_vac,max_Evac_rel_res,0.0,<1e-14,PASS
+C2_AKN21_cochain_QED,kappa_tr_KD_plus_CB_theta0,0.0007720402780707182,vs_KD=9.443e-05,PASS
+C3A_AKN21_PV_QED,sup_factor_MPV_180,6.769173443273644,res=-0.000304,INFO
+C3A_AKN21_PV_YUK,sup_factor_MPV_180,0.7357098791970101,res=-0.002257,INFO
+C3B_AKN21_theta_star,theta_QED_star_m060,0.3244889428688782,QED=-8.6e-08,PASS
+C3B_AKN21_obstruction,yukawa_residual_at_theta_star,0.0052510686210783105,non-zero,PASS
+C3B_AKN21_mass_drift,QED_leak_m045_at_theta_star,0.0002583009361956101,m120=-0.000324,PASS
+C3B_Cubic5_theta_star,theta_QED_star_m060,0.33432368992096645,YUK=-0.00440,PASS

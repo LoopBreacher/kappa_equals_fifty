@@ -1,0 +1,22 @@
+experiment,metric,value,target_or_ref,status
+LV1_AST_zero_fft,paper5_py_files_clean,11.0,0 FFT hits,PASS
+LV1A_YM_limit,ym_lam400_rel_err_vs_7_480pi2,-1.339272116252283e-05,tail=-1.339e-05,PASS
+LV1A_YM_limit,ym_max_analytic_vs_2d_fd_diff,5.769248630021172e-08,<1e-7,PASS
+LV1A_YM_limit,z4_ym_lam400,-0.12245682451556728,Z4(80)=-0.088486,PASS
+LV1A_routing,yukawa_no_real_root_discriminant,-12.0,max_rel=2.59e-04,PASS
+LV1A_jitter_k,uniform_vs_edge_k_ratio,56.0110146068969,edge_ratio=1.31x,PASS
+LV1A_RG_dressed,qed_nf1_fixed_cont_dc_me,0.00012188896056139424,2408.7 dec vs 22.38,INFO
+LV1A_RG_dressed,qed_nf1_running_akn21_dc_me,7.358090581018644e-05,2362.5 dec fix,INFO
+LV1A_RG_dressed,qed_nf2_running_akn21_dc_me,6.66953668967216e-05,1771.8 dec fix,INFO
+LV1A_RG_dressed,qcd_su3_ca1_dressed_1gev,9.3872971745774e-06,UV=1.7715e-04,INFO
+LV1A_CFT_gates,gamma_c_1tev_threshold,0.6822617045102394,"me=0.4904, MZ=0.6408",PASS
+LV1A_RW_foam,veritas_tev_sigma_u_max,1.3970960383996003e-14,phi(0.02)=1.432e+12 rad,INFO
+LV1A_O4_dressed,covariant_o4_dressed_kappa_tr,3.233592151684781e-18,raw=7.052e-17,PASS
+LV1B_poisson_24s,ols_dA_link_deta_zscore,1.0760668387777974,slope=+0.0120+-0.0112,PASS
+LV1B_poisson_24s,ols_dcx2_ens_deta_zscore,0.0314240252901718,slope=-0.0026+-0.0813,PASS
+LV1B_poisson_24s,akn_fixed_disp_m2_ratio,3.6283035272325046,0.939->3.407,INFO
+LV1B_g3c_12s,poisson_eps001_cx2_mean,0.5679138605371525,"se=0.010, R24=0.100",INFO
+LV1C_akn32_4sh,dc2_qed_iso_mean,-0.0021518673116542,std=4.857e-06,INFO
+LV1C_akn32_4sh,kappa_tr_mean,9.86644470501356e-05,vs_AKN21=9.541e-05,INFO
+LV1C_akn32_4sh,cancel_QED_and_Yuk,1.0,Yuk=1.0000,PASS
+LV1C_akn32_4sh,biref_110_signed_mean,2.558137729425107e-05,abs=2.558e-05,INFO

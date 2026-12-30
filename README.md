@@ -5,6 +5,7 @@
 [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25631272.svg)](https://doi.org/10.5281/zenodo.25631272)
 [![Paper 3 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661247.svg)](https://doi.org/10.5281/zenodo.25661247)
 [![Paper 4 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767072.svg)](https://doi.org/10.5281/zenodo.25767072)
+[![Paper 5 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25800535.svg)](https://doi.org/10.5281/zenodo.25800535)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25449300.svg)](https://doi.org/10.5281/zenodo.25449300)
 
 
@@ -13,8 +14,8 @@
 This repository provides a self-contained, bare-metal Python suite for studying discrete exterior calculus, metric-consistent Hodge duals, coupled semiclassical gravity–matter dynamics, non-Abelian $\mathcal{I}^* \subset SU(2)$ lattice gauge theory, finite-dimensional horizon scrambling, preferred-frame 1-loop renormalization, elastic-metric strain waves, and regular black-hole lasing vs. fermionic Pauli quenching—strictly without FFTs or periodic cubic grids (except in explicit matched cubic controls).
 
 - **Exact discrete topology:** Nilpotent coboundaries ($d_1 d_0 = 0$, $d_2 d_1 = 0$), orphan-free pruned golden rhombohedra, and exact rational Fibonacci $F_{n+1}/F_n$ periodic 3-tori (`0%` boundary faces, $\chi = 0$).
-- **Zero-FFT compliance:** Verified by AST scan across all `99` tracked `.py` modules (`24/24` live engines, `0` FFTs, `0` stale sandbox refs) in `core/`, `engines/`, `benchmarks/`, and `tests/`.
-- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Paper 2 icosahedral/phason diagnostics (`16` CSVs, `7` white-background figures) live in `outputs/icosahedral_phason/`. Paper 3 curved-GR, Weitzenböck, and GW/tidal diagnostics (`17` CSVs, `5,101` rows, `5` diagnostic figures) live in `outputs/curved_gr_gw/`. Paper 4 emergent-matter, photofission, and radiative self-assembly diagnostics (`26` CSVs, `13,329` rows, `11` diagnostic PNGs) live in `outputs/emergent_matter/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
+- **Zero-FFT compliance:** Verified by AST scan across all `110` tracked `.py` modules (`29/29` live engines, `0` FFTs, `0` stale sandbox refs) in `core/`, `engines/`, `benchmarks/`, and `tests/`.
+- **Reproducible outputs:** All flagship diagnostics are exported as strictly rectangular, zero-`NaN`, finite CSV tables alongside dark-theme four-panel figures in `outputs/whitney/`. Paper 2 icosahedral/phason diagnostics (`16` CSVs, `7` white-background figures) live in `outputs/icosahedral_phason/`. Paper 3 curved-GR, Weitzenböck, and GW/tidal diagnostics (`17` CSVs, `5,101` rows, `5` diagnostic figures) live in `outputs/curved_gr_gw/`. Paper 4 emergent-matter, photofission, and radiative self-assembly diagnostics (`26` CSVs, `13,329` rows, `11` diagnostic PNGs) live in `outputs/emergent_matter/`. Paper 5 Lorentz-viability, custodial 1-loop, causal-set, and spacetime-quasicrystal diagnostics (`15` CSVs, `389` rows, `5` publication figures in `papers/lorentz_viability_paper/figures/`) live in `outputs/lorentz_viability/`. Earlier diagonal-DEC and automaton baseline studies are preserved cleanly under `benchmarks/baseline_dec/` and `outputs/baseline_dec/`.
 
 ---
 
@@ -26,6 +27,7 @@ This repository provides a self-contained, bare-metal Python suite for studying 
 | **Paper 2 (Companion, `v1.1.0`)** — *Symmetry-Protected Icosahedral Defect Shells, Semiclassical Electrodynamics of Dodecahedral $C_{20}$ Cages, and Synthetic Six-Dimensional Phason-Modulated Dynamics on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 2 DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272)) | [`benchmarks/icosahedral_phason/`](benchmarks/icosahedral_phason/) (Suites `I`, `D`, `PD`, `Ph`) & [`outputs/icosahedral_phason/`](outputs/icosahedral_phason/) (`16` CSVs, `7` PNGs) | [`papers/icosahedral_phason_paper/`](papers/icosahedral_phason_paper/) |
 | **Paper 3 (Companion, `v1.2.0`)** — *Full General-Relativistic Optics, Curved-Space Weitzenböck Spectral Topology, and Semiclassical Gravitational-Wave and Tidal Matter Coupling on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 3 DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247)) | [`benchmarks/curved_gr_gw/`](benchmarks/curved_gr_gw/) (Suites `W1–W4`, `GC1`, `B1–B3`, `GW1–GW4`, `GC2`) & [`outputs/curved_gr_gw/`](outputs/curved_gr_gw/) (`17` CSVs, `5,101` rows, `5` PNGs) | [`papers/curved_gr_gw_paper/`](papers/curved_gr_gw_paper/) (`50/50` verifier checks, `58` verified references, `5` figures) |
 | **Paper 4 (Companion, `v1.3.0`)** — *Emergent Chemistry Without Binding Potentials: Live Fusion–Fission, Resonant Photofission, and Radiative Multi-Core Self-Assembly on a 3D Hybrid-Whitney Quasicrystal* | **Published** (Paper 4 DOI [`10.5281/zenodo.25767072`](https://doi.org/10.5281/zenodo.25767072)) | [`benchmarks/emergent_matter/`](benchmarks/emergent_matter/) (Suites `M1–M3`, `C1–C4`, `F1–F4`, `R1–R3`, `P1–P4`, `SA1–SA4`, `EC1–EC2`) & [`outputs/emergent_matter/`](outputs/emergent_matter/) (`26` CSVs, `13,329` rows, `11` PNGs) | [`papers/emergent_matter_paper/`](papers/emergent_matter_paper/) (`77/77` verifier checks, `62` verified references, `5` figures, `14` pages) |
+| **Paper 5 (Companion, `v1.4.0`)** — *Can a Discrete Quasicrystal Preserve Lorentz Invariance? One-Loop Custodial Obstructions, Spacetime Quasicrystals, and the Observational Viability Gate Map* | **Published** (Paper 5 DOI [`10.5281/zenodo.25800535`](https://doi.org/10.5281/zenodo.25800535)) | [`benchmarks/lorentz_viability/`](benchmarks/lorentz_viability/) (Suites `C1–C4`, `B4`, `D1–D4`, `F1`, `G3`, `LV1A–C`) & [`outputs/lorentz_viability/`](outputs/lorentz_viability/) (`15` CSVs, `389` rows, `5` paper figures) | [`papers/lorentz_viability_paper/`](papers/lorentz_viability_paper/) (`56/56` verifier checks, `63` verified references, `5` figures, `15` pages) |
 
 ---
 
@@ -94,6 +96,19 @@ All numbers below are bound verbatim to the audited CSV datasets in [`outputs/em
 
 ---
 
+## Verified Results — Paper 5: Lorentz-Invariance Viability, 1-Loop Custodial Obstructions & Spacetime Quasicrystals (`outputs/lorentz_viability/`)
+
+All numbers below are bound verbatim to the audited CSV datasets in [`outputs/lorentz_viability/`](outputs/lorentz_viability/) (`15` CSVs, `389` rows, `0` `NaN`, `0` `Inf`). Uniform physical coupling mapping: $|\tilde{\kappa}_{\mathrm{tr}}| = |\Delta c/c| = \frac{1}{2} e^2 |\delta c^2/e^2|$ with $e^2 = 4\pi\alpha = 0.0917012369$.
+
+| Suite | Engine (`engines/`) | Headline Verified Results | Key Audited CSV |
+| :--- | :--- | :--- | :--- |
+| **Suites `C1–C4`** — Custodial Pairing, Cochain SUSY, PV Twins, $\theta$ Tuning & Continuum Limits | [`custodial_1loop_engine.py`](engines/custodial_1loop_engine.py) | Exact sharp-3D continuum limits verified to $\Lambda/m = 400$ (`QED` $1/(30\pi^2)$, `Yukawa`/`SQED` $1/(24\pi^2)$, `sQED` $1/(240\pi^2)$, `WZ` $1/(48\pi^2)$, Feynman-gauge `YM` $C_A=1$ **$7/(480\pi^2)$**, tail `-1.339e-5`, 2D FD diff `5.77e-8`, $Z_{4,\mathrm{YM}}(80/400) = -0.0885/-0.1225$); bosonic routing quadratic in $\alpha-0.5$ (`Δ = -12 < 0`); `AKN 2/1` $\theta=0$ exact cochain SUSY (`E_vac = 0.0`) **amplifies** $|\tilde{\kappa}_{\mathrm{tr}}|$ **`8.18×`** (`9.44e-5 → 7.72e-4`); PV $M_{\mathrm{PV}}=1.80$ gives `6.77×` QED / `0.74×` Yukawa; $\theta^*_{\mathrm{QED}} = 0.3245$ leaves Yukawa `+5.25e-3` & leaks QED at $m=0.45/1.20$ | [`custodial_1loop_summary.csv`](outputs/lorentz_viability/custodial_1loop_summary.csv), [`exp_c1_c2_sqed_and_cochain_susy.csv`](outputs/lorentz_viability/exp_c1_c2_sqed_and_cochain_susy.csv) |
+| **Suites `B4`, `D1A–B` & `LV1C`** — Quenched Disorder, Temporal Jitter, Phason Averaging & Approximant Plateau | [`quenched_bandwidth_1loop_engine.py`](engines/quenched_bandwidth_1loop_engine.py), [`lorentz_doors_engine.py`](engines/lorentz_doors_engine.py), [`lorentz_viability_closure_engine.py`](engines/lorentz_viability_closure_engine.py) | `B4` static spatial disorder ($\sigma_u = 0 \to 0.30$): tree speed drops **`-28.3%`** (`0.9998 → 0.7165`) while 1-loop $|\tilde{\kappa}_{\mathrm{tr}}|$ shifts `-12.2%` (`9.43e-5 → 8.28e-5`); `D1B` edge jitter $\Gamma_{\mathrm{deph}} = 0.0837\,\sigma_u^2$ ($R^2 = 0.9972$) vs. uniform IR $k^2$ diffusion (`56.01×` vs. `1.31×`); VERITAS TeV RW $\alpha_{\mathrm{RW}}=1/2$ ceiling $\sigma_u \le 1.40\times 10^{-14}$; `8`-shift `AKN 2/1` (`9.54e-5`) and `4`-shift `AKN 3/2` (`N_3=576`, **`9.87e-5`**, `cancel = 1.0000`) confirm plateau; signed birefringence flips `-4.28e-5` (`2/1`) → `+2.56e-5` (`3/2`, matching `Cubic 7^3` `+3.18e-5`), proving finite-torus Casimir artifact | [`quenched_bandwidth_b4_summary.csv`](outputs/lorentz_viability/quenched_bandwidth_b4_summary.csv), [`exp_lv1c_akn32_4shift_and_signed_biref.csv`](outputs/lorentz_viability/exp_lv1c_akn32_4shift_and_signed_biref.csv) |
+| **Suites `D2A`, `D3` & `LV1A`** — Cutoff Geometry, Exact QED/QCD RG, Strong IR CFT & SME Gate Ledger | [`lorentz_doors_engine.py`](engines/lorentz_doors_engine.py), [`lorentz_viability_closure_engine.py`](engines/lorentz_viability_closure_engine.py) | Covariant $O(4)$ sphere zeroes 1-loop QED to raw `7.05e-17` / dressed **`3.23e-18`** (`-2.490 dex` vs. GW170817; geometric diagnostic); exact $N_f=1$ QED RG needs **`2,362.5–2,408.7` dec** (`N_f=2` KD: `1,771.8 dec`, running `6.67e-5`) vs. **`22.38`** available (`M_Pl → m_e`); $SU(3)$ QCD (`C_A=1` dressed) halts at `1 GeV` (`9.39e-6`); strong IR CFT requires **`γ_c ≥ 0.490`** (`m_e`) / **`0.641`** (`M_Z`) / **`0.682`** (`1 TeV`); `24` ledger rows yield `3` `VIABLE` doors | [`exp_lv1a_sme_gate_ledger_dressed.csv`](outputs/lorentz_viability/exp_lv1a_sme_gate_ledger_dressed.csv), [`track_d_lorentz_doors.csv`](outputs/lorentz_viability/track_d_lorentz_doors.csv) |
+| **Suites `D2B`, `D4A`, `LV1B`, `F1` & `G3`** — 3+1D Causal Sets vs. Deterministic Spacetime Quasicrystals | [`spacetime_quasicrystal_engine.py`](engines/spacetime_quasicrystal_engine.py), [`lorentz_viability_closure_engine.py`](engines/lorentz_viability_closure_engine.py) | `24`-seed 3+1D Poisson boost flatness: OLS `dA_link/dη = +0.0120 ± 0.0112` (**`1.08σ`**), jackknife `dcx2_ens/dη = -0.0026 ± 0.0813` (**`0.03σ`**) vs. fixed AKN `+0.498` jump & `3.63×` dispersion drift; golden $SL(2,\mathbb{Z}[\varphi])$ `100%` boost bijection (`err ≤ 2.89e-15`) hits BHS blowup (`9 → 457` linear, `180.9 → 533.3` log); `(2,4,5)` Coxeter $H^2$ gives const deg `4` & `20/20` boosts at `13.46%–44.66%` time-translation breaking; smeared $B^{(2)}_\varepsilon$ fails (`R_⊥=24 → 0.100`) vs. `12`-seed Poisson (`1.369 → 0.568`) | [`exp_lv1b_highstat_causal_set_and_g3c.csv`](outputs/lorentz_viability/exp_lv1b_highstat_causal_set_and_g3c.csv), [`r3_f1_golden_lorentzian.csv`](outputs/lorentz_viability/r3_f1_golden_lorentzian.csv), [`r4_g3_coxeter_spacetime_qc.csv`](outputs/lorentz_viability/r4_g3_coxeter_spacetime_qc.csv) |
+
+---
+
 ## Visual Highlights
 
 ### Pillar 7 — 3D Regular BH Lasing vs. Pauli Quenching & Local 3+1D `PG + λφ⁴` Back-Reaction
@@ -120,6 +135,7 @@ This repository reports bare-metal numerical experiments and deliberately surfac
 - **Finite-torus & phason-strain effects (Pillars 3 & 5):** Periodic rational Fibonacci approximants eliminate open-ball boundary wetting (`19.98% -> 0%`), while preserving small rational-approximant rank-2 phason-strain offsets relative to the infinite quasicrystal.
 - **Prescribed metrics, strong-strain acceleration & periodic near-field scope (Paper 3):** Suites `W1–W4`, `GC1`, `GW1–GW4`, and `GC2` evolve semiclassical Ehrenfest trajectories on prescribed background metrics (isotropic PPN, $S^3/H^3$, regularized isotropic Schwarzschild $\psi^4 I_3$ with $\epsilon^2 = 0.25$ yielding residual $\langle R_g^{(3)}\rangle = 9.429\times 10^{-3}$, homogeneous $k_{\mathrm{GW}} = 0$ TT bursts, or Ricci-flat Weyl tidal potentials) without dynamical metric back-reaction on $g_{ij}$; `GW1–GW3` use accelerated strains ($h_0 \in [0.04, 0.30]$), and periodic `AKN 3/2` ($L_{\mathrm{box}} = 7.206829$, half-box $3.603$ crossed at $t_{\mathrm{half}} = 52.43 / 16.32 / 15.86\text{–}16.12$) retains a fixed $t=0$ neutralizing charge background $\rho_0$ responsible for the `~96%` longitudinal Coulomb quadrupole in `GC2A`.
 - **Emergent-matter, semiclassical radiation & bulk-damper limits (Paper 4):** Mean-field Ehrenfest trajectories omit nuclear zero-point energy, tunneling, branching, and canonical detailed balance (`P3A` sharp `0.524π` threshold; `P3B` `39.1%` higher-band leakage); classical Maxwell evolution captures radiation reaction and classical-LDOS cavity control rather than vacuum-fluctuation spontaneous emission; periodic `AKN 3/2` magnetic damping ($\dot{B}=-d_1 E-\gamma_{\mathrm{rad}}B$, $Q\approx 0.99\text{--}1.12$) with temporal-gauge $\dot{A}=-E$ preserves Gauss/$d_2 B=0$ identically while accumulating synthetic gauge curl $d_1 A \neq B$ (`0.147–0.763`); `EC2` dielectric scaling ($n=3.45$) adds $\sqrt{n}=1.86\times$ peak-$E$ / $11.9\times$ screening vs. an enlarged $n=1$ torus; `M1` carries $\Delta E_{\mathrm{taste}} = 0.0994$ splitting at $a_{\mathrm{edge}} = 1$ under spinless 1-fermion-per-level occupancy; and `SA4` reports exploratory 2-seed sorting (`α_WC = -0.333`, finite-cluster `α_WC,fin = -0.166`).
+- **Flat-spacetime 1-loop Lorentz viability & causal-set finite-size scope (Paper 5):** Rigid-foliation 3D AKN quasicrystals remain valid *condensed-matter/analog-gravity* platforms (Papers 1–4) but fail fundamental radiative Lorentz invariance (`9.44e-5 → 9.87e-5`, Cochain SUSY `8.18×` amplification, exact $N_f=1$ QED RG `2,362.5–2,408.7` dec vs. `22.38` avail.); `LV1B` 3+1D Poisson `cx2_ens ≈ 0.70` and 1+1D `G3C` `ε=0.01` dip (`0.568`) carry finite-$\varepsilon$/finite-$N$ boundary clipping; sharp $O(4)$ breaks $U(1)$ gauge invariance (`m_γ² ~ Λ²`) and serves as a geometric boost-covariance diagnostic; and random-walk ($\alpha_{\mathrm{RW}}=1/2$) foam scaling bounds uniform velocity jitter ($\sigma_u \le 1.40\times 10^{-14}$, VERITAS TeV), distinct from UV edge-by-edge scattering.
 
 ---
 
@@ -128,24 +144,27 @@ This repository reports bare-metal numerical experiments and deliberately surfac
 ```text
 kappa_equals_fifty/
 ├── core/                        # 120-cell topology, 6D->3D AKN cut-and-project & cochain builders
-├── engines/                     # 8 flagship + 5 Paper 2 + 5 Paper 3 + 6 Paper 4 engines + baseline engines
+├── engines/                     # 8 flagship + 5 Paper 2 + 5 Paper 3 + 6 Paper 4 + 5 Paper 5 engines + baseline engines
 ├── benchmarks/
 │   ├── whitney/                 # Paper 1 (flagship): 9 Hybrid-Whitney pillar benchmarks (test_pillar*.py)
 │   ├── icosahedral_phason/      # Paper 2 (v1.1.0): 4 Suites I, D, PD, Ph runners
 │   ├── curved_gr_gw/            # Paper 3 (v1.2.0): 5 Suites W, GC1, B, GW, GC2 runners
 │   ├── emergent_matter/         # Paper 4 (v1.3.0): 7 Suites M1-M3, C, F, R, P, SA, EC1-EC2 runners
+│   ├── lorentz_viability/       # Paper 5 (v1.4.0): 5 Suites C1-C4, B4, D1-D4, F1, G3, LV1A-C runners
 │   └── baseline_dec/            # 18 archived diagonal-DEC & automaton verification scripts
 ├── outputs/
 │   ├── whitney/                 # Paper 1: 30 strictly rectangular zero-NaN CSVs & 9 PNG figures
 │   ├── icosahedral_phason/      # Paper 2: 16 strictly rectangular zero-NaN CSVs & 7 PNG figures
 │   ├── curved_gr_gw/            # Paper 3: 17 strictly rectangular zero-NaN CSVs (5,101 rows) & 5 PNG figures
 │   ├── emergent_matter/         # Paper 4: 26 strictly rectangular zero-NaN CSVs (13,329 rows) & 11 PNG figures
+│   ├── lorentz_viability/       # Paper 5: 15 strictly rectangular zero-NaN CSVs (389 rows)
 │   └── baseline_dec/            # 114 archived baseline CSVs & diagnostic PNG figures
 ├── papers/
 │   ├── flagship_paper/          # Paper 1 PRD manuscript source, figures, bib & number verifier
 │   ├── icosahedral_phason_paper/# Paper 2 PRB manuscript source, figures, bib & number verifier
 │   ├── curved_gr_gw_paper/      # Paper 3 PRD manuscript source, figures, bib & number verifier
-│   └── emergent_matter_paper/   # Paper 4 PRD manuscript source, figures, bib & number verifier
+│   ├── emergent_matter_paper/   # Paper 4 PRD manuscript source, figures, bib & number verifier
+│   └── lorentz_viability_paper/ # Paper 5 PRD manuscript source, figures, bib & number verifier
 ├── tests/
 │   └── audit_repo.py            # One-command syntax, zero-FFT AST, import & CSV/PNG audit
 ├── CITATION.cff
@@ -163,6 +182,7 @@ kappa_equals_fifty/
 - **Paper 2 (Companion, `v1.1.0`) manuscript source & verifier:** [`papers/icosahedral_phason_paper/main.tex`](papers/icosahedral_phason_paper/main.tex) (`revtex4-2`, two-column Physical Review B layout), [`papers/icosahedral_phason_paper/references.bib`](papers/icosahedral_phason_paper/references.bib) (`49` cited entries), [`papers/icosahedral_phason_paper/build_paper_figures.py`](papers/icosahedral_phason_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/icosahedral_phason/*.csv`), and `python papers/icosahedral_phason_paper/verify_manuscript_numbers.py` (`42/42` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272) (excluded from Git via `.gitignore`; can be rebuilt locally with `pdflatex` + `bibtex`).
 - **Paper 3 (Companion, `v1.2.0`) manuscript source & verifier:** [`papers/curved_gr_gw_paper/main.tex`](papers/curved_gr_gw_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout), [`papers/curved_gr_gw_paper/references.bib`](papers/curved_gr_gw_paper/references.bib) (`58` cited entries), [`papers/curved_gr_gw_paper/build_paper_figures.py`](papers/curved_gr_gw_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/curved_gr_gw/*.csv`), and `python papers/curved_gr_gw_paper/verify_manuscript_numbers.py` (`50/50` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247) (excluded from Git via `.gitignore`; rebuilds cleanly in `13` pages with `pdflatex` + `bibtex`).
 - **Paper 4 (Companion, `v1.3.0`) manuscript source & verifier:** [`papers/emergent_matter_paper/main.tex`](papers/emergent_matter_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout), [`papers/emergent_matter_paper/references.bib`](papers/emergent_matter_paper/references.bib) (`62` cited entries, `0` uncited), [`papers/emergent_matter_paper/build_paper_figures.py`](papers/emergent_matter_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/emergent_matter/*.csv`), and `python papers/emergent_matter_paper/verify_manuscript_numbers.py` (`77/77` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25767072`](https://doi.org/10.5281/zenodo.25767072) (excluded from Git via `.gitignore`; rebuilds cleanly in `14` pages with `pdflatex` + `bibtex`).
+- **Paper 5 (Companion, `v1.4.0`) manuscript source & verifier:** [`papers/lorentz_viability_paper/main.tex`](papers/lorentz_viability_paper/main.tex) (`revtex4-2`, two-column Physical Review D layout), [`papers/lorentz_viability_paper/references.bib`](papers/lorentz_viability_paper/references.bib) (`63` cited entries, `0` uncited), [`papers/lorentz_viability_paper/build_paper_figures.py`](papers/lorentz_viability_paper/build_paper_figures.py) (five 300-DPI figures from `outputs/lorentz_viability/*.csv`), and `python papers/lorentz_viability_paper/verify_manuscript_numbers.py` (`56/56` checks). The compiled preprint PDF is hosted on Zenodo under Concept DOI [`10.5281/zenodo.25800535`](https://doi.org/10.5281/zenodo.25800535) (excluded from Git via `.gitignore`; rebuilds cleanly in `15` pages with `pdflatex` + `bibtex`).
 
 ---
 
@@ -200,6 +220,13 @@ python benchmarks/emergent_matter/test_resonant_photofission.py
 python benchmarks/emergent_matter/test_self_assembly.py
 python benchmarks/emergent_matter/test_paper4_closure.py
 
+# Paper 5 (v1.4.0): reproduce Lorentz-viability, causal-set & spacetime-QC suites
+python benchmarks/lorentz_viability/test_custodial_1loop.py
+python benchmarks/lorentz_viability/test_quenched_bandwidth_b4.py
+python benchmarks/lorentz_viability/test_lorentz_doors_and_causal_sets.py
+python benchmarks/lorentz_viability/test_spacetime_quasicrystals.py
+python benchmarks/lorentz_viability/test_lorentz_viability_closure.py
+
 # Earlier diagonal-DEC / automaton baseline benchmarks remain runnable
 python benchmarks/baseline_dec/verify_phase1_120cell.py
 ```
@@ -208,4 +235,4 @@ python benchmarks/baseline_dec/verify_phase1_120cell.py
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.3.0`, released `2026-12-29`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), Paper 1 Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387), Paper 2 Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272), Paper 3 Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247), Paper 4 Concept DOI [`10.5281/zenodo.25767072`](https://doi.org/10.5281/zenodo.25767072)). Releases `v1.0.1`, `v1.1.0`, and `v1.2.0` remain archived under the same software Concept DOI.
+See [`CITATION.cff`](CITATION.cff) for structured software citation metadata (version `1.4.0`, released `2026-12-30`; software Concept DOI [`10.5281/zenodo.25449300`](https://doi.org/10.5281/zenodo.25449300), Paper 1 Concept DOI [`10.5281/zenodo.25449387`](https://doi.org/10.5281/zenodo.25449387), Paper 2 Concept DOI [`10.5281/zenodo.25631272`](https://doi.org/10.5281/zenodo.25631272), Paper 3 Concept DOI [`10.5281/zenodo.25661247`](https://doi.org/10.5281/zenodo.25661247), Paper 4 Concept DOI [`10.5281/zenodo.25767072`](https://doi.org/10.5281/zenodo.25767072), and Paper 5 Concept DOI [`10.5281/zenodo.25800535`](https://doi.org/10.5281/zenodo.25800535)). Releases `v1.0.1`, `v1.1.0`, `v1.2.0`, and `v1.3.0` remain archived under the same software Concept DOI.
